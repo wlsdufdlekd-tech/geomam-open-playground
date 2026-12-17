@@ -3568,47 +3568,32 @@
         }
         const sph = (r) => new THREE.SphereGeometry(r, 20, 16);
         const cyl = (rt, rb, h) => new THREE.CylinderGeometry(rt, rb, h, 16);
-        const SKIN = 0xffd9b3, BLUE = 0x1d4f9c, NAVY = 0x173a75, YELLOW = 0xf5b81d,
-              CREAM = 0xfff8ea, BROWN = 0x3d2417, PANTS = 0x2b3a55, TAN = 0xd9a45b;
+        const SKIN = 0xffd9b3, BLUE = 0x1e3f74, NAVY = 0x162f5c, YELLOW = 0xf2ac14,
+              CREAM = 0xf7efdd, BROWN = 0x3d2417, PANTS = 0x27334d, TAN = 0xd9b380;
 
         // Hips + torso: blue jacket over a yellow hoodie
         part(body, sph(1), PANTS, 0, 0.70, 0, 0.30, 0.20, 0.23);
         part(body, cyl(0.27, 0.34, 0.60), BLUE, 0, 0.99, 0, 1, 1, 0.80);
-        part(body, sph(1), YELLOW, 0, 0.99, 0.17, 0.175, 0.28, 0.10); // hoodie front
-        part(body, new THREE.BoxGeometry(0.035, 0.46, 0.02), NAVY, 0, 0.99, 0.27); // zipper
-        // Yellow hoodie star (intro character)
-        const starTex = makeCanvasTex(96, 96, (ctx, w, h) => {
-          ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#fff3c4";
-          ctx.beginPath();
-          for (let i = 0; i < 10; i++) {
-            const r = i % 2 ? 16 : 38, a = -Math.PI / 2 + i * Math.PI / 5;
-            const px = w / 2 + Math.cos(a) * r, py = h / 2 + Math.sin(a) * r;
-            i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-          }
-          ctx.closePath(); ctx.fill();
-        });
-        const star = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.13),
-          new THREE.MeshBasicMaterial({ map: starTex, transparent: true }));
-        star.position.set(0, 1.13, 0.278); body.add(star);
+        part(body, sph(1), YELLOW, 0, 0.99, 0.16, 0.215, 0.29, 0.13); // wide yellow hoodie front
+        // navy jacket front panels framing the hoodie
+        part(body, sph(1), BLUE, -0.245, 0.99, 0.13, 0.10, 0.29, 0.13);
+        part(body, sph(1), BLUE, 0.245, 0.99, 0.13, 0.10, 0.29, 0.13);
+        part(body, new THREE.BoxGeometry(0.02, 0.44, 0.02), 0xf7efdd, -0.155, 0.97, 0.285).rotation.z = 0.10; // jacket trim
+        part(body, new THREE.BoxGeometry(0.02, 0.44, 0.02), 0xf7efdd, 0.155, 0.97, 0.285).rotation.z = -0.10;
         // Varsity jacket emblem on left chest
         const emblemTex = makeCanvasTex(128, 128, (ctx, w, h) => {
           ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = "#173a75"; ctx.beginPath(); ctx.arc(64, 64, 58, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#fff8ea"; ctx.lineWidth = 6; ctx.stroke();
-          ctx.fillStyle = "#fff8ea"; ctx.font = "900 44px sans-serif";
+          ctx.fillStyle = "#162f5c"; ctx.beginPath();
+          ctx.moveTo(64, 8); ctx.lineTo(112, 24); ctx.lineTo(112, 66);
+          ctx.quadraticCurveTo(112, 104, 64, 122); ctx.quadraticCurveTo(16, 104, 16, 66);
+          ctx.lineTo(16, 24); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 6; ctx.stroke();
+          ctx.fillStyle = "#f7efdd"; ctx.font = "900 40px sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("검", 64, 68);
         });
-        const emblem = new THREE.Mesh(new THREE.CircleGeometry(0.075, 24),
+        const emblem = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11),
           new THREE.MeshBasicMaterial({ map: emblemTex, transparent: true }));
-        emblem.position.set(0.185, 1.10, 0.235); emblem.rotation.y = 0.35; body.add(emblem);
-        // Student ID card on a blue lanyard
-        [-1, 1].forEach((sd) => {
-          const strap = part(body, new THREE.BoxGeometry(0.022, 0.34, 0.012), 0x2563eb, 0.055 * sd, 1.10, 0.285);
-          strap.rotation.z = -0.30 * sd;
-        });
-        part(body, new THREE.BoxGeometry(0.13, 0.17, 0.018), 0xffffff, 0, 0.90, 0.29);
-        part(body, new THREE.BoxGeometry(0.13, 0.045, 0.02), 0x2563eb, 0, 0.965, 0.292);
-        part(body, sph(1), SKIN, 0, 0.905, 0.302, 0.032, 0.038, 0.012);
+        emblem.position.set(0.225, 1.12, 0.265); emblem.rotation.y = 0.30; body.add(emblem);
         const collar = part(body, new THREE.TorusGeometry(0.165, 0.055, 10, 20), YELLOW, 0, 1.29, 0.01);
         collar.rotation.x = Math.PI / 2 - 0.25;
         // Jacket side panels + cream cuffs hint at the varsity jacket
@@ -3616,11 +3601,11 @@
         part(body, sph(1), CREAM, 0.27, 0.82, 0.10, 0.09, 0.16, 0.14);
 
         // Backpack (behind torso) with pocket, handle and shoulder straps
-        part(body, sph(1), 0x1d4ed8, 0, 1.03, -0.31, 0.27, 0.34, 0.15);
-        part(body, sph(1), YELLOW, 0, 0.92, -0.44, 0.17, 0.18, 0.06);
+        part(body, sph(1), 0xd9b380, 0, 1.03, -0.31, 0.27, 0.34, 0.15);
+        part(body, sph(1), 0xc9a06a, 0, 0.92, -0.44, 0.17, 0.18, 0.06);
         const handle = part(body, new THREE.TorusGeometry(0.09, 0.025, 8, 16, Math.PI), NAVY, 0, 1.37, -0.31);
-        part(body, new THREE.BoxGeometry(0.10, 0.46, 0.035), TAN, -0.205, 1.07, 0.24).rotation.x = 0.10;
-        part(body, new THREE.BoxGeometry(0.10, 0.46, 0.035), TAN, 0.205, 1.07, 0.24).rotation.x = 0.10;
+        part(body, new THREE.BoxGeometry(0.075, 0.46, 0.035), TAN, -0.235, 1.07, 0.25).rotation.x = 0.10;
+        part(body, new THREE.BoxGeometry(0.075, 0.46, 0.035), TAN, 0.235, 1.07, 0.25).rotation.x = 0.10;
 
         // Head (pivot at neck so it can bob/tilt)
         const head = new THREE.Group();
@@ -3632,8 +3617,8 @@
         part(head, sph(1), BROWN, -0.13, 0.50, 0.24, 0.20, 0.11, 0.14);
         part(head, sph(1), BROWN, 0.14, 0.52, 0.23, 0.19, 0.10, 0.14);
         part(head, sph(1), BROWN, 0, 0.44, 0.29, 0.10, 0.13, 0.10);
-        part(head, sph(0.09), SKIN, -0.36, 0.23, 0.01); // ears
-        part(head, sph(0.09), SKIN, 0.36, 0.23, 0.01);
+        part(head, sph(1), SKIN, -0.345, 0.23, 0.01, 0.045, 0.065, 0.05); // small ears
+        part(head, sph(1), SKIN, 0.345, 0.23, 0.01, 0.045, 0.065, 0.05);
         // Eyes with highlights, brows, nose, smile, cheeks
         [-0.135, 0.135].forEach((ex) => {
           part(head, sph(0.062), 0xffffff, ex, 0.27, 0.33, 0.88, 1.25, 0.5);
@@ -3661,7 +3646,7 @@
           ctx.clearRect(0, 0, w, h);
           ctx.font = "900 72px 'Malgun Gothic', sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.lineWidth = 8; ctx.strokeStyle = "#173a75";
+          ctx.lineWidth = 8; ctx.strokeStyle = "#162f5c";
           ctx.strokeText("검암초", w / 2, h / 2 + 2);
           ctx.fillStyle = "#ffd23f";
           ctx.fillText("검암초", w / 2, h / 2 + 2);
@@ -3702,7 +3687,7 @@
           hip.add(knee);
           part(knee, cyl(0.095, 0.08, 0.29), PANTS, 0, -0.13, 0);
           part(knee, new THREE.BoxGeometry(0.17, 0.10, 0.31), 0xffffff, 0, -0.325, 0.055);
-          part(knee, new THREE.BoxGeometry(0.18, 0.045, 0.33), BLUE, 0, -0.385, 0.055);
+          part(knee, new THREE.BoxGeometry(0.18, 0.045, 0.33), 0xe8e4da, 0, -0.385, 0.055);
           part(knee, sph(0.085), 0xffffff, 0, -0.33, 0.20, 1.0, 0.62, 1.0);
           return { hip, knee };
         }
@@ -4637,40 +4622,39 @@
           const u = charH / 100, cx = cp.x, feetY = gp.y - walkBob;
           ctx.lineCap = "round";
           // Backpack
-          ctx.fillStyle = "#1d4ed8";
+          ctx.fillStyle = "#d9b380";
           ctx.beginPath(); ctx.ellipse(cx + 16 * u, feetY - 52 * u, 15 * u, 20 * u, 0, 0, Math.PI * 2); ctx.fill();
           // Legs + sneakers (opposite swing)
           [[-1, sw2], [1, -sw2]].forEach(([side, ph]) => {
             const hipX = cx + side * 8 * u, hipY = feetY - 36 * u;
             const footX = hipX + ph * 13 * u, footY = feetY - Math.max(0, ph) * 5 * u;
-            ctx.strokeStyle = "#2b3a55"; ctx.lineWidth = 10 * u;
+            ctx.strokeStyle = "#27334d"; ctx.lineWidth = 10 * u;
             ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(footX, footY - 4 * u); ctx.stroke();
             ctx.fillStyle = "#ffffff";
             ctx.beginPath(); ctx.ellipse(footX + 3 * u, footY - 2 * u, 8 * u, 4 * u, 0, 0, Math.PI * 2); ctx.fill();
           });
           // Torso: blue jacket, yellow hoodie front
-          ctx.fillStyle = "#1d4f9c";
+          ctx.fillStyle = "#1e3f74";
           ctx.beginPath(); ctx.ellipse(cx, feetY - 52 * u, 19 * u, 19 * u, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#d9a45b"; // tan backpack straps
-          ctx.fillRect(cx - 15 * u, feetY - 68 * u, 5 * u, 26 * u);
-          ctx.fillRect(cx + 10 * u, feetY - 68 * u, 5 * u, 26 * u);
-          ctx.fillStyle = "#f5b81d";
-          ctx.beginPath(); ctx.ellipse(cx, feetY - 52 * u, 10 * u, 16 * u, 0, 0, Math.PI * 2); ctx.fill();
-          // Hoodie star + student ID card
-          ctx.fillStyle = "#fff3c4"; ctx.font = `900 ${Math.max(6, 9 * u)}px sans-serif`;
-          ctx.textAlign = "center"; ctx.fillText("★", cx, feetY - 58 * u);
-          ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 1.6 * u;
-          ctx.beginPath(); ctx.moveTo(cx - 5 * u, feetY - 66 * u); ctx.lineTo(cx, feetY - 52 * u);
-          ctx.lineTo(cx + 5 * u, feetY - 66 * u); ctx.stroke();
-          ctx.fillStyle = "#ffffff"; ctx.fillRect(cx - 4 * u, feetY - 52 * u, 8 * u, 10 * u);
-          ctx.fillStyle = "#2563eb"; ctx.fillRect(cx - 4 * u, feetY - 52 * u, 8 * u, 3 * u);
+          ctx.fillStyle = "#d9b380"; // beige backpack straps
+          ctx.fillRect(cx - 16 * u, feetY - 68 * u, 4 * u, 26 * u);
+          ctx.fillRect(cx + 12 * u, feetY - 68 * u, 4 * u, 26 * u);
+          ctx.fillStyle = "#f2ac14";
+          ctx.beginPath(); ctx.ellipse(cx, feetY - 52 * u, 12 * u, 16 * u, 0, 0, Math.PI * 2); ctx.fill();
+          // Small shield emblem on left chest
+          ctx.fillStyle = "#162f5c"; ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 1.2 * u;
+          ctx.beginPath();
+          ctx.moveTo(cx + 13 * u, feetY - 62 * u); ctx.lineTo(cx + 17 * u, feetY - 60 * u);
+          ctx.lineTo(cx + 17 * u, feetY - 55 * u); ctx.quadraticCurveTo(cx + 17 * u, feetY - 51 * u, cx + 13 * u, feetY - 49 * u);
+          ctx.quadraticCurveTo(cx + 9 * u, feetY - 51 * u, cx + 9 * u, feetY - 55 * u);
+          ctx.lineTo(cx + 9 * u, feetY - 60 * u); ctx.closePath(); ctx.fill(); ctx.stroke();
           // Arms (opposite to legs)
           [[-1, -sw2], [1, sw2]].forEach(([side, ph]) => {
             const shX = cx + side * 18 * u, shY = feetY - 64 * u;
             const handX = shX + side * 4 * u + ph * 10 * u, handY = feetY - 38 * u;
-            ctx.strokeStyle = "#fff8ea"; ctx.lineWidth = 10 * u; // cream varsity sleeves
+            ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 10 * u; // cream varsity sleeves
             ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(handX, handY); ctx.stroke();
-            ctx.strokeStyle = "#173a75"; ctx.lineWidth = 5 * u;
+            ctx.strokeStyle = "#162f5c"; ctx.lineWidth = 5 * u;
             ctx.beginPath(); ctx.moveTo(handX, handY - 3 * u); ctx.lineTo(handX, handY); ctx.stroke();
             ctx.fillStyle = "#ffd9b3";
             ctx.beginPath(); ctx.arc(handX, handY + 2 * u, 5 * u, 0, Math.PI * 2); ctx.fill();
@@ -4689,7 +4673,7 @@
           });
           ctx.strokeStyle = "#8a4b2a"; ctx.lineWidth = 2 * u;
           ctx.beginPath(); ctx.arc(cx, headY + 6 * u, 5 * u, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-          ctx.fillStyle = "#1d4f9c";
+          ctx.fillStyle = "#1e3f74";
           ctx.beginPath(); ctx.ellipse(cx, headY - 13 * u, 20 * u, 11 * u, 0, Math.PI, Math.PI * 2); ctx.fill();
           ctx.fillStyle = "#f3e3c2";
           ctx.beginPath(); ctx.ellipse(cx, headY - 11 * u, 21 * u, 4 * u, 0, 0, Math.PI * 2); ctx.fill();
