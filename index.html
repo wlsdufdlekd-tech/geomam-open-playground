@@ -2480,7 +2480,7 @@
     }
 
     function stopDemoLoop() {
-      if (demoRafId) { cancelAnimationFrame(demoRafId); demoRafId = null; }
+      if (demoRaf) { cancelAnimationFrame(demoRaf); demoRaf = null; }
       demoPlaying = false;
     }
 
@@ -3580,16 +3580,40 @@
         part(body, sph(1), BLUE, 0.245, 0.99, 0.13, 0.10, 0.29, 0.13);
         part(body, new THREE.BoxGeometry(0.02, 0.44, 0.02), 0xf7efdd, -0.155, 0.97, 0.285).rotation.z = 0.10; // jacket trim
         part(body, new THREE.BoxGeometry(0.02, 0.44, 0.02), 0xf7efdd, 0.155, 0.97, 0.285).rotation.z = -0.10;
-        // Varsity jacket emblem on left chest
+        // Hoodie drawstrings on the yellow front
+        [-1, 1].forEach((sd) => {
+          const str = part(body, cyl(0.012, 0.012, 0.20), 0xfff6e0, 0.055 * sd, 1.13, 0.30);
+          str.rotation.z = 0.10 * sd;
+          part(body, sph(0.02), 0xd9b380, 0.065 * sd, 1.025, 0.30); // aglet tip
+        });
+        // Jacket front pockets: white diagonal openings
+        [-1, 1].forEach((sd) => {
+          const pk = part(body, new THREE.BoxGeometry(0.12, 0.028, 0.02), 0xffffff, 0.24 * sd, 0.83, 0.255);
+          pk.rotation.z = -0.55 * sd;
+        });
+        // Varsity jacket circular book emblem on left chest
         const emblemTex = makeCanvasTex(128, 128, (ctx, w, h) => {
           ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = "#162f5c"; ctx.beginPath();
-          ctx.moveTo(64, 8); ctx.lineTo(112, 24); ctx.lineTo(112, 66);
-          ctx.quadraticCurveTo(112, 104, 64, 122); ctx.quadraticCurveTo(16, 104, 16, 66);
-          ctx.lineTo(16, 24); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 6; ctx.stroke();
-          ctx.fillStyle = "#f7efdd"; ctx.font = "900 40px sans-serif";
-          ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("검", 64, 68);
+          // Circular emblem with an open book (intro-video jacket patch)
+          ctx.fillStyle = "#f7efdd"; ctx.beginPath(); ctx.arc(64, 64, 58, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#162f5c"; ctx.beginPath(); ctx.arc(64, 64, 50, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#ffd23f"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(64, 64, 50, 0, Math.PI * 2); ctx.stroke();
+          // Open book: two cream pages with a yellow spine
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(64, 46); ctx.quadraticCurveTo(48, 36, 32, 42); ctx.lineTo(32, 84);
+          ctx.quadraticCurveTo(48, 78, 64, 88); ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(64, 46); ctx.quadraticCurveTo(80, 36, 96, 42); ctx.lineTo(96, 84);
+          ctx.quadraticCurveTo(80, 78, 64, 88); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f2ac14"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(64, 46); ctx.lineTo(64, 88); ctx.stroke();
+          ctx.strokeStyle = "#9db6d9"; ctx.lineWidth = 3;
+          [56, 66, 76].forEach((yy) => {
+            ctx.beginPath(); ctx.moveTo(38, yy - 6); ctx.quadraticCurveTo(50, yy - 10, 59, yy - 4); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(69, yy - 4); ctx.quadraticCurveTo(78, yy - 10, 90, yy - 6); ctx.stroke();
+          });
         });
         const emblem = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11),
           new THREE.MeshBasicMaterial({ map: emblemTex, transparent: true }));
@@ -3681,14 +3705,24 @@
           const hip = new THREE.Group();
           hip.position.set(0.16 * side, 0.70, 0);
           body.add(hip);
-          part(hip, cyl(0.12, 0.10, 0.32), PANTS, 0, -0.15, 0);
+          // Navy cargo shorts (above the knee) with side pocket, bare legs below
+          part(hip, cyl(0.145, 0.135, 0.22), PANTS, 0, -0.09, 0);
+          part(hip, cyl(0.14, 0.14, 0.04), 0x31456b, 0, -0.20, 0); // shorts hem
+          part(hip, new THREE.BoxGeometry(0.05, 0.13, 0.13), 0x31456b, 0.135 * side, -0.13, 0.01); // cargo pocket
+          part(hip, new THREE.BoxGeometry(0.055, 0.045, 0.14), 0x3d5580, 0.135 * side, -0.075, 0.01); // pocket flap
+          part(hip, cyl(0.095, 0.085, 0.15), SKIN, 0, -0.265, 0); // bare thigh
           const knee = new THREE.Group();
           knee.position.set(0, -0.31, 0);
           hip.add(knee);
-          part(knee, cyl(0.095, 0.08, 0.29), PANTS, 0, -0.13, 0);
+          part(knee, cyl(0.085, 0.07, 0.29), SKIN, 0, -0.13, 0); // bare shin
+          part(knee, cyl(0.078, 0.078, 0.07), 0xffffff, 0, -0.255, 0); // sock
+          // White sneaker with yellow + blue accents
           part(knee, new THREE.BoxGeometry(0.17, 0.10, 0.31), 0xffffff, 0, -0.325, 0.055);
           part(knee, new THREE.BoxGeometry(0.18, 0.045, 0.33), 0xe8e4da, 0, -0.385, 0.055);
           part(knee, sph(0.085), 0xffffff, 0, -0.33, 0.20, 1.0, 0.62, 1.0);
+          part(knee, new THREE.BoxGeometry(0.175, 0.035, 0.07), 0xf2ac14, 0, -0.305, 0.16); // yellow stripe
+          part(knee, new THREE.BoxGeometry(0.175, 0.07, 0.05), 0x1e3f74, 0, -0.33, -0.085); // blue heel
+          part(knee, new THREE.BoxGeometry(0.02, 0.04, 0.16), 0x1e3f74, 0.088 * side, -0.325, 0.03); // blue side accent
           return { hip, knee };
         }
         const armL = buildArm(-1), armR = buildArm(1);
@@ -4624,14 +4658,23 @@
           // Backpack
           ctx.fillStyle = "#d9b380";
           ctx.beginPath(); ctx.ellipse(cx + 16 * u, feetY - 52 * u, 15 * u, 20 * u, 0, 0, Math.PI * 2); ctx.fill();
-          // Legs + sneakers (opposite swing)
+          // Navy cargo shorts + bare legs + accent sneakers (opposite swing)
           [[-1, sw2], [1, -sw2]].forEach(([side, ph]) => {
-            const hipX = cx + side * 8 * u, hipY = feetY - 36 * u;
+            const hipX = cx + side * 8 * u, hipY = feetY - 38 * u;
             const footX = hipX + ph * 13 * u, footY = feetY - Math.max(0, ph) * 5 * u;
-            ctx.strokeStyle = "#27334d"; ctx.lineWidth = 10 * u;
-            ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(footX, footY - 4 * u); ctx.stroke();
-            ctx.fillStyle = "#ffffff";
+            const midX = hipX + (footX - hipX) * 0.42, midY = hipY + (footY - 4 * u - hipY) * 0.42;
+            ctx.strokeStyle = "#ffd9b3"; ctx.lineWidth = 8 * u; // bare leg
+            ctx.beginPath(); ctx.moveTo(midX, midY); ctx.lineTo(footX, footY - 4 * u); ctx.stroke();
+            ctx.strokeStyle = "#27334d"; ctx.lineWidth = 13 * u; // cargo shorts
+            ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(midX, midY); ctx.stroke();
+            ctx.fillStyle = "#31456b"; // cargo side pocket
+            ctx.fillRect(midX + side * 4 * u - 3 * u, midY - 8 * u, 6 * u, 7 * u);
+            ctx.fillStyle = "#ffffff"; // sneaker
             ctx.beginPath(); ctx.ellipse(footX + 3 * u, footY - 2 * u, 8 * u, 4 * u, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#f2ac14"; ctx.lineWidth = 2.4 * u; // yellow stripe
+            ctx.beginPath(); ctx.moveTo(footX - 2 * u, footY - 5 * u); ctx.lineTo(footX + 8 * u, footY - 3 * u); ctx.stroke();
+            ctx.fillStyle = "#1e3f74"; // blue heel accent
+            ctx.beginPath(); ctx.ellipse(footX - 4 * u, footY - 3 * u, 2.6 * u, 3 * u, 0, 0, Math.PI * 2); ctx.fill();
           });
           // Torso: blue jacket, yellow hoodie front
           ctx.fillStyle = "#1e3f74";
@@ -4641,13 +4684,32 @@
           ctx.fillRect(cx + 12 * u, feetY - 68 * u, 4 * u, 26 * u);
           ctx.fillStyle = "#f2ac14";
           ctx.beginPath(); ctx.ellipse(cx, feetY - 52 * u, 12 * u, 16 * u, 0, 0, Math.PI * 2); ctx.fill();
-          // Small shield emblem on left chest
-          ctx.fillStyle = "#162f5c"; ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 1.2 * u;
+          // Hoodie drawstrings
+          ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 2 * u;
+          [-1, 1].forEach((sd) => {
+            ctx.beginPath(); ctx.moveTo(cx + sd * 3 * u, feetY - 66 * u); ctx.lineTo(cx + sd * 4.5 * u, feetY - 54 * u); ctx.stroke();
+            ctx.fillStyle = "#d9b380"; ctx.beginPath(); ctx.arc(cx + sd * 4.5 * u, feetY - 53 * u, 1.4 * u, 0, Math.PI * 2); ctx.fill();
+          });
+          // Jacket front pockets: white diagonal openings
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.4 * u;
+          [-1, 1].forEach((sd) => {
+            ctx.beginPath(); ctx.moveTo(cx + sd * 11 * u, feetY - 40 * u); ctx.lineTo(cx + sd * 17 * u, feetY - 45 * u); ctx.stroke();
+          });
+          // Circular book emblem on left chest
+          ctx.fillStyle = "#162f5c"; ctx.strokeStyle = "#f7efdd"; ctx.lineWidth = 1.4 * u;
+          ctx.beginPath(); ctx.arc(cx + 13 * u, feetY - 57 * u, 5.5 * u, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.moveTo(cx + 13 * u, feetY - 62 * u); ctx.lineTo(cx + 17 * u, feetY - 60 * u);
-          ctx.lineTo(cx + 17 * u, feetY - 55 * u); ctx.quadraticCurveTo(cx + 17 * u, feetY - 51 * u, cx + 13 * u, feetY - 49 * u);
-          ctx.quadraticCurveTo(cx + 9 * u, feetY - 51 * u, cx + 9 * u, feetY - 55 * u);
-          ctx.lineTo(cx + 9 * u, feetY - 60 * u); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.moveTo(cx + 13 * u, feetY - 59 * u);
+          ctx.quadraticCurveTo(cx + 10 * u, feetY - 60.5 * u, cx + 9.5 * u, feetY - 60 * u);
+          ctx.lineTo(cx + 9.5 * u, feetY - 54.5 * u);
+          ctx.quadraticCurveTo(cx + 11.5 * u, feetY - 55 * u, cx + 13 * u, feetY - 53.8 * u);
+          ctx.quadraticCurveTo(cx + 14.5 * u, feetY - 55 * u, cx + 16.5 * u, feetY - 54.5 * u);
+          ctx.lineTo(cx + 16.5 * u, feetY - 60 * u);
+          ctx.quadraticCurveTo(cx + 16 * u, feetY - 60.5 * u, cx + 13 * u, feetY - 59 * u);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = "#f2ac14"; ctx.lineWidth = 1.2 * u;
+          ctx.beginPath(); ctx.moveTo(cx + 13 * u, feetY - 59 * u); ctx.lineTo(cx + 13 * u, feetY - 53.8 * u); ctx.stroke();
           // Arms (opposite to legs)
           [[-1, -sw2], [1, sw2]].forEach(([side, ph]) => {
             const shX = cx + side * 18 * u, shY = feetY - 64 * u;
