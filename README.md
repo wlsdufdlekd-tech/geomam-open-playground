@@ -1,0 +1,19 @@
+# 검암 OPEN 놀이터 (인천검암초등학교) — GitHub Pages 배포 패키지
+
+이 폴더는 `index.html`과 `videos/` 폴더를 분리하여 **GitHub Pages**에서 용량 걱정 없이 고화질 시범 영상을 빠르게 스트리밍할 수 있도록 구성한 배포 패키지입니다.
+
+## 포함된 폴더 구성
+- `index.html` — 검암 OPEN 놀이터 메인 웹앱 (경량화 완료, 실천 인증 사진 얼굴 자동 모자이크 포함)
+- `videos/intro.mp4` — 검암초 3D 아바타 고화질 소개 영상 (자막 포함)
+- `videos/vid_*.mp4` — 49개 놀이 시범 영상 (뻐꾸기술래·달팽이놀이·세계놀이 몰키·진화 가위바위보·가가볼 고화질 AI 시범 영상 반영)
+- `.nojekyll` — GitHub Pages 정적 파일 즉시 서빙용 설정 파일
+
+## GitHub Pages 1분 배포 방법
+1. [GitHub](https://github.com)에 로그인해 새 저장소(Repository)를 만듭니다 (예: `geomam-open-playground`, **Public** 선택).
+2. 압축을 푼 이 폴더 안의 **모든 파일과 `videos` 폴더**를 저장소에 업로드(Add file → Upload files)하고 **Commit changes**를 누릅니다.
+3. 저장소 상단 **Settings → Pages**로 이동합니다.
+4. **Build and deployment → Source**를 `Deploy from a branch`로 두고, Branch를 `main` / `/(root)`로 선택한 뒤 **Save**를 누릅니다.
+5. 1~2분 뒤 표시되는 주소(`https://내아이디.github.io/geomam-open-playground/`)로 접속하면 바로 실행됩니다!
+
+## 새 놀이 시범 영상 추가/교체 방법
+앞으로 새로 만드는 놀이 시범 MP4 파일은 파일명만 해당 놀이 키(예: `vid_kkangtong.mp4`, `vid_gen_egg_tictactoe.mp4`)에 맞춰 `videos/` 폴더에 덮어쓰기 업로드하면 코드 수정 없이 바로 반영됩니다.
