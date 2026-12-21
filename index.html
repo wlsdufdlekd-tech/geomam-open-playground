@@ -246,7 +246,7 @@
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
-          <span><strong>개인정보 보호 모드 작동 중:</strong> 학교 코드 인증 완료 · 실명/연락처 자동 마스킹 · 서버 외부 전송 없음</span>
+          <span><strong>개인정보 보호 모드 작동 중:</strong> 학교 코드 인증 완료 · 실명/연락처 자동 마스킹 · 실천 인증은 학교 구글 시트에 저장</span>
         </div>
         <button id="btn-strip-privacy" type="button" class="underline font-bold text-gold-400 hover:text-gold-100">개인정보 수칙 · 코드 설정</button>
       </div>
@@ -831,7 +831,7 @@
 
             <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
               <input id="rev-privacy-agree" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-navy-700" />
-              <span>개인정보(실명·전화번호·주소 등)를 포함하지 않았으며, 기기 내 안전 저장 방식에 동의합니다.</span>
+              <span>개인정보(실명·전화번호·주소 등)를 포함하지 않았으며, 실천 인증이 학교 구글 시트·드라이브에 저장되는 것에 동의합니다.</span>
             </label>
 
             <button type="submit" class="w-full bg-navy-700 hover:bg-navy-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
@@ -900,7 +900,7 @@
             <li><strong>학교 코드 입장 제한:</strong> 가정통신문·알림장으로 안내된 코드를 입력해야 입장할 수 있습니다.</li>
             <li><strong>민감정보 자동 마스킹:</strong> 전화번호, 이메일, 주민·학번 형태 숫자가 입력되면 자동으로 <code class="bg-white px-1 rounded">***</code> 처리됩니다.</li>
             <li><strong>별명 사용 원칙:</strong> 학생 실명이나 얼굴 사진 대신 ‘3학년 별빛 가족’ 같은 별명을 사용합니다.</li>
-            <li><strong>외부 서버 전송 없음:</strong> 모든 찜·체크리스트·인증 기록은 현재 기기 브라우저에만 안전하게 보관됩니다.</li>
+            <li><strong>저장 방식:</strong> 찜·체크리스트는 현재 기기 브라우저에, 실천 인증 기록과 사진은 학교 구글 시트·드라이브에 보관됩니다.</li>
           </ul>
         </div>
 
