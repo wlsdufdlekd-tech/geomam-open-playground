@@ -4363,7 +4363,7 @@
         arthall: {
           name: "다울림 아트홀",
           viewportTitle: "실제 사진 반영 · 다울림 아트홀 (낮은 무대 · 대형 스크린 · 전면 거울벽 · 오렌지 천장 띠)",
-          desc: "다울림 아트홀입니다. 밝은 회색 타일 바닥과 낮은 무대, 우드 벽의 대형 스크린, 반대쪽 전면 거울벽, 오렌지색 천장 띠와 트랙 스포트라이트까지 실제 모습 그대로 둘러보세요.",
+          desc: "다울림 아트홀입니다. 밝은 회색 타일 바닥과 낮은 무대, 우드 벽의 대형 스크린, 반대쪽 전면 거울벽, 오렌지색 천장 띠까지 실제 모습 그대로 둘러보세요.",
           plays: ["댄스 놀이", "리듬 놀이", "연극 놀이", "발표 놀이"],
           tip: "거울벽에 기대지 않고, 무대 오르내릴 때는 천천히 걸어요.",
           filterSpace: "가상스포츠실·강당"
@@ -5089,15 +5089,6 @@
         archRoof.position.set(0, wallH, 0);
         archRoof.scale.set(0.872, 1, 0.48);
         add(archRoof);
-        // 천장 조명 (아치를 따라 두 줄)
-        const lampMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff6dd, emissiveIntensity: 1.0 });
-        [-3.6, 3.6].forEach((lx) => {
-          for (let lz = -8.4; lz <= 8.4; lz += 2.8) {
-            const ly = wallH + 0.48 * Math.sqrt(Math.max(0.1, archR * archR - Math.pow(lx / 0.872, 2))) - 0.14;
-            const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.09, 14), lampMat);
-            lamp.position.set(lx, ly, lz); add(lamp);
-          }
-        });
 
         // 베이지 벽 텍스처 (타공 패널 느낌)
         const beigeTex = makeCanvasTex(512, 512, (ctx, w, h) => {
@@ -5237,7 +5228,7 @@
         camRadius = 17.5; camTheta = 0.45; camPhi = 1.18;
       }
 
-      // 다울림 아트홀 — 실제 사진 반영: 낮은 무대+대형 스크린, 전면 거울벽, 오렌지 천장 띠, 트랙 스포트라이트, 창가 벤치, 유리문, 롤스크린, 벽시계
+      // 다울림 아트홀 — 실제 사진 반영: 낮은 무대+대형 스크린, 전면 거울벽, 오렌지 천장 띠, 창가 벤치, 유리문, 롤스크린, 벽시계
       function buildArtHall3D() {
         scene3d.background = new THREE.Color(0xf3ead9);
         const W = 14, D = 18, H = 3.7;
@@ -5295,39 +5286,10 @@
           box(1.7, 0.32, D, orangeMat, bx, H - 0.16, 0);
         });
         box(W, 0.32, 1.1, orangeMat, 0, H - 0.16, D / 2 - 0.55);
-        // 오렌지 띠 매입등 + 중앙 원형등
-        const lampMat = std(0xffffff, 0.4, { emissive: 0xfff8e7, emissiveIntensity: 1.1 });
-        [-W / 2 + 0.85, W / 2 - 0.85].forEach((bx) => {
-          for (let lz = -7.6; lz <= 7.7; lz += 1.9) {
-            const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 16), lampMat);
-            lamp.position.set(bx, H - 0.34, lz); add(lamp);
-          }
-        });
-        [-2.6, 2.6].forEach((lx) => {
-          for (let lz = -5.5; lz <= 6.5; lz += 3.0) {
-            const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.05, 16), lampMat);
-            lamp.position.set(lx, H - 0.04, lz); add(lamp);
-          }
-        });
-        // 직사각형 패널등
-        [-2.7, 2.7].forEach((lx) => {
-          [-6.4, -1.2, 4.2].forEach((lz) => box(1.15, 0.06, 2.5, lampMat, lx, H - 0.05, lz));
-        });
         // 천장 에어컨
         [-4.2, 2.8].forEach((az) => {
           box(1.7, 0.18, 1.7, std(0xe8e6df, 0.6), 0, H - 0.1, az);
           box(1.35, 0.06, 1.35, std(0x9aa0a3, 0.7), 0, H - 0.2, az);
-        });
-        // 트랙 스포트라이트 (무대 앞 두 줄)
-        [-5.6, -4.4].forEach((tz) => {
-          box(9.6, 0.07, 0.09, blackMat, 0, H - 0.42, tz);
-          for (let sx = -4.2; sx <= 4.21; sx += 1.68) {
-            const spot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.34, 12), blackMat);
-            spot.position.set(sx, H - 0.62, tz);
-            spot.rotation.x = 0.7; spot.castShadow = true; add(spot);
-            const lens = new THREE.Mesh(new THREE.CircleGeometry(0.1, 14), lampMat);
-            lens.position.set(sx, H - 0.74, tz - 0.12); lens.rotation.x = -0.7 + Math.PI; add(lens);
-          }
         });
 
         // 무대 쪽 벽: 중앙 우드 + 양쪽 타공 패널
@@ -5437,7 +5399,7 @@
         camRadius = 15.5; camTheta = 0.45; camPhi = 1.16;
       }
 
-      // 2) VR스포츠실 — 실제 사진 반영 (파란 중앙 매트+주황 원, 주황 매트, 회색 띠, 클라이밍월+파란 안전매트, 창문+벽 패딩, 흰 대형 스크린, 천장 선풍기·긴 조명·노랑 체크 띠, 이용수칙 게시판, 주황 문)
+      // 2) VR스포츠실 — 실제 사진 반영 (파란 중앙 매트+주황 원, 주황 매트, 회색 띠, 클라이밍월+파란 안전매트, 창문+벽 패딩, 흰 대형 스크린, 천장 선풍기·노랑 체크 띠, 이용수칙 게시판, 주황 문)
       function buildVR3D() {
         scene3d.background = new THREE.Color(0xe8edf2);
         const W = 13, D = 18, H = 3.6;
@@ -5503,14 +5465,6 @@
         [-W / 2 + 0.95, W / 2 - 0.95].forEach((bx) => {
           const band = new THREE.Mesh(new THREE.PlaneGeometry(1.9, D), checkMat);
           band.rotation.x = Math.PI / 2; band.position.set(bx, H - 0.03, 0); add(band);
-        });
-        // 긴 천장 조명 2줄
-        const lampMat = std(0xffffff, 0.4, { emissive: 0xffffff, emissiveIntensity: 1.15 });
-        [-2.9, 2.9].forEach((lx) => {
-          for (let lz = -7.2; lz <= 7.3; lz += 2.9) {
-            const lamp = box(0.85, 0.07, 2.0, lampMat, lx, H - 0.06, lz);
-            lamp.castShadow = false;
-          }
         });
         // 천장 에어컨
         [-3.6, 3.6].forEach((az) => {
@@ -5975,20 +5929,6 @@
           new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.95 }));
         ceil.rotation.x = Math.PI / 2; ceil.position.y = H; add(ceil);
 
-        // 천장 조명: 가운데 직사각형 패널등 + 양쪽 긴 형광등
-        const lampMat = std(0xffffff, 0.35, { emissive: 0xffffff, emissiveIntensity: 1.25 });
-        [-3.45, -1.18, 1.18, 3.45].forEach((lz) => {
-          const lamp = box(1.18, 0.065, 1.92, lampMat, 0, H - 0.045, lz);
-          lamp.castShadow = false;
-          box(1.3, 0.045, 2.04, std(0xd7d9d2, 0.6), 0, H - 0.015, lz).castShadow = false;
-        });
-        [-3.75, 3.75].forEach((lx) => {
-          [-2.75, 0, 2.75].forEach((lz) => {
-            const tube = box(0.3, 0.065, 2.25, lampMat, lx, H - 0.05, lz);
-            tube.castShadow = false;
-            box(0.42, 0.04, 2.38, std(0xd7d9d2, 0.6), lx, H - 0.015, lz).castShadow = false;
-          });
-        });
 
         // 천장 에어컨 송풍구
         box(1.55, 0.16, 1.55, std(0xe9eae3, 0.6), 0, H - 0.09, 0);
