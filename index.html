@@ -4046,11 +4046,11 @@
         const tex = getGeomamCharTextures3D();
 
         // Shared stylized Pixar-like materials matching official Geomam character (1000029604.png)
-        const matSkin    = new THREE.MeshStandardMaterial({ color: 0xF7CEB0, roughness: 0.55, metalness: 0.02 });
-        const matHair    = new THREE.MeshStandardMaterial({ color: 0x5A3A28, roughness: 0.72, metalness: 0.02 });
-        const matBlue    = new THREE.MeshStandardMaterial({ color: 0x1D3E73, roughness: 0.52, metalness: 0.05 });
+        const matSkin    = new THREE.MeshStandardMaterial({ color: 0xFFD9B8, roughness: 0.55, metalness: 0.02 });
+        const matHair    = new THREE.MeshStandardMaterial({ color: 0x6B4226, roughness: 0.72, metalness: 0.02 });
+        const matBlue    = new THREE.MeshStandardMaterial({ color: 0x173A75, roughness: 0.48, emissive: 0x0A1E42, emissiveIntensity: 0.35, metalness: 0.05 });
         const matNavy    = new THREE.MeshStandardMaterial({ color: 0x24344D, roughness: 0.62, metalness: 0.04 });
-        const matYellow  = new THREE.MeshStandardMaterial({ color: 0xF2B705, roughness: 0.55, metalness: 0.04 });
+        const matYellow  = new THREE.MeshStandardMaterial({ color: 0xFFC400, roughness: 0.5, emissive: 0x6B4A00, emissiveIntensity: 0.22, metalness: 0.04 });
         const matCream   = new THREE.MeshStandardMaterial({ color: 0xF2EEE6, roughness: 0.60, metalness: 0.02 });
         const matBeige   = new THREE.MeshStandardMaterial({ color: 0xDFC8A6, roughness: 0.68, metalness: 0.02 });
         const matVisor   = new THREE.MeshStandardMaterial({ color: 0xE2CEB0, roughness: 0.64, metalness: 0.02 });
@@ -4235,10 +4235,10 @@
         backpack.position.set(0, 0.26, -0.23);
         torso.add(backpack);
 
-        const packBody = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 0.17), matBeige));
+        const packBody = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 0.18), matYellow));
         backpack.add(packBody);
 
-        const packTop = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.32, 14), matBeige));
+        const packTop = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 14), matYellow));
         packTop.rotation.z = Math.PI / 2;
         packTop.position.y = 0.18;
         backpack.add(packTop);
@@ -4266,7 +4266,7 @@
 
         // Shoulder straps curving onto chest
         [-1, 1].forEach((side) => {
-          const sStrap = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.34, 0.24), matYellow));
+          const sStrap = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.36, 0.24), matYellow));
           sStrap.position.set(side * 0.135, 0.05, 0.18);
           backpack.add(sStrap);
         });
@@ -4354,47 +4354,47 @@
         headGroup.add(neck);
 
         // Cute stylized head sphere
-        const headMesh = enableCast(new THREE.Mesh(new THREE.SphereGeometry(0.275, 30, 24), matSkin));
-        headMesh.scale.set(1.03, 0.98, 0.97);
-        headMesh.position.y = 0.275;
+        const headMesh = enableCast(new THREE.Mesh(new THREE.SphereGeometry(0.315, 32, 26), matSkin));
+        headMesh.scale.set(1.05, 0.98, 0.96);
+        headMesh.position.y = 0.30;
         headGroup.add(headMesh);
 
         // 3D Ears
         [-1, 1].forEach((side) => {
           const ear = enableCast(new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), matSkin));
           ear.scale.set(0.55, 1.0, 0.82);
-          ear.position.set(side * 0.275, 0.255, -0.01);
+          ear.position.set(side * 0.315, 0.275, -0.01);
           headGroup.add(ear);
         });
 
         // Expressive glossy 3D eyes with white catchlights + cute eyebrows
         [-1, 1].forEach((side) => {
           const eyeGroup = new THREE.Group();
-          eyeGroup.position.set(side * 0.095, 0.285, 0.238);
+          eyeGroup.position.set(side * 0.108, 0.30, 0.272);
           eyeGroup.rotation.y = side * 0.22;
 
           // White sclera rim
-          const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.046, 14, 12), matWhite);
-          sclera.scale.set(1.0, 1.16, 0.55);
+          const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.058, 16, 14), matWhite);
+          sclera.scale.set(1.0, 1.24, 0.5);
           eyeGroup.add(sclera);
 
           // Glossy dark-brown iris
-          const iris = new THREE.Mesh(new THREE.SphereGeometry(0.038, 14, 12), matEyeDark);
-          iris.scale.set(1.0, 1.15, 0.55);
+          const iris = new THREE.Mesh(new THREE.SphereGeometry(0.047, 16, 14), matEyeDark);
+          iris.scale.set(1.0, 1.22, 0.5);
           iris.position.set(0, -0.002, 0.012);
           eyeGroup.add(iris);
 
           // Big upper-left white catchlight + tiny lower sparkle
-          const glow1 = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), matEyeGlow);
-          glow1.position.set(0.013, 0.016, 0.032);
+          const glow1 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), matEyeGlow);
+          glow1.position.set(0.016, 0.02, 0.036);
           eyeGroup.add(glow1);
           const glow2 = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 8, 8), matEyeGlow);
-          glow2.position.set(-0.011, -0.015, 0.032);
+          glow2.position.set(-0.013, -0.018, 0.036);
           eyeGroup.add(glow2);
 
           // Cute curved dark-brown eyebrow
           const brow = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.018, 0.018), matHair);
-          brow.position.set(0, 0.078, 0.01);
+          brow.position.set(0, 0.095, 0.012);
           brow.rotation.z = -side * 0.10;
           eyeGroup.add(brow);
 
@@ -4404,33 +4404,50 @@
         // Cute small 3D nose nub
         const nose = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), matSkin);
         nose.scale.set(1.0, 0.85, 0.9);
-        nose.position.set(0, 0.235, 0.272);
+        nose.position.set(0, 0.245, 0.305);
         headGroup.add(nose);
 
         // Curved front smile + rosy cheeks overlay
         if (tex && tex.smileTex) {
           const smilePatch = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.272, 0.265, 0.125, 20, 1, true, -0.58, 1.16),
+            new THREE.CylinderGeometry(0.312, 0.304, 0.13, 22, 1, true, -0.58, 1.16),
             new THREE.MeshBasicMaterial({ map: tex.smileTex, transparent: true, depthWrite: false })
           );
-          smilePatch.position.set(0, 0.185, 0.006);
+          smilePatch.position.set(0, 0.19, 0.006);
           headGroup.add(smilePatch);
         }
 
+        // Anime blush discs on both cheeks
+        [-1, 1].forEach((side) => {
+          const blush = new THREE.Mesh(
+            new THREE.CircleGeometry(0.047, 18),
+            new THREE.MeshBasicMaterial({ color: 0xF78DA0, transparent: true, opacity: 0.62, depthWrite: false })
+          );
+          blush.scale.set(1.35, 0.72, 1);
+          blush.position.set(side * 0.192, 0.205, 0.252);
+          blush.rotation.y = side * 0.58;
+          headGroup.add(blush);
+          // Brown side hair lock falling beside the ear
+          const lock = enableCast(new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), matHair));
+          lock.scale.set(0.55, 1.55, 0.8);
+          lock.position.set(side * 0.30, 0.30, 0.045);
+          headGroup.add(lock);
+        });
+
         // Layered dark-brown hair (back dome + sideburns + front bangs tufts peeking under cap)
         const hairBack = enableCast(new THREE.Mesh(
-          new THREE.SphereGeometry(0.292, 24, 18, 0, Math.PI * 2, 0.15, Math.PI * 0.62),
+          new THREE.SphereGeometry(0.335, 26, 20, 0, Math.PI * 2, 0.15, Math.PI * 0.62),
           matHair
         ));
-        hairBack.position.set(0, 0.295, -0.028);
+        hairBack.position.set(0, 0.325, -0.032);
         headGroup.add(hairBack);
 
         // Front bangs tufts
         [
-          { x: -0.15, y: 0.385, z: 0.205, rz: 0.42, s: 0.068 },
-          { x: -0.06, y: 0.405, z: 0.235, rz: 0.18, s: 0.074 },
-          { x:  0.04, y: 0.408, z: 0.238, rz: -0.15, s: 0.076 },
-          { x:  0.14, y: 0.388, z: 0.208, rz: -0.40, s: 0.068 }
+          { x: -0.17, y: 0.425, z: 0.235, rz: 0.42, s: 0.075 },
+          { x: -0.07, y: 0.448, z: 0.268, rz: 0.18, s: 0.082 },
+          { x:  0.045, y: 0.45, z: 0.27, rz: -0.15, s: 0.084 },
+          { x:  0.16, y: 0.428, z: 0.238, rz: -0.40, s: 0.075 }
         ].forEach((b) => {
           const tuft = enableCast(new THREE.Mesh(new THREE.SphereGeometry(b.s, 12, 10), matHair));
           tuft.scale.set(1.1, 0.85, 0.65);
@@ -4441,43 +4458,43 @@
 
         // === ROYAL-BLUE & BEIGE "검암초" BASEBALL CAP ===
         const capGroup = new THREE.Group();
-        capGroup.position.set(0, 0.365, -0.008);
+        capGroup.position.set(0, 0.405, -0.008);
         capGroup.rotation.x = -0.11; // slight cheerful tilt
         headGroup.add(capGroup);
 
         const capDome = enableCast(new THREE.Mesh(
-          new THREE.SphereGeometry(0.304, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.54),
+          new THREE.SphereGeometry(0.348, 30, 18, 0, Math.PI * 2, 0, Math.PI * 0.54),
           matBlue
         ));
         capGroup.add(capDome);
 
         const capBtn = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), matNavy);
-        capBtn.position.y = 0.304;
+        capBtn.position.y = 0.348;
         capGroup.add(capBtn);
 
         // Curved beige visor/brim extending forward (+Z)
         const visor = enableCast(new THREE.Mesh(
-          new THREE.CylinderGeometry(0.285, 0.305, 0.026, 22, 1, false, -0.82, 1.64),
+          new THREE.CylinderGeometry(0.325, 0.348, 0.028, 24, 1, false, -0.82, 1.64),
           matVisor
         ));
         visor.scale.set(1.02, 1.0, 1.48);
-        visor.position.set(0, 0.015, 0.115);
+        visor.position.set(0, 0.015, 0.13);
         visor.rotation.x = 0.14;
         capGroup.add(visor);
 
         // Curved front gold "검암초" emblem on cap dome
         if (tex && tex.capTex) {
           const capTextPatch = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.307, 0.307, 0.125, 22, 1, true, -0.52, 1.04),
+            new THREE.CylinderGeometry(0.351, 0.351, 0.14, 24, 1, true, -0.52, 1.04),
             new THREE.MeshBasicMaterial({ map: tex.capTex, transparent: true, depthWrite: false })
           );
-          capTextPatch.position.set(0, 0.115, 0.005);
+          capTextPatch.position.set(0, 0.13, 0.005);
           capGroup.add(capTextPatch);
         }
 
         // Beige adjustable strap on back of cap
         const capStrap = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.036, 0.032), matVisor);
-        capStrap.position.set(0, 0.025, -0.295);
+        capStrap.position.set(0, 0.025, -0.338);
         capGroup.add(capStrap);
 
         g.userData = {
@@ -4680,21 +4697,17 @@
         // 반대쪽 끝 회색 문 2개 + 비상구 표시
         const doorMat = new THREE.MeshStandardMaterial({ color: 0xb9bcbe, roughness: 0.6 });
         [-2.6, 2.6].forEach((dx) => {
-          box(2.3, 2.5, 0.14, new THREE.MeshStandardMaterial({ color: 0x8f9296, roughness: 0.6 }), dx, 1.25, D / 2 - 0.08);
-          box(1.05, 2.34, 0.1, doorMat, dx - 0.55, 1.17, D / 2 - 0.14);
-          box(1.05, 2.34, 0.1, doorMat, dx + 0.55, 1.17, D / 2 - 0.14);
-          box(0.3, 0.05, 0.06, blackMat, dx - 0.18, 1.05, D / 2 - 0.22);
-          box(0.3, 0.05, 0.06, blackMat, dx + 0.18, 1.05, D / 2 - 0.22);
+          box(2.3, 2.5, 0.14, new THREE.MeshStandardMaterial({ color: 0x8f9296, roughness: 0.6 }), dx, 1.25, D / 2 - 0.07);
+          box(1.05, 2.34, 0.08, doorMat, dx - 0.55, 1.17, D / 2 - 0.12);
+          box(1.05, 2.34, 0.08, doorMat, dx + 0.55, 1.17, D / 2 - 0.12);
+          box(0.3, 0.05, 0.06, blackMat, dx - 0.18, 1.05, D / 2 - 0.19);
+          box(0.3, 0.05, 0.06, blackMat, dx + 0.18, 1.05, D / 2 - 0.19);
           const exit = box(0.55, 0.22, 0.08,
-            new THREE.MeshStandardMaterial({ color: 0x16a34a, emissive: 0x22c55e, emissiveIntensity: 0.8 }), dx, 2.72, D / 2 - 0.16);
+            new THREE.MeshStandardMaterial({ color: 0x16a34a, emissive: 0x22c55e, emissiveIntensity: 0.8 }), dx, 2.72, D / 2 - 0.04);
           exit.castShadow = false;
         });
         // 디지털 시계 (문 위)
-        box(0.6, 0.24, 0.08, blackMat, 5.6, 2.85, D / 2 - 0.14);
-
-        const char1 = buildGeomamMiniChar(-2.4, 0, -3.4);
-        rootGroup3d.add(char1);
-        animatedActors3d.push({ mesh: char1, baseY: 0, speed: 3.0, amp: 0.15 });
+        box(0.6, 0.24, 0.08, blackMat, 5.6, 2.85, D / 2 - 0.04);
         camTarget.set(0, 2.0, -1.0);
         camRadius = 17.5; camTheta = 0.45; camPhi = 1.18;
       }
@@ -4867,18 +4880,18 @@
         });
         // 유리 출입문 (거울벽 쪽)
         const doorZ = 7.0;
-        box(0.12, 2.75, 2.5, std(0x9aa3a8, 0.4), -W / 2 + 0.07, 1.38, doorZ);
+        box(0.12, 2.75, 2.5, std(0x9aa3a8, 0.4), -W / 2 + 0.06, 1.38, doorZ);
         [-0.6, 0.6].forEach((oz) => {
-          box(0.07, 2.55, 1.12, std(0xbcd4de, 0.1, { metalness: 0.3, transparent: true, opacity: 0.75 }), -W / 2 + 0.12, 1.32, doorZ + oz);
+          box(0.07, 2.55, 1.12, std(0xbcd4de, 0.1, { metalness: 0.3, transparent: true, opacity: 0.75 }), -W / 2 + 0.095, 1.32, doorZ + oz);
           const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.85, 10), std(0xc7ccd1, 0.3, { metalness: 0.7 }));
-          handle.position.set(-W / 2 + 0.24, 1.25, doorZ + oz * 0.28); add(handle);
+          handle.position.set(-W / 2 + 0.16, 1.25, doorZ + oz * 0.28); add(handle);
           // 문 아래 나무 그림 느낌의 노란 원
           const decal = new THREE.Mesh(new THREE.CircleGeometry(0.24, 18), std(0xf2b53a, 0.7));
           decal.rotation.y = Math.PI / 2;
-          decal.position.set(-W / 2 + 0.17, 0.55, doorZ + oz); add(decal);
+          decal.position.set(-W / 2 + 0.135, 0.55, doorZ + oz); add(decal);
         });
         box(0.08, 0.3, 2.3, std(0x1e3a5f, 0.6), -W / 2 + 0.17, 1.55, doorZ);
-        const exitSign = box(0.08, 0.26, 0.6, std(0x16a34a, 0.5, { emissive: 0x22c55e, emissiveIntensity: 0.8 }), -W / 2 + 0.14, 2.95, doorZ);
+        const exitSign = box(0.08, 0.26, 0.6, std(0x16a34a, 0.5, { emissive: 0x22c55e, emissiveIntensity: 0.8 }), -W / 2 + 0.04, 2.95, doorZ);
         exitSign.castShadow = false;
         // 노란 기둥 패드 (왼쪽)
         [-6.2, -0.2, 5.4].forEach((pz) => {
@@ -4895,10 +4908,6 @@
           const spk = box(0.42, 0.55, 0.6, blackMat, sx, 3.05, sz);
           spk.rotation.z = sx < 0 ? -0.25 : 0.25;
         });
-
-        const char1 = buildGeomamMiniChar(-2.2, 0, -1.6);
-        rootGroup3d.add(char1);
-        animatedActors3d.push({ mesh: char1, baseY: 0, speed: 3.2, amp: 0.15 });
         camTarget.set(0, 1.7, -1.0);
         camRadius = 15.5; camTheta = 0.45; camPhi = 1.16;
       }
@@ -5019,15 +5028,15 @@
           panel.position.set(px, H / 2, -D / 2 + 0.06); add(panel);
         });
         // 주황 문 (스크린 오른쪽)
-        box(1.15, 2.35, 0.1, std(0xe87c2e, 0.65), 5.35, 1.18, -D / 2 + 0.07);
+        box(1.15, 2.35, 0.1, std(0xe87c2e, 0.65), 5.35, 1.18, -D / 2 + 0.10);
         const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), std(0xc7ccd1, 0.3, { metalness: 0.7 }));
-        knob.position.set(4.95, 1.12, -D / 2 + 0.16); add(knob);
-        box(1.15, 0.5, 0.08, glassMat, 5.35, 2.85, -D / 2 + 0.06);
+        knob.position.set(4.95, 1.12, -D / 2 + 0.19); add(knob);
+        box(1.15, 0.5, 0.08, glassMat, 5.35, 2.85, -D / 2 + 0.09);
 
         // 반대쪽 벽 (입구 쪽): 크림색 문 + 노랑 체크 띠
         box(W, H, 0.14, wallMat, 0, H / 2, D / 2 + 0.02);
-        box(1.25, 2.4, 0.1, std(0xe9e2d2, 0.7), 5.2, 1.2, D / 2 - 0.07);
-        const knob2 = knob.clone(); knob2.position.set(4.75, 1.12, D / 2 - 0.16); add(knob2);
+        box(1.25, 2.4, 0.1, std(0xe9e2d2, 0.7), 5.2, 1.2, D / 2 - 0.10);
+        const knob2 = knob.clone(); knob2.position.set(4.75, 1.12, D / 2 - 0.19); add(knob2);
         const backCheck = new THREE.Mesh(new THREE.PlaneGeometry(2.2, H), checkMat);
         backCheck.position.set(-5.4, H / 2, D / 2 - 0.06); backCheck.rotation.y = Math.PI; add(backCheck);
 
@@ -5153,10 +5162,6 @@
           box(0.56, 0.5, 0.86, yellowMat, W / 2 - 0.28, H - 0.25, pz);
           box(0.56, 1.0, 0.86, grayPadMat, W / 2 - 0.28, 0.5, pz);
         });
-
-        const char1 = buildGeomamMiniChar(-2.0, 0, -1.5);
-        rootGroup3d.add(char1);
-        animatedActors3d.push({ mesh: char1, baseY: 0, speed: 3.4, amp: 0.16 });
         camTarget.set(0, 1.6, -1.2);
         camRadius = 15.5; camTheta = 0.5; camPhi = 1.14;
       }
@@ -5194,6 +5199,30 @@
         tv.position.set(3.5, 1.9, -D / 2 + 0.1);
         rootGroup3d.add(tv);
 
+        // Classroom doors on BOTH sides, backs exactly flush with front wall (z = -D/2)
+        const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x8a6a48, roughness: 0.6 });
+        const doorPanelMat = new THREE.MeshStandardMaterial({ color: 0xc9a06c, roughness: 0.55 });
+        const doorGlassMat = new THREE.MeshStandardMaterial({ color: 0xdbf0ff, emissive: 0xbae6fd, emissiveIntensity: 0.35 });
+        const handleMat = new THREE.MeshStandardMaterial({ color: 0x9aa3ab, metalness: 0.7, roughness: 0.3 });
+        [-5.05, 5.3].forEach((dx) => {
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.28, 0.08), doorFrameMat);
+          frame.position.set(dx, 1.14, -D / 2 + 0.04); // back face at z=-D/2 (touching wall)
+          rootGroup3d.add(frame);
+          const panel = new THREE.Mesh(new THREE.BoxGeometry(0.92, 2.14, 0.06), doorPanelMat);
+          panel.position.set(dx, 1.07, -D / 2 + 0.07);
+          panel.castShadow = true;
+          rootGroup3d.add(panel);
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.62, 0.02), doorGlassMat);
+          win.position.set(dx, 1.62, -D / 2 + 0.105);
+          rootGroup3d.add(win);
+          const inset = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.78, 0.02), doorFrameMat);
+          inset.position.set(dx, 0.62, -D / 2 + 0.105);
+          rootGroup3d.add(inset);
+          const handle = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), handleMat);
+          handle.position.set(dx + (dx < 0 ? 0.34 : -0.34), 1.05, -D / 2 + 0.135);
+          rootGroup3d.add(handle);
+        });
+
         // Collaborative Desk Groups (4 groups of 4 desks)
         const deskTopMat = new THREE.MeshStandardMaterial({ color: 0xd9a870, roughness: 0.55 });
         const legMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.3 });
@@ -5223,10 +5252,6 @@
           locker.position.set(lx, 0.58, D / 2 - 0.35);
           rootGroup3d.add(locker);
         }
-
-        const char1 = buildGeomamMiniChar(-2.2, 0, -1.6);
-        rootGroup3d.add(char1);
-        animatedActors3d.push({ mesh: char1, baseY: 0, speed: 2.6, amp: 0.12 });
         camTarget.set(0, 1.3, 0);
         camRadius = 11.5; camTheta = 0.72; camPhi = 1.05;
       }
@@ -5380,10 +5405,6 @@
         }
         for (let tx = -12; tx <= 14; tx += 2.6) addTree(tx, 13.0, 1.15);
         for (let tz = -10; tz <= 10; tz += 3.3) addTree(14.6, tz, 0.95);
-
-        const char1 = buildGeomamMiniChar(7.5, 0, -2.5);
-        rootGroup3d.add(char1);
-        animatedActors3d.push({ mesh: char1, baseY: 0, speed: 3.0, amp: 0.16 });
         camTarget.set(1.5, 1.5, 0);
         camRadius = 24.5; camTheta = 0.72; camPhi = 0.96;
       }
