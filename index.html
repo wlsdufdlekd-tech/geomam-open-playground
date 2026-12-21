@@ -2733,6 +2733,7 @@
 
       // Video chapter buttons
       const mainVideo = document.getElementById("main-demo-video");
+      if (mainVideo) { mainVideo.muted = true; mainVideo.play().catch(() => {}); }
             const chapterBtns = document.querySelectorAll(".chapter-btn");
 
 
