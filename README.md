@@ -9,8 +9,10 @@
 - `.nojekyll` — GitHub Pages 정적 파일 즉시 서빙용 설정 파일
 
 ## 3D 캐릭터 모델 (`models/`)
-- `models/geomam-character.glb` — 3D 공간 탭에서 3인칭으로 산책하는 검암초 캐릭터 리깅 모델(3.1MB). v3 형상(Tripo H2.5)을 46,000면으로 경량화하고 정면·옆면·뒷면 시트를 xatlas UV로 투영 베이킹한 외형·텍스처(2048² 베이스컬러 JPEG, NORMAL 포함, 발바닥 y=0·정면 +Z·높이 1.0 단위)는 그대로 유지하고, **인간형 관절 19개(Hips·Spine·Chest·Neck·Head·좌우 Shoulder/Arm/ForeArm/Hand·UpLeg/Leg/Foot)와 스킨 웨이트, `Idle`(2.4s 루프)·`Walk`(1.0s 루프)·`Jump`(0.85s)** 스켈레톤 애니메이션 클립을 추가했습니다. 정지 자세에서는 기존 모델과 픽셀 단위로 동일합니다.
-- `index.html`은 Three.js r128 + CDN `GLTFLoader`(+ `SkeletonUtils.clone`으로 스킨 메시 복제)로 이 파일을 불러오고, `THREE.AnimationMixer`로 상태 전환(대기 Idle ↔ 걷기 Walk ↔ 점프 Jump 크로스페이드, 걷기 속도에 따른 `timeScale` 조절)을 처리합니다. 로딩 중이거나 파일을 불러오지 못하면 기존 절차적 캐릭터가 그대로 폴백으로 표시됩니다.
+- `models/geomam-character.glb` — 3D 공간 탭에서 3인칭으로 산책·달리기하는 검암초 캐릭터 리깅 모델(3.2MB). v3 형상(Tripo H2.5)을 46,000면으로 경량화하고 정면·옆면·뒷면 시트를 xatlas UV로 투영 베이킹한 외형·텍스처(2048² 베이스컬러 JPEG, NORMAL 포함, 발바닥 y=0·정면 +Z·높이 1.0 단위)는 그대로 유지하고, **인간형 관절 19개(Hips·Spine·Chest·Neck·Head·좌우 Shoulder/Arm/ForeArm/Hand·UpLeg/Leg/Foot)와 스킨 웨이트, `Idle`(2.4s 루프)·`Walk`(1.0s 루프, v2)·`Run`(0.625s 루프)·`Jump`(0.85s)** 스켈레톤 애니메이션 클립을 담았습니다. 정지 자세와 Idle·Jump는 이전 버전과 픽셀 단위로 동일합니다.
+  - **Walk v2**: 2-bone IK 다리 + 발뒤꿈치→발끝 롤링(접지한 발이 일정한 보폭 속도로 뒤로 밀려 미끄러짐 없음), 무릎 쿠션, 팔을 몸 옆으로 내리고 팔꿈치 22~35° 굽힘, 상하 바운스 약 ±18mm(35.7mm), 골반·어깨 반대 회전, 몸통 4° 앞 기울기. 한 주기 보폭 0.632(모델 단위).
+  - **Run**: 0.625s 루프 — 몸통 약 14° 앞 기울기, 팔꿈치 78~90° 굽혀 ±42° 스윙, 높은 무릎·큰 보폭(한 주기 0.972)·양발이 지면에서 떨어지는 공중 체공 구간, 상하 바운스 31.6mm.
+- `index.html`은 Three.js r128 + CDN `GLTFLoader`(+ `SkeletonUtils.clone`으로 스킨 메시 복제)로 이 파일을 불러오고, `THREE.AnimationMixer` 상태 머신으로 **공중=`Jump` → 달리기 이동 중=`Run` → 걷기 이동 중=`Walk` → 정지=`Idle`**을 크로스페이드(0.16~0.22s)합니다. 이동 속도는 걷기 1.0(운동장 1.15)/s, 달리기는 `Shift` 키를 누르거나 3D 화면 아래 **[달리기 (Shift)]** 토글 버튼(모바일·PC 공용)으로 걷기의 1.7배(1.7/s)가 되고, 클립의 `timeScale`을 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로 맞춰 발이 땅에서 미끄러지지 않습니다. 로딩 중이거나 파일을 불러오지 못하면 기존 절차적 캐릭터가 그대로 폴백으로 표시됩니다.
 
 ## GitHub Pages 1분 배포 방법
 1. [GitHub](https://github.com)에 로그인해 새 저장소(Repository)를 만듭니다 (예: `geomam-open-playground`, **Public** 선택).

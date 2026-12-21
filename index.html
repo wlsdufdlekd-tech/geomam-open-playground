@@ -598,11 +598,16 @@
                   <button type="button" data-move="right" aria-label="오른쪽 이동" class="dpad-btn w-8 h-8 rounded-lg bg-white/15 hover:bg-gold-500 hover:text-navy-900 text-white font-bold text-xs flex items-center justify-center transition">▶</button>
                 </div>
               </div>
-              <button id="btn-3d-jump" type="button" class="absolute bottom-3 left-36 bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold text-xs px-3.5 py-2 rounded-full shadow-lg border-2 border-white/40 transition">
-                점프 (Space)
-              </button>
-              <div class="hidden md:block absolute bottom-3 left-64 bg-navy-900/75 backdrop-blur-sm text-slate-100 text-[11px] px-3 py-1.5 rounded-full border border-white/15 pointer-events-none">
-                이동: 방향키/WASD · 점프: Space · 시점: 드래그
+              <div class="absolute bottom-3 left-36 flex flex-col md:flex-row items-start md:items-center gap-1.5 md:gap-2">
+                <button id="btn-3d-jump" type="button" class="bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold text-xs px-3 py-2 rounded-full shadow-lg border-2 border-white/40 transition">
+                  점프 (Space)
+                </button>
+                <button id="btn-3d-run" type="button" aria-pressed="false" title="달리기 모드 전환 (Shift 키를 누르고 있어도 달립니다)" class="bg-white/15 hover:bg-emerald-400 hover:text-navy-900 active:scale-95 text-white font-bold text-xs px-3 py-2 rounded-full shadow-lg border-2 border-white/30 transition">
+                  달리기 (Shift)
+                </button>
+                <div class="hidden md:block ml-1 bg-navy-900/75 backdrop-blur-sm text-slate-100 text-[11px] px-3 py-1.5 rounded-full border border-white/15 pointer-events-none">
+                  이동: 방향키/WASD · 점프: Space · 달리기: Shift
+                </div>
               </div>
               <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
                 <button id="btn-3d-zoom-in" type="button" aria-label="확대" class="w-8 h-8 rounded-full bg-navy-900/80 hover:bg-navy-700 text-white flex items-center justify-center border border-white/20 font-bold">+</button>
@@ -4392,6 +4397,9 @@
       let explorerChar3d = null;
       const explorerKeys = { up: false, down: false, left: false, right: false };
       let explorerWalkPhase = 0;
+      let explorerRunHold = false;    // Shift 키를 누르고 있는 동안
+      let explorerRunToggle = false;  // [달리기 (Shift)] 버튼으로 켜 둔 동안 (모바일·PC 공용)
+      let explorerRunMode = false;    // hold || toggle
       const SPACE3D_BOUNDS = {
         gym: { minX: -6.7, maxX: 6.7, minZ: -10.0, maxZ: 9.5, startX: 0, startZ: 4.0, landmarks: [
           { x: 0, z: -7.0, label: "무대 · 긴 검은 전광판" },
@@ -5044,7 +5052,13 @@
       const GEOMAM_GLB_UNIT_HEIGHT = 1.0;   // GLB 모델 높이(로컬 단위: 발바닥 y=0, 머리 끝 y=1.0)
       const GEOMAM_GLB_EMISSIVE = 0.22;     // 실내 조명에서도 원본 시트 색감을 유지하는 자체 발광 보정
       let geomamGlbTemplate = null;
-      let geomamGlbClips = [];       // Idle / Walk / Jump 스켈레톤 애니메이션 클립
+      let geomamGlbClips = [];       // Idle / Walk / Run / Jump 스켈레톤 애니메이션 클립
+      // animate.py(v2)에서 굽는 한 주기 보폭(모델 로컬 단위, 키 1.0 기준). 클립 한 주기 동안 접지한 발이
+      // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
+      // 맞추면 발이 땅에서 미끄러지지 않습니다.
+      const GEOMAM_WALK_STRIDE = 0.632;   // Walk 1.0s 루프
+      const GEOMAM_RUN_STRIDE = 0.9722;   // Run 0.625s 루프
+      const GEOMAM_RUN_SPEED_MULT = 1.7;  // 달리기 이동 속도 = 걷기 × 1.7
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
       const geomamGlbWaiters = [];
@@ -5169,7 +5183,7 @@
           g.userData.leftLeg = null; g.userData.rightLeg = null;
           g.userData.leftArm = null; g.userData.rightArm = null;
           g.userData.torso = null; g.userData.headGroup = null; g.userData.backpack = null;
-          // 스켈레톤 애니메이션 상태 머신: Idle(대기) · Walk(걷기) · Jump(점프)
+          // 스켈레톤 애니메이션 상태 머신: Idle(대기) · Walk(걷기) · Run(달리기) · Jump(점프)
           const mixer = new THREE.AnimationMixer(model);
           const actions = {};
           (geomamGlbClips || []).forEach((clip) => {
@@ -6890,7 +6904,10 @@
           const ud = explorerChar3d.userData;
           const moveForward = (explorerKeys.up ? 1 : 0) - (explorerKeys.down ? 1 : 0);
           const moveRight = (explorerKeys.right ? 1 : 0) - (explorerKeys.left ? 1 : 0);
-          const maxSpd = currentSpace3d === "playground" ? 5.5 : 3.8;
+          // 걷기/달리기 이동 속도: 클립 보폭과의 동기(timeScale)가 자연스러운 범위에 머물도록
+          // 캐릭터 키(1.2~1.38) 기준의 실제 보행 속도로 정했습니다. (playground는 캐릭터가 1.15배 커서 같은 비율로 빠름)
+          const baseMoveSpd = currentSpace3d === "playground" ? 1.15 : 1.0;
+          const maxSpd = baseMoveSpd * (explorerRunMode ? GEOMAM_RUN_SPEED_MULT : 1.0);
 
           let wishX = 0, wishZ = 0;
           if (moveForward !== 0 || moveRight !== 0) {
@@ -7065,17 +7082,18 @@
             const actions = ud.actions || {};
             const mixer = ud.mixer;
             if (mixer && actions.Idle) {
+              // 이동 중 클립: 달리기 모드면 Run, 아니면 Walk. 착지 직후에는 점프 클립의 착지 동작을 마저 보여줍니다.
+              const moveClip = (explorerRunMode && actions.Run) ? "Run" : "Walk";
               let want = "Idle";
               if (!ud.grounded) {
                 want = "Jump";
               } else if (ud.animState === "Jump") {
-                // 착지 후 점프 클립의 착지→복귀 동작을 마저 보여주고 부드럽게 전환합니다.
                 const jt = actions.Jump ? actions.Jump.time : 1;
-                if (spdRatio > 0.25 && jt > 0.62) want = "Walk";
+                if (spd > 0.25 && jt > 0.62) want = moveClip;
                 else if (jt < 0.80) want = "Jump";
-                else want = spdRatio > 0.06 ? "Walk" : "Idle";
+                else want = spd > 0.06 ? moveClip : "Idle";
               } else {
-                want = spdRatio > 0.06 ? "Walk" : "Idle";
+                want = spd > 0.06 ? moveClip : "Idle";
               }
               if (want !== ud.animState) {
                 const prev = ud.animState;
@@ -7086,13 +7104,24 @@
                     to.reset().fadeIn(0.06).play();
                     if (from) from.fadeOut(0.10);
                   } else {
-                    to.reset().fadeIn(prev === "Jump" ? 0.22 : 0.18).play();
-                    if (from) from.fadeOut(prev === "Jump" ? 0.22 : 0.18);
+                    const fade = prev === "Jump" ? 0.22 : 0.16;
+                    to.reset().fadeIn(fade).play();
+                    if (from) from.fadeOut(fade);
                   }
                 }
                 ud.animState = want;
               }
-              if (actions.Walk) actions.Walk.timeScale = 0.72 + 0.78 * spdRatio;
+              // 발 미끄러짐(foot sliding) 제거: 실제 이동 속도(spd)와 클립의 지면 이동 속도를 정확히 맞춥니다.
+              //   클립 지면 속도(월드 단위/s, timeScale 1) = 보폭 × 캐릭터 스케일 ÷ 클립 길이
+              const charScale = explorerChar3d.scale.x || 1;
+              if (actions.Walk) {
+                const walkGround = GEOMAM_WALK_STRIDE * charScale / actions.Walk.getClip().duration;
+                actions.Walk.timeScale = Math.max(0.35, spd / walkGround);
+              }
+              if (actions.Run) {
+                const runGround = GEOMAM_RUN_STRIDE * charScale / actions.Run.getClip().duration;
+                actions.Run.timeScale = Math.max(0.35, spd / runGround);
+              }
               if (actions.Jump) actions.Jump.timeScale = 1.0;
               mixer.update(dt);
             }
@@ -7367,16 +7396,40 @@
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { explorerKeys.left = true; e.preventDefault(); }
         if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { explorerKeys.right = true; e.preventDefault(); }
         if (e.code === "Space" || e.key === " ") { triggerExplorerJump(); e.preventDefault(); }
+        if (e.key === "Shift") { explorerRunHold = true; updateExplorerRunMode(); }
       });
       window.addEventListener("keyup", (e) => {
         if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") explorerKeys.up = false;
         if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") explorerKeys.down = false;
         if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") explorerKeys.left = false;
         if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") explorerKeys.right = false;
+        if (e.key === "Shift") { explorerRunHold = false; updateExplorerRunMode(); }
       });
 
       const btnJump3d = document.getElementById("btn-3d-jump");
       if (btnJump3d) btnJump3d.addEventListener("click", (ev) => { ev.stopPropagation(); triggerExplorerJump(); });
+
+      // 달리기 모드: Shift 키(누르는 동안) 또는 [달리기 (Shift)] 토글 버튼(모바일·PC 공용)
+      function updateExplorerRunMode() {
+        explorerRunMode = explorerRunHold || explorerRunToggle;
+        const btn = document.getElementById("btn-3d-run");
+        if (btn) {
+          btn.setAttribute("aria-pressed", explorerRunMode ? "true" : "false");
+          btn.className = explorerRunMode
+            ? "bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-navy-900 font-extrabold text-xs px-3 py-2 rounded-full shadow-lg border-2 border-white/70 transition"
+            : "bg-white/15 hover:bg-emerald-400 hover:text-navy-900 active:scale-95 text-white font-bold text-xs px-3 py-2 rounded-full shadow-lg border-2 border-white/30 transition";
+        }
+      }
+      const btnRun3d = document.getElementById("btn-3d-run");
+      if (btnRun3d) btnRun3d.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        explorerRunToggle = !explorerRunToggle;
+        updateExplorerRunMode();
+      });
+      window.addEventListener("blur", () => {
+        explorerKeys.up = false; explorerKeys.down = false; explorerKeys.left = false; explorerKeys.right = false;
+        if (explorerRunHold) { explorerRunHold = false; updateExplorerRunMode(); }
+      });
 
       document.querySelectorAll(".dpad-btn").forEach((btn) => {
         const dir = btn.getAttribute("data-move");
@@ -7469,6 +7522,8 @@
           animClips: u && u.actions ? Object.keys(u.actions) : null,
           animTimeScales: u && u.actions ? Object.fromEntries(Object.keys(u.actions).map((k) => [k, u.actions[k].getEffectiveTimeScale()])) : null,
           animWeights: u && u.actions ? Object.fromEntries(Object.keys(u.actions).map((k) => [k, u.actions[k].getEffectiveWeight()])) : null,
+          speed: (u && typeof u.velX === "number") ? Math.hypot(u.velX, u.velZ) : 0,
+          runMode: explorerRunMode, runHold: explorerRunHold, runToggle: explorerRunToggle,
           boneQ, skinnedCount,
           box, glbTemplate: !!geomamGlbTemplate, glbFailed: geomamGlbFailed,
           fallback2d: use2D3DFallback, activeTab: state.activeTab,
