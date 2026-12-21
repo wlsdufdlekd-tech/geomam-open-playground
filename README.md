@@ -8,6 +8,10 @@
 - `videos/vid_*.mp4` — 49개 놀이 시범 영상 (뻐꾸기술래·달팽이놀이·세계놀이 몰키·진화 가위바위보·가가볼 고화질 AI 시범 영상 반영)
 - `.nojekyll` — GitHub Pages 정적 파일 즉시 서빙용 설정 파일
 
+## 3D 캐릭터 모델 (`models/`)
+- `models/geomam-character.glb` — 3D 공간 탭에서 3인칭으로 산책하는 검암초 캐릭터 최종 모델(2.34MB). v3 형상(Tripo H2.5)을 46,000면으로 경량화하고 정면·옆면·뒷면 시트를 xatlas UV로 투영 베이킹했으며, 2048² 베이스컬러(JPEG)·NORMAL 포함, 발바닥 y=0·정면 +Z·높이 1.0 단위입니다.
+- `index.html`은 Three.js r128 + CDN `GLTFLoader`로 이 파일을 불러옵니다. 로딩 중이거나 파일을 불러오지 못하면 기존 절차적 캐릭터가 그대로 폴백으로 표시됩니다.
+
 ## GitHub Pages 1분 배포 방법
 1. [GitHub](https://github.com)에 로그인해 새 저장소(Repository)를 만듭니다 (예: `geomam-open-playground`, **Public** 선택).
 2. 압축을 푼 이 폴더 안의 **모든 파일과 `videos` 폴더**를 저장소에 업로드(Add file → Upload files)하고 **Commit changes**를 누릅니다.
