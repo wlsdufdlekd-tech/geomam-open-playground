@@ -173,7 +173,7 @@
         </button>
 
         <nav class="hidden lg:flex items-center gap-1 bg-navy-800/80 p-1 rounded-full border border-white/10 text-xs font-bold text-slate-100" aria-label="주 메뉴 탭">
-          <button type="button" data-tab="home" class="main-nav-tab tab-trigger active px-3 py-1.5 rounded-full hover:bg-white/10">홈 · 영상</button>
+          <button type="button" data-tab="home" class="main-nav-tab tab-trigger active px-3 py-1.5 rounded-full hover:bg-white/10">홈</button>
           <button type="button" data-tab="plays" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full hover:bg-white/10">학교</button>
           <button type="button" data-tab="homeplays" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full hover:bg-white/10">가정</button>
           <button type="button" data-tab="spaces3d" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full hover:bg-white/10">3D 공간</button>
@@ -201,7 +201,7 @@
       <!-- Mobile / Tablet Tab Strip (Always Accessible) -->
       <div class="lg:hidden bg-navy-800 border-t border-navy-600 px-3 py-2 overflow-x-auto">
         <div class="flex items-center gap-1.5 min-w-max">
-          <button type="button" data-tab="home" class="main-nav-tab tab-trigger active px-3 py-1.5 rounded-full text-xs font-bold text-slate-100">홈 · 영상</button>
+          <button type="button" data-tab="home" class="main-nav-tab tab-trigger active px-3 py-1.5 rounded-full text-xs font-bold text-slate-100">홈</button>
           <button type="button" data-tab="plays" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full text-xs font-bold text-slate-100">학교</button>
           <button type="button" data-tab="homeplays" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full text-xs font-bold text-slate-100">가정</button>
           <button type="button" data-tab="spaces3d" class="main-nav-tab tab-trigger px-3 py-1.5 rounded-full text-xs font-bold text-slate-100">3D 공간</button>
@@ -3455,10 +3455,10 @@
         },
         vr: {
           name: "VR스포츠실 (가상스포츠실)",
-          viewportTitle: "실제 사진 반영 · VR스포츠실 (오렌지·블루 안전매트 · 노란 테두리 대형 스크린 · LED 타이머)",
-          desc: "VR스포츠실입니다. 바깥쪽 주황색·안쪽 파란색 안전 쿠션 매트와 중앙 주황 원 포인트, 노란 프레임 대형 스크린, 벽면 LED 타이머까지 실제 모습 그대로 둘러보세요.",
+          viewportTitle: "실제 사진 반영 · VR스포츠실 (파란 중앙 매트 · 클라이밍월 · 흰 대형 스크린 · 이용수칙 게시판)",
+          desc: "VR스포츠실입니다. 파란 중앙 매트와 주황 원, 주황 매트 구역, 컬러 홀더가 달린 클라이밍월과 파란 안전매트, 흰 대형 스크린과 이용수칙 게시판까지 실제 모습 그대로 둘러보세요.",
           plays: ["VR 표적 맞추기", "세계놀이 몰키", "몫잡기 놀이", "전통놀이 수업"],
-          tip: "실외화를 벗고 입장해 준비운동을 한 뒤, 안전 매트 위에서 차례를 지키며 체험해요.",
+          tip: "실외화를 벗고 입장해 준비운동을 한 뒤, 정해진 안전구역에서 차례를 지키며 체험해요.",
           filterSpace: "가상스포츠실·강당"
         },
         classroom: {
@@ -3511,10 +3511,12 @@
           { x: -5.8, z: 5.5, label: "유리 출입문 · 흰 롤스크린" },
           { x: 0, z: 7.8, label: "전면 거울벽" }
         ]},
-        vr: { minX: -5.2, maxX: 5.2, minZ: -4.2, maxZ: 4.2, startX: 0, startZ: 2.2, landmarks: [
-          { x: 0, z: -4.0, label: "노란 프레임 대형 VR 스크린" },
-          { x: 0, z: 0, label: "오렌지·블루 안전 쿠션 매트" },
-          { x: -4.8, z: 0, label: "LED 타이머 · 안전 쿠션 벽" }
+        vr: { minX: -5.7, maxX: 5.7, minZ: -8.2, maxZ: 8.2, startX: 0, startZ: 4.5, landmarks: [
+          { x: -0.9, z: -8.0, label: "흰 대형 스크린 · 주황 문" },
+          { x: 0, z: 0, label: "파란 중앙 매트 · 주황 원" },
+          { x: 5.6, z: 4.9, label: "클라이밍월 · 파란 안전매트" },
+          { x: 5.6, z: -0.7, label: "이용수칙 게시판 · 벤치" },
+          { x: -5.6, z: -0.4, label: "창문 · 회색·베이지 벽 패딩" }
         ]},
         classroom: { minX: -4.8, maxX: 4.8, minZ: -3.8, maxZ: 3.8, startX: 0, startZ: 2.5, landmarks: [
           { x: 0, z: -3.6, label: "칠판 · 전자화면" },
@@ -4532,157 +4534,262 @@
         camRadius = 15.5; camTheta = 0.45; camPhi = 1.16;
       }
 
-      // 2) VR스포츠실 — (주황 테두리+파란 중앙 매트+중앙 주황 원, 노란 테두리 대형 스크린, 왼쪽 창문+회색 패드+LED 타이머)
+      // 2) VR스포츠실 — 실제 사진 반영 (파란 중앙 매트+주황 원, 주황 매트, 회색 띠, 클라이밍월+파란 안전매트, 창문+벽 패딩, 흰 대형 스크린, 천장 선풍기·긴 조명·노랑 체크 띠, 이용수칙 게시판, 주황 문)
       function buildVR3D() {
-        scene3d.background = new THREE.Color(0xdce6f2);
-        const W = 12.5, D = 10.5, H = 3.8;
+        scene3d.background = new THREE.Color(0xe8edf2);
+        const W = 13, D = 18, H = 3.6;
+        const add = (m) => { rootGroup3d.add(m); return m; };
+        const box = (w, h, d, mat, x, y, z) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+          return add(m);
+        };
+        const std = (color, roughness, extra) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: roughness == null ? 0.8 : roughness }, extra || {}));
 
-        // Exact VR Sports Room Floor Mat from 2025 report photos: Orange outer border + Cobalt Blue inner mat + Orange center circle!
-        const matTex = makeCanvasTex(1024, 1024, (ctx, w, h) => {
-          // Vibrant orange outer cushion mat
-          ctx.fillStyle = "#e87a1e";
-          ctx.fillRect(0, 0, w, h);
-          // Cobalt blue main inner play mat
-          const padX = 165, padY = 145;
-          ctx.fillStyle = "#1d74c6";
-          ctx.fillRect(padX, padY, w - padX * 2, h - padY * 2);
-          // Subtle tile seam grid
-          ctx.strokeStyle = "rgba(255,255,255,0.14)";
-          ctx.lineWidth = 2;
-          for (let i = 0; i < w; i += 64) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke();
+        // 바닥 매트: 주황 구역 + 회색 띠 + 파란 중앙 매트 + 주황 원 (퍼즐 매트 이음선)
+        const matTex = makeCanvasTex(936, 1296, (ctx, w, h) => {
+          ctx.fillStyle = "#f59a3c"; ctx.fillRect(0, 0, w, h);           // 주황 매트
+          ctx.fillStyle = "#5b6470"; ctx.fillRect(0, 0, 92, h);           // 창가 쪽 회색 띠
+          ctx.fillStyle = "#5b6470"; ctx.fillRect(168, 150, w - 336, h - 300); // 파란 매트 둘레 회색 띠
+          ctx.fillStyle = "#2470d8"; ctx.fillRect(238, 220, w - 476, h - 440); // 파란 중앙 매트
+          ctx.fillStyle = "#f59a3c";                                       // 중앙 주황 원
+          ctx.beginPath(); ctx.arc(w / 2, h / 2, 58, 0, Math.PI * 2); ctx.fill();
+          // 퍼즐 매트 이음선
+          ctx.strokeStyle = "rgba(90,55,20,0.28)"; ctx.lineWidth = 3;
+          for (let x = 0; x <= w; x += 117) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y <= h; y += 108) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          ctx.strokeStyle = "rgba(255,255,255,0.20)"; ctx.lineWidth = 2;
+          ctx.strokeRect(238, 220, w - 476, h - 440);
+          // 주황 구역 초록·노랑 라인
+          ctx.strokeStyle = "rgba(34,140,70,0.65)"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(w - 130, 60); ctx.lineTo(w - 130, h - 60); ctx.stroke();
+          ctx.strokeStyle = "rgba(250,220,80,0.8)";
+          ctx.beginPath(); ctx.moveTo(120, h - 170); ctx.lineTo(w - 120, h - 170); ctx.stroke();
+        });
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D),
+          new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.55 }));
+        floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; add(floor);
+
+        const wallMat = std(0xf2f0ea, 0.9);
+        const yellowMat = std(0xf2cf4a, 0.8);
+        const grayPadMat = std(0x8d949c, 0.85);
+        const beigePadMat = std(0xd8d2c4, 0.85);
+        const glassMat = std(0xc9dde8, 0.15, { metalness: 0.25, emissive: 0x9fc3d8, emissiveIntensity: 0.35 });
+        const whiteMat = std(0xf8f8f6, 0.6);
+        const blackMat = std(0x22252a, 0.6);
+
+        // 천장: 흰 타일 + 양쪽 노랑·회색 체크 띠
+        const ceilTex = makeCanvasTex(512, 512, (ctx, w, h) => {
+          ctx.fillStyle = "#f4f4f2"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(160,160,155,0.6)"; ctx.lineWidth = 2;
+          for (let x = 0; x <= w; x += 86) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y <= h; y += 86) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        });
+        ceilTex.wrapS = ceilTex.wrapT = THREE.RepeatWrapping; ceilTex.repeat.set(3, 4);
+        const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D),
+          new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.95 }));
+        ceil.rotation.x = Math.PI / 2; ceil.position.y = H; add(ceil);
+        const checkTex = makeCanvasTex(256, 512, (ctx, w, h) => {
+          for (let y = 0; y < 8; y++) for (let x = 0; x < 2; x++) {
+            ctx.fillStyle = (x + y) % 2 ? "#e8c84a" : "#b9b3a4";
+            ctx.fillRect(x * (w / 2), y * (h / 8), w / 2, h / 8);
           }
-          // Signature orange center circle on blue mat!
-          ctx.fillStyle = "#e87a1e";
+        });
+        checkTex.wrapS = checkTex.wrapT = THREE.RepeatWrapping; checkTex.repeat.set(1, 4);
+        const checkMat = new THREE.MeshStandardMaterial({ map: checkTex, roughness: 0.9 });
+        [-W / 2 + 0.95, W / 2 - 0.95].forEach((bx) => {
+          const band = new THREE.Mesh(new THREE.PlaneGeometry(1.9, D), checkMat);
+          band.rotation.x = Math.PI / 2; band.position.set(bx, H - 0.03, 0); add(band);
+        });
+        // 긴 천장 조명 2줄
+        const lampMat = std(0xffffff, 0.4, { emissive: 0xffffff, emissiveIntensity: 1.15 });
+        [-2.9, 2.9].forEach((lx) => {
+          for (let lz = -7.2; lz <= 7.3; lz += 2.9) {
+            const lamp = box(0.85, 0.07, 2.0, lampMat, lx, H - 0.06, lz);
+            lamp.castShadow = false;
+          }
+        });
+        // 천장 에어컨
+        [-3.6, 3.6].forEach((az) => {
+          box(1.6, 0.16, 1.6, std(0xe9e7e0, 0.6), 0, H - 0.09, az);
+          box(1.25, 0.05, 1.25, std(0x9aa0a3, 0.7), 0, H - 0.19, az);
+        });
+        // 천장 선풍기 (벽 쪽 여러 대)
+        const fanMat = std(0xd7dade, 0.5, { metalness: 0.35 });
+        [[-4.6, -5.6], [4.6, -5.6], [-4.6, 0.2], [4.6, 0.2], [-4.6, 5.8], [4.6, 5.8]].forEach(([fx, fz]) => {
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 8), fanMat);
+          stem.position.set(fx, H - 0.24, fz); stem.rotation.z = fx < 0 ? 0.35 : -0.35; add(stem);
+          const cage = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 8, 24), fanMat);
+          cage.position.set(fx + (fx < 0 ? 0.12 : -0.12), H - 0.48, fz);
+          cage.rotation.y = Math.PI / 2; cage.rotation.x = 0.35; add(cage);
+          for (let b = 0; b < 3; b++) {
+            const blade = box(0.03, 0.16, 0.52, fanMat, cage.position.x, cage.position.y, fz);
+            blade.rotation.x = b * Math.PI * 2 / 3 + 0.35;
+          }
+          const hub = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), fanMat);
+          hub.position.copy(cage.position); add(hub);
+        });
+        // 빔프로젝터 (스크린 쪽 천장)
+        box(0.95, 0.42, 0.95, std(0xe8ddb0, 0.6), 0, H - 0.42, -5.6);
+        box(0.3, 0.22, 0.08, blackMat, 0, H - 0.42, -6.1);
+
+        // 끝쪽 벽: 흰 대형 스크린 + 노랑·회색 체크 옆벽 + 주황 문
+        box(W, H, 0.14, wallMat, 0, H / 2, -D / 2 - 0.02);
+        const screenTex = makeCanvasTex(512, 384, (ctx, w, h) => {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#f4f4f2"); g.addColorStop(1, "#dcdad4");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        });
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.85),
+          new THREE.MeshStandardMaterial({ map: screenTex, roughness: 0.9 }));
+        screen.position.set(-0.9, 1.78, -D / 2 + 0.08); screen.receiveShadow = true; add(screen);
+        box(7.55, 0.09, 0.08, std(0xb9b9b2, 0.6), -0.9, 3.24, -D / 2 + 0.08);
+        // 스크린 양쪽 노랑·회색 체크 패널
+        [-5.55, 3.75].forEach((px) => {
+          const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.7, H), checkMat);
+          panel.position.set(px, H / 2, -D / 2 + 0.06); add(panel);
+        });
+        // 주황 문 (스크린 오른쪽)
+        box(1.15, 2.35, 0.1, std(0xe87c2e, 0.65), 5.35, 1.18, -D / 2 + 0.07);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), std(0xc7ccd1, 0.3, { metalness: 0.7 }));
+        knob.position.set(4.95, 1.12, -D / 2 + 0.16); add(knob);
+        box(1.15, 0.5, 0.08, glassMat, 5.35, 2.85, -D / 2 + 0.06);
+
+        // 반대쪽 벽 (입구 쪽): 크림색 문 + 노랑 체크 띠
+        box(W, H, 0.14, wallMat, 0, H / 2, D / 2 + 0.02);
+        box(1.25, 2.4, 0.1, std(0xe9e2d2, 0.7), 5.2, 1.2, D / 2 - 0.07);
+        const knob2 = knob.clone(); knob2.position.set(4.75, 1.12, D / 2 - 0.16); add(knob2);
+        const backCheck = new THREE.Mesh(new THREE.PlaneGeometry(2.2, H), checkMat);
+        backCheck.position.set(-5.4, H / 2, D / 2 - 0.06); backCheck.rotation.y = Math.PI; add(backCheck);
+
+        // 왼쪽 벽: 큰 창문 + 아래 회색·베이지 벽 패딩
+        const lw = new THREE.Mesh(new THREE.PlaneGeometry(D, H), wallMat);
+        lw.position.set(-W / 2, H / 2, 0); lw.rotation.y = Math.PI / 2; lw.receiveShadow = true; add(lw);
+        [-5.4, -0.4, 4.6].forEach((wz) => {
+          box(0.09, 1.65, 4.3, glassMat, -W / 2 + 0.06, 2.32, wz);
+          [-1.43, 0, 1.43].forEach((oz) => box(0.11, 1.72, 0.09, whiteMat, -W / 2 + 0.07, 2.32, wz + oz));
+          box(0.11, 0.09, 4.4, whiteMat, -W / 2 + 0.07, 2.32, wz);
+          box(0.11, 0.1, 4.4, whiteMat, -W / 2 + 0.07, 3.18, wz);
+          box(0.11, 0.1, 4.4, whiteMat, -W / 2 + 0.07, 1.46, wz);
+        });
+        for (let i = 0; i < 17; i++) {
+          box(0.14, 1.32, 1.02, i % 2 ? beigePadMat : grayPadMat, -W / 2 + 0.09, 0.66, -8.2 + i * 1.03);
+        }
+        // 기둥 (노랑 상단 + 회색 하단)
+        [-2.9, 2.1, 7.1].forEach((pz) => {
+          box(0.5, H, 0.8, wallMat, -W / 2 + 0.25, H / 2, pz);
+          box(0.56, 0.5, 0.86, yellowMat, -W / 2 + 0.28, H - 0.25, pz);
+          box(0.56, 1.32, 0.86, grayPadMat, -W / 2 + 0.28, 0.66, pz);
+        });
+
+        // 오른쪽 벽: 클라이밍월 + 이용수칙 게시판 + 벤치
+        const rw = new THREE.Mesh(new THREE.PlaneGeometry(D, H), wallMat);
+        rw.position.set(W / 2, H / 2, 0); rw.rotation.y = -Math.PI / 2; rw.receiveShadow = true; add(rw);
+        for (let i = 0; i < 17; i++) {
+          box(0.14, 1.0, 1.02, i % 2 ? beigePadMat : grayPadMat, W / 2 - 0.09, 0.5, -8.2 + i * 1.03);
+        }
+        // 회색 바위 패널 텍스처
+        const rockTex = makeCanvasTex(512, 512, (ctx, w, h) => {
+          ctx.fillStyle = "#c9c9c4"; ctx.fillRect(0, 0, w, h);
+          let seed = 7;
+          const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+          for (let i = 0; i < 46; i++) {
+            const cx = rnd() * w, cy = rnd() * h, r = 42 + rnd() * 78;
+            ctx.beginPath();
+            for (let a = 0; a < 7; a++) {
+              const ang = a / 7 * Math.PI * 2, rr = r * (0.65 + rnd() * 0.5);
+              const px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
+              if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fillStyle = i % 3 ? "rgba(255,255,255,0.16)" : "rgba(110,112,108,0.20)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(105,107,103,0.55)"; ctx.lineWidth = 3; ctx.stroke();
+          }
+        });
+        const rockMat = new THREE.MeshStandardMaterial({ map: rockTex, roughness: 0.95 });
+        const holdCols = [0xd93a2b, 0xf2c41c, 0x2e9e4f, 0x2456c8, 0xe87c2e];
+        let holdSeed = 13;
+        const holdRnd = () => { holdSeed = (holdSeed * 48271) % 2147483647; return holdSeed / 2147483647; };
+        function climbingWall(cz, len) {
+          const panel = box(0.18, 2.75, len, rockMat, W / 2 - 0.14, 1.72, cz);
+          panel.castShadow = false;
+          box(0.2, 2.75, 0.06, std(0x9a9d98, 0.8), W / 2 - 0.14, 1.72, cz);
+          for (let i = 0; i < Math.round(len * 7); i++) {
+            const hold = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8),
+              std(holdCols[i % holdCols.length], 0.55));
+            hold.scale.set(0.55, 0.9, 1.15);
+            hold.position.set(W / 2 - 0.28, 0.55 + holdRnd() * 2.35, cz - len / 2 + 0.3 + holdRnd() * (len - 0.6));
+            hold.rotation.x = holdRnd() * Math.PI;
+            hold.castShadow = true; add(hold);
+          }
+          // 앞에 기대어 둔 파란 안전매트
+          const mat = box(0.34, 1.05, len - 0.35, std(0x1d4fc4, 0.6), W / 2 - 0.52, 0.52, cz);
+          mat.rotation.z = 0.1;
+          box(0.36, 0.1, len - 0.3, std(0xd8dce2, 0.7), W / 2 - 0.56, 1.06, cz);
+        }
+        climbingWall(4.9, 4.6);   // 입구 쪽 큰 클라이밍월
+        climbingWall(-5.9, 2.6);  // 스크린 쪽 작은 클라이밍월
+
+        // 이용수칙 게시판 (클라이밍월 사이)
+        const rulesTex = makeCanvasTex(640, 520, (ctx, w, h) => {
+          ctx.fillStyle = "#e9e6f2"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#3c4454";
           ctx.beginPath();
-          ctx.arc(w / 2, h / 2, 74, 0, Math.PI * 2);
+          if (ctx.roundRect) ctx.roundRect(28, 24, w - 56, 74, 37); else ctx.rect(28, 24, w - 56, 74);
           ctx.fill();
-        });
-        const floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(W, D),
-          new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.65 })
-        );
-        floor.rotation.x = -Math.PI / 2;
-        floor.receiveShadow = true;
-        rootGroup3d.add(floor);
-
-        // Front Wall with Signature Thick Bright Yellow Frame + Wide White Interactive VR Screen!
-        const frontBackWall = new THREE.Mesh(
-          new THREE.PlaneGeometry(W, H),
-          new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.85 })
-        );
-        frontBackWall.position.set(0, H / 2, -D / 2);
-        rootGroup3d.add(frontBackWall);
-
-        // Bright Yellow Frame (exact match to 2025 photo!)
-        const yellowFrame = new THREE.Mesh(
-          new THREE.BoxGeometry(8.6, 3.05, 0.14),
-          new THREE.MeshStandardMaterial({ color: 0xe2cc36, roughness: 0.5 })
-        );
-        yellowFrame.position.set(0.3, 1.75, -D / 2 + 0.08);
-        rootGroup3d.add(yellowFrame);
-
-        // Interactive Animated VR Projection Canvas inside Yellow Frame
-        const scCanvas = document.createElement("canvas");
-        scCanvas.width = 512; scCanvas.height = 256;
-        vrScreenCtx = scCanvas.getContext("2d");
-        vrScreenTex = new THREE.CanvasTexture(scCanvas);
-        const screenMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(7.6, 2.55),
-          new THREE.MeshStandardMaterial({ map: vrScreenTex, emissive: 0xffffff, emissiveMap: vrScreenTex, emissiveIntensity: 0.32 })
-        );
-        screenMesh.position.set(0.3, 1.72, -D / 2 + 0.17);
-        rootGroup3d.add(screenMesh);
-
-        // Small Wooden Teacher Console Desk on Front-Right Corner (as in photo)
-        const consoleDesk = new THREE.Mesh(
-          new THREE.BoxGeometry(1.15, 0.82, 0.65),
-          new THREE.MeshStandardMaterial({ color: 0xd4a36a, roughness: 0.6 })
-        );
-        consoleDesk.position.set(5.2, 0.41, -D / 2 + 0.65);
-        rootGroup3d.add(consoleDesk);
-
-        // Left Wall: Gray & Ivory Vertical Safety Cushion Pads + Large Sunny Windows + Black LED Scoreboard (45:00)
-        const leftWallBase = new THREE.Mesh(
-          new THREE.PlaneGeometry(D, H),
-          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.8 })
-        );
-        leftWallBase.position.set(-W / 2, H / 2, 0);
-        leftWallBase.rotation.y = Math.PI / 2;
-        rootGroup3d.add(leftWallBase);
-
-        // Gray & Ivory alternating lower safety cushion pads
-        for (let i = 0; i < 10; i++) {
-          const padCol = i % 2 === 0 ? 0x8b95a1 : 0xd6d9dc;
-          const pad = new THREE.Mesh(
-            new THREE.BoxGeometry(0.12, 1.35, 0.98),
-            new THREE.MeshStandardMaterial({ color: padCol, roughness: 0.75 })
-          );
-          pad.position.set(-W / 2 + 0.08, 0.68, -4.5 + i * 1.0);
-          rootGroup3d.add(pad);
-        }
-        // Bright windows above left safety pads
-        const winGlass = new THREE.MeshStandardMaterial({ color: 0xcbe8ff, emissive: 0x93c5fd, emissiveIntensity: 0.35 });
-        for (let wz = -3.4; wz <= 3.6; wz += 2.3) {
-          const win = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.7, 1.9), winGlass);
-          win.position.set(-W / 2 + 0.07, 2.35, wz);
-          rootGroup3d.add(win);
-        }
-        // Black Digital LED Timer / Scoreboard ("45:00") mounted on front-left corner
-        const ledTex = makeCanvasTex(256, 160, (ctx, w, h) => {
-          ctx.fillStyle = "#111827";
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "#ef4444";
-          ctx.font = "bold 56px monospace";
-          ctx.fillText("45:00", 36, 82);
-          ctx.fillStyle = "#facc15";
-          ctx.font = "bold 24px sans-serif";
-          ctx.fillText("VR SPORTS", 56, 128);
-        });
-        const ledBoard = new THREE.Mesh(
-          new THREE.BoxGeometry(0.12, 0.72, 1.05),
-          new THREE.MeshStandardMaterial({ map: ledTex })
-        );
-        ledBoard.position.set(-W / 2 + 0.14, 2.75, -D / 2 + 1.25);
-        rootGroup3d.add(ledBoard);
-
-        // Right Wall: VR Safety Rules Board + Sliding Door
-        const rightWall = new THREE.Mesh(
-          new THREE.PlaneGeometry(D, H),
-          new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 })
-        );
-        rightWall.position.set(W / 2, H / 2, 0);
-        rightWall.rotation.y = -Math.PI / 2;
-        rootGroup3d.add(rightWall);
-
-        const rulesTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+          ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+          ctx.font = "900 40px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+          ctx.fillText("(VR) 가상현실 스포츠실 이용수칙", w / 2, 76);
           ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "#1d74c6"; ctx.lineWidth = 10; ctx.strokeRect(8, 8, w - 16, h - 16);
-          ctx.fillStyle = "#163269"; ctx.font = "bold 20px sans-serif";
-          ctx.fillText("VR 스포츠실 이용수칙", 28, 52);
-          ctx.fillStyle = "#334155"; ctx.font = "16px sans-serif";
-          ctx.fillText("• 실외화 착용 금지", 28, 100);
-          ctx.fillText("• 준비운동 먼저 하기", 28, 136);
-          ctx.fillText("• 안전 구역 지키기", 28, 172);
-          ctx.fillText("• 교구 깨끗이 정리", 28, 208);
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(36, 122, w - 72, h - 156, 30); else ctx.rect(36, 122, w - 72, h - 156);
+          ctx.fill();
+          ctx.strokeStyle = "#b9b4d4"; ctx.lineWidth = 7; ctx.setLineDash([22, 16]);
+          ctx.strokeRect(48, 134, w - 96, h - 180);
+          ctx.setLineDash([]);
+          ctx.textAlign = "left"; ctx.fillStyle = "#333a47";
+          const rows = [
+            ["수업 전", "몸이 아픈 학생은 선생님께 미리 말하기", "운동화, 구두 등 실외화 착용금지", "수업시작 전 준비운동 철저히 하기"],
+            ["수업 중", "정해진 안전구역에서 운동하기", "기구 및 장치는 선생님의 안내에만 사용하기", "서로 응원하고 다른 친구 놀리거나 비난하지 않기"],
+            ["수업 후", "수업종료 후 마무리 운동 철저히 하기", "사용한 기구나 장치 깨끗이 정리하기", "질서를 지켜 줄 서서 천천히 나가기"]
+          ];
+          rows.forEach((row, ri) => {
+            const y0 = 196 + ri * 104;
+            ctx.font = "900 30px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+            ctx.fillText("▣ " + row[0], 74, y0 + 34);
+            ctx.font = "600 23px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+            row.slice(1).forEach((line, li) => ctx.fillText("❖ " + line, 216, y0 + li * 34));
+          });
         });
-        const rulesSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshStandardMaterial({ map: rulesTex }));
-        rulesSign.position.set(W / 2 - 0.06, 2.0, -1.2);
-        rulesSign.rotation.y = -Math.PI / 2;
-        rootGroup3d.add(rulesSign);
-
-        // Ceiling: Beam Projector + 2 Ceiling Fans + White LED Panels
-        const proj = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.25, 0.7), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
-        proj.position.set(0.3, H - 0.35, -0.5);
-        rootGroup3d.add(proj);
+        box(0.12, 2.15, 2.85, whiteMat, W / 2 - 0.1, 2.05, -0.7);
+        const rules = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 1.98),
+          new THREE.MeshStandardMaterial({ map: rulesTex, roughness: 0.75 }));
+        rules.position.set(W / 2 - 0.18, 2.05, -0.7); rules.rotation.y = -Math.PI / 2; add(rules);
+        // 게시판 아래 우드 벤치
+        box(0.55, 0.14, 3.4, std(0xc79a63, 0.65), W / 2 - 0.42, 0.42, -0.7);
+        box(0.45, 0.36, 3.2, std(0xa67c52, 0.75), W / 2 - 0.42, 0.18, -0.7);
+        // 디지털 시계
+        const clockTex = makeCanvasTex(192, 80, (ctx, w, h) => {
+          ctx.fillStyle = "#14161a"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#ff3b30"; ctx.font = "bold 52px monospace"; ctx.textAlign = "center";
+          ctx.fillText("3:17", w / 2, 60);
+        });
+        const dclock = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.36),
+          new THREE.MeshStandardMaterial({ map: clockTex, emissive: 0xffffff, emissiveMap: clockTex, emissiveIntensity: 0.55 }));
+        dclock.position.set(W / 2 - 0.12, 3.15, 1.55); dclock.rotation.y = -Math.PI / 2; add(dclock);
+        // 기둥 (오른쪽, 노랑 상단 + 회색 하단)
+        [-3.1, 1.9].forEach((pz) => {
+          box(0.5, H, 0.8, wallMat, W / 2 - 0.25, H / 2, pz);
+          box(0.56, 0.5, 0.86, yellowMat, W / 2 - 0.28, H - 0.25, pz);
+          box(0.56, 1.0, 0.86, grayPadMat, W / 2 - 0.28, 0.5, pz);
+        });
 
         const char1 = buildGeomamMiniChar(-2.0, 0, -1.5);
         rootGroup3d.add(char1);
         animatedActors3d.push({ mesh: char1, baseY: 0, speed: 3.4, amp: 0.16 });
-        camTarget.set(0, 1.5, -1.0);
-        camRadius = 11.8; camTheta = 0.58; camPhi = 1.15;
+        camTarget.set(0, 1.6, -1.2);
+        camRadius = 15.5; camTheta = 0.5; camPhi = 1.14;
       }
 
       // 3) 우리 반 교실 (한국 초등학교 학급 놀이터)
@@ -5139,20 +5246,32 @@
             addBox(-6.65, 0.78, pz, 0.65, 1.56, 0.95, "#f6c90e", "#d9ad08", "#b28d06");
           });
         } else if (currentSpace3d === "vr") {
-          // VR스포츠실: Orange outer mat + Cobalt blue inner mat + Orange center
-          addQuad([[-6.2, 0, -5.2], [6.2, 0, -5.2], [6.2, 0, 5.2], [-6.2, 0, 5.2]], "#e88b33", "#c26a1b", 2);
-          addQuad([[-4.6, 0.02, -3.8], [4.6, 0.02, -3.8], [4.6, 0.02, 3.8], [-4.6, 0.02, 3.8]], "#2563eb", "#1d4ed8", 2);
-          addQuad([[-1.1, 0.03, -1.1], [1.1, 0.03, -1.1], [1.1, 0.03, 1.1], [-1.1, 0.03, 1.1]], "#f97316", "#ea580c", 1);
-          // Back wall + yellow frame + animated VR screen
-          addQuad([[-6.2, 0, -5.2], [6.2, 0, -5.2], [6.2, 3.8, -5.2], [-6.2, 3.8, -5.2]], "#f1f5f9", "#cbd5e1", 1);
-          addBox(0, 1.95, -5.05, 7.6, 3.0, 0.25, "#facc15", "#eab308", "#ca8a04");
-          addQuad([[-3.4, 0.65, -4.9], [3.4, 0.65, -4.9], [3.4, 3.25, -4.9], [-3.4, 3.25, -4.9]], "#0f172a", "#38bdf8", 2);
-          // Left cushion wall & LED timer
-          addQuad([[-6.2, 0, -5.2], [-6.2, 0, 5.2], [-6.2, 3.4, 5.2], [-6.2, 3.4, -5.2]], "#e2e8f0", "#cbd5e1", 1);
-          addBox(-6.05, 1.0, 0, 0.2, 1.8, 9.5, "#cbd5e1", "#94a3b8", "#64748b");
-          addBox(-6.0, 2.7, -1.0, 0.2, 0.7, 1.6, "#111827", "#1f2937", "#0f172a");
-          // Right console desk
-          addBox(4.8, 0.55, 2.5, 1.4, 1.1, 2.0, "#d9b789", "#b8905c", "#967042");
+          // VR스포츠실: 주황 매트 + 회색 띠 + 파란 중앙 매트 + 주황 원 + 흰 스크린 + 클라이밍월 + 게시판
+          addQuad([[-6.5, 0, -9], [6.5, 0, -9], [6.5, 0, 9], [-6.5, 0, 9]], "#f59a3c", "#c26a1b", 2);
+          addQuad([[-6.5, 0.01, -9], [-5.9, 0.01, -9], [-5.9, 0.01, 9], [-6.5, 0.01, 9]], "#5b6470", "#454c56", 1);
+          addQuad([[-4.1, 0.02, -6.9], [4.1, 0.02, -6.9], [4.1, 0.02, 6.9], [-4.1, 0.02, 6.9]], "#5b6470", "#454c56", 1);
+          addQuad([[-3.2, 0.03, -6.0], [3.2, 0.03, -6.0], [3.2, 0.03, 6.0], [-3.2, 0.03, 6.0]], "#2470d8", "#1a56ad", 2);
+          addQuad([[-0.55, 0.04, -0.55], [0.55, 0.04, -0.55], [0.55, 0.04, 0.55], [-0.55, 0.04, 0.55]], "#f59a3c", "#ea580c", 1);
+          // 끝쪽 벽 + 흰 대형 스크린 + 주황 문
+          addQuad([[-6.5, 0, -9], [6.5, 0, -9], [6.5, 3.6, -9], [-6.5, 3.6, -9]], "#f2f0ea", "#c9c9c4", 1);
+          addQuad([[-4.6, 0.35, -8.9], [2.8, 0.35, -8.9], [2.8, 3.2, -8.9], [-4.6, 3.2, -8.9]], "#f4f4f2", "#b9b9b2", 2);
+          addBox(5.35, 1.18, -8.85, 1.15, 2.35, 0.25, "#f59a3c", "#e87c2e", "#c26a1b");
+          addBox(-5.55, 1.8, -8.85, 1.7, 3.6, 0.2, "#e8c84a", "#b9b3a4", "#9a9484");
+          // 왼쪽 창문 + 벽 패딩
+          addQuad([[-6.5, 0, -9], [-6.5, 0, 9], [-6.5, 3.6, 9], [-6.5, 3.6, -9]], "#f2f0ea", "#c9c9c4", 1);
+          [-5.4, -0.4, 4.6].forEach(wz => addBox(-6.35, 2.32, wz, 0.25, 1.65, 4.3, "#c9dde8", "#f8f8f6", "#b9c9d4"));
+          addBox(-6.3, 0.66, 0, 0.3, 1.32, 17.5, "#d8d2c4", "#8d949c", "#6e757d");
+          // 오른쪽 클라이밍월 + 파란 안전매트 + 이용수칙 게시판 + 벤치
+          addQuad([[6.5, 0, -9], [6.5, 0, 9], [6.5, 3.6, 9], [6.5, 3.6, -9]], "#f2f0ea", "#c9c9c4", 1);
+          addBox(6.3, 1.72, 4.9, 0.35, 2.75, 4.6, "#c9c9c4", "#b5b5ae", "#9a9d98");
+          addBox(6.3, 1.72, -5.9, 0.35, 2.75, 2.6, "#c9c9c4", "#b5b5ae", "#9a9d98");
+          addBox(5.85, 0.52, 4.9, 0.5, 1.05, 4.25, "#2b62d8", "#1d4fc4", "#173d96");
+          addBox(5.85, 0.52, -5.9, 0.5, 1.05, 2.25, "#2b62d8", "#1d4fc4", "#173d96");
+          addBox(6.3, 2.05, -0.7, 0.25, 2.15, 2.85, "#ffffff", "#e9e6f2", "#b9b4d4");
+          addBox(5.95, 0.3, -0.7, 0.7, 0.6, 3.4, "#c79a63", "#a67c52", "#8c6239");
+          // 천장 노랑 체크 띠
+          addBox(-5.55, 3.55, 0, 1.9, 0.12, 18, "#e8c84a", "#b9b3a4", "#9a9484");
+          addBox(5.55, 3.55, 0, 1.9, 0.12, 18, "#e8c84a", "#b9b3a4", "#9a9484");
         } else if (currentSpace3d === "classroom") {
           // 우리 반 교실
           addQuad([[-6, 0, -5], [6, 0, -5], [6, 0, 5], [-6, 0, 5]], "#dfc399", "#bfa074", 2);
@@ -5215,7 +5334,7 @@
 
         // Draw VR animated targets on VR screen if in VR room
         if (currentSpace3d === "vr") {
-          const p0 = proj(0 + Math.sin(time * 0.003) * 1.8, 1.9 + Math.cos(time * 0.004) * 0.6, -4.85);
+          const p0 = proj(-0.9 + Math.sin(time * 0.003) * 1.8, 1.9 + Math.cos(time * 0.004) * 0.6, -8.8);
           if (p0) {
             ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(p0.x, p0.y, Math.max(8, 180 / p0.z), 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(p0.x, p0.y, Math.max(4, 85 / p0.z), 0, Math.PI * 2); ctx.fill();
