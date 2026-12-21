@@ -9,8 +9,8 @@
 - `.nojekyll` — GitHub Pages 정적 파일 즉시 서빙용 설정 파일
 
 ## 3D 캐릭터 모델 (`models/`)
-- `models/geomam-character.glb` — 3D 공간 탭에서 3인칭으로 산책하는 검암초 캐릭터 최종 모델(2.34MB). v3 형상(Tripo H2.5)을 46,000면으로 경량화하고 정면·옆면·뒷면 시트를 xatlas UV로 투영 베이킹했으며, 2048² 베이스컬러(JPEG)·NORMAL 포함, 발바닥 y=0·정면 +Z·높이 1.0 단위입니다.
-- `index.html`은 Three.js r128 + CDN `GLTFLoader`로 이 파일을 불러옵니다. 로딩 중이거나 파일을 불러오지 못하면 기존 절차적 캐릭터가 그대로 폴백으로 표시됩니다.
+- `models/geomam-character.glb` — 3D 공간 탭에서 3인칭으로 산책하는 검암초 캐릭터 리깅 모델(3.1MB). v3 형상(Tripo H2.5)을 46,000면으로 경량화하고 정면·옆면·뒷면 시트를 xatlas UV로 투영 베이킹한 외형·텍스처(2048² 베이스컬러 JPEG, NORMAL 포함, 발바닥 y=0·정면 +Z·높이 1.0 단위)는 그대로 유지하고, **인간형 관절 19개(Hips·Spine·Chest·Neck·Head·좌우 Shoulder/Arm/ForeArm/Hand·UpLeg/Leg/Foot)와 스킨 웨이트, `Idle`(2.4s 루프)·`Walk`(1.0s 루프)·`Jump`(0.85s)** 스켈레톤 애니메이션 클립을 추가했습니다. 정지 자세에서는 기존 모델과 픽셀 단위로 동일합니다.
+- `index.html`은 Three.js r128 + CDN `GLTFLoader`(+ `SkeletonUtils.clone`으로 스킨 메시 복제)로 이 파일을 불러오고, `THREE.AnimationMixer`로 상태 전환(대기 Idle ↔ 걷기 Walk ↔ 점프 Jump 크로스페이드, 걷기 속도에 따른 `timeScale` 조절)을 처리합니다. 로딩 중이거나 파일을 불러오지 못하면 기존 절차적 캐릭터가 그대로 폴백으로 표시됩니다.
 
 ## GitHub Pages 1분 배포 방법
 1. [GitHub](https://github.com)에 로그인해 새 저장소(Repository)를 만듭니다 (예: `geomam-open-playground`, **Public** 선택).
