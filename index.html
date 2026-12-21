@@ -3560,15 +3560,13 @@
             ctx.lineWidth = 8;
             ctx.strokeStyle = "#F5C438";
             ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(64, 64, 34, 0, Math.PI * 2);
+            // Gold tree emblem like the intro video crest
             ctx.fillStyle = "#F5C438";
-            ctx.fill();
-            ctx.font = "900 26px 'Noto Sans KR', sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillStyle = "#1E3A6D";
-            ctx.fillText("검암", 64, 66);
+            ctx.beginPath();
+            ctx.moveTo(64, 28); ctx.lineTo(88, 66); ctx.lineTo(74, 66);
+            ctx.lineTo(92, 88); ctx.lineTo(36, 88); ctx.lineTo(54, 66);
+            ctx.lineTo(40, 66); ctx.closePath(); ctx.fill();
+            ctx.fillRect(59, 88, 10, 14);
           });
 
           // 4) Hanging lanyard ID card badge ("검암초")
@@ -3661,8 +3659,8 @@
 
         // Shared stylized Pixar-like materials matching official Geomam character (1000029604.png)
         const matSkin    = new THREE.MeshStandardMaterial({ color: 0xF7CEB0, roughness: 0.55, metalness: 0.02 });
-        const matHair    = new THREE.MeshStandardMaterial({ color: 0x4B3429, roughness: 0.72, metalness: 0.02 });
-        const matBlue    = new THREE.MeshStandardMaterial({ color: 0x264B8A, roughness: 0.52, metalness: 0.05 });
+        const matHair    = new THREE.MeshStandardMaterial({ color: 0x5A3A28, roughness: 0.72, metalness: 0.02 });
+        const matBlue    = new THREE.MeshStandardMaterial({ color: 0x1D3E73, roughness: 0.52, metalness: 0.05 });
         const matNavy    = new THREE.MeshStandardMaterial({ color: 0x24344D, roughness: 0.62, metalness: 0.04 });
         const matYellow  = new THREE.MeshStandardMaterial({ color: 0xF2B705, roughness: 0.55, metalness: 0.04 });
         const matCream   = new THREE.MeshStandardMaterial({ color: 0xF2EEE6, roughness: 0.60, metalness: 0.02 });
@@ -3775,21 +3773,23 @@
         hoodieCore.position.y = 0.25;
         torso.add(hoodieCore);
 
-        // White star on yellow hoodie chest
-        if (tex && tex.starTex) {
-          const starDecal = new THREE.Mesh(
-            new THREE.PlaneGeometry(0.11, 0.11),
-            new THREE.MeshBasicMaterial({ map: tex.starTex, transparent: true })
-          );
-          starDecal.position.set(0, 0.25, 0.184);
-          torso.add(starDecal);
-        }
 
         // Chunky yellow hood collar resting around shoulders
         const hoodCollar = enableCast(new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.052, 12, 24), matYellow));
         hoodCollar.rotation.x = Math.PI / 2 + 0.12;
         hoodCollar.position.set(0, 0.49, -0.01);
         torso.add(hoodCollar);
+
+        // Yellow hoodie drawstrings hanging on chest
+        [-1, 1].forEach((side) => {
+          const drawstring = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.17, 8), matYellow);
+          drawstring.position.set(side * 0.045, 0.38, 0.185);
+          drawstring.rotation.z = side * 0.08;
+          torso.add(drawstring);
+          const aglet = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), matWhite);
+          aglet.position.set(side * 0.052, 0.295, 0.185);
+          torso.add(aglet);
+        });
 
         // Open Royal-Blue Varsity Jacket (back + left/right open front panels)
         const jacketBack = enableCast(new THREE.Mesh(
@@ -3878,7 +3878,7 @@
 
         // Shoulder straps curving onto chest
         [-1, 1].forEach((side) => {
-          const sStrap = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.34, 0.24), matBeige));
+          const sStrap = enableCast(new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.34, 0.24), matYellow));
           sStrap.position.set(side * 0.135, 0.05, 0.18);
           backpack.add(sStrap);
         });
@@ -3907,15 +3907,26 @@
           const shoulderCap = enableCast(new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 12), matBlue));
           shoulderPivot.add(shoulderCap);
 
-          const upperArm = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.062, 0.21, 14), matCream));
+          const upperArm = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.062, 0.21, 14), matWhite));
           upperArm.position.y = -0.11;
           shoulderPivot.add(upperArm);
+
+          // Circular navy sleeve patch (left arm, as in intro video)
+          if (sideSign > 0 && tex && tex.crestTex) {
+            const sleevePatch = new THREE.Mesh(
+              new THREE.CircleGeometry(0.038, 18),
+              new THREE.MeshBasicMaterial({ map: tex.crestTex, transparent: true })
+            );
+            sleevePatch.position.set(0.068, -0.10, 0);
+            sleevePatch.rotation.y = Math.PI / 2;
+            shoulderPivot.add(sleevePatch);
+          }
 
           const elbowPivot = new THREE.Group();
           elbowPivot.position.y = -0.215;
           shoulderPivot.add(elbowPivot);
 
-          const forearm = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.055, 0.18, 14), matCream));
+          const forearm = enableCast(new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.055, 0.18, 14), matWhite));
           forearm.position.y = -0.09;
           elbowPivot.add(forearm);
 
