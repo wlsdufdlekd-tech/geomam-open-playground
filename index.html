@@ -2786,7 +2786,7 @@
       if (state.activePlayId === playId) updateModalFavButton();
     }
 
-    const TEACHER_PASSWORD_HASH = "6a9ed9d69bf095a511990cdc6e5ecad31a2c6a62f54701014ea561761ee6d1f8";
+    const TEACHER_PASSWORD_HASH = "10725a60b1742fcd3e6e11a0e7331ba66a5d0e1d2b047a381e867dca4671f625";
 
     async function sha256Hex(text) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -3916,13 +3916,13 @@
       const explorerKeys = { up: false, down: false, left: false, right: false };
       let explorerWalkPhase = 0;
       const SPACE3D_BOUNDS = {
-        gym: { minX: -6.7, maxX: 6.7, minZ: -7.3, maxZ: 9.5, startX: 0, startZ: 4.0, landmarks: [
+        gym: { minX: -6.7, maxX: 6.7, minZ: -10.0, maxZ: 9.5, startX: 0, startZ: 4.0, landmarks: [
           { x: 0, z: -7.0, label: "무대 · 긴 검은 전광판" },
           { x: 0, z: 0, label: "다목적 체육 코트 중앙" },
           { x: -6.2, z: 2.0, label: "창문 · 버건디 커튼 · 냉난방기" },
           { x: 0, z: 9.2, label: "반대쪽 회색 출입문" }
         ]},
-        arthall: { minX: -6.1, maxX: 6.1, minZ: -5.5, maxZ: 8.1, startX: 0, startZ: 3.0, landmarks: [
+        arthall: { minX: -6.1, maxX: 6.1, minZ: -8.5, maxZ: 8.1, startX: 0, startZ: 3.0, landmarks: [
           { x: 0, z: -5.2, label: "낮은 무대 · 대형 검은 스크린" },
           { x: 0, z: 0, label: "밝은 회색 타일 바닥 중앙" },
           { x: 5.8, z: 1.0, label: "창가 벤치 · 벽시계" },
@@ -5815,13 +5815,34 @@
         return a + diff * t;
       }
 
-      function spawnDustPuff(x, z) {
+      // 무대·조회대 위 바닥 높이 판정 (강당 무대/계단, 다울림 아트홀 낮은 무대, 운동장 조회대)
+      function getGroundHeight3D(x, z) {
+        if (currentSpace3d === "gym") {
+          // 강당 무대: x -5.3~5.3, z -10.5~-7.6, 높이 0.55
+          if (Math.abs(x) <= 5.3 && z >= -10.5 && z <= -7.6) return 0.55;
+          // 무대 양쪽 계단 3단: |x| 5.3~6.53
+          if (Math.abs(x) > 5.3 && Math.abs(x) <= 6.53) {
+            if (z >= -7.96 && z <= -7.54) return 0.18;
+            if (z >= -8.38 && z < -7.96) return 0.36;
+            if (z >= -8.8 && z < -8.38) return 0.54;
+          }
+        } else if (currentSpace3d === "arthall") {
+          // 다울림 아트홀 낮은 무대: x -5.7~5.7, z -9~-5.9, 높이 0.3
+          if (Math.abs(x) <= 5.7 && z >= -9 && z <= -5.9) return 0.3;
+        } else if (currentSpace3d === "playground") {
+          // 운동장 조회대: x -6.25~-4.15, z -1.2~1.6, 높이 0.65
+          if (x >= -6.25 && x <= -4.15 && z >= -1.2 && z <= 1.6) return 0.65;
+        }
+        return 0;
+      }
+
+      function spawnDustPuff(x, z, y) {
         if (!rootGroup3d || typeof THREE === "undefined") return;
         const puff = new THREE.Mesh(
           new THREE.SphereGeometry(0.11, 8, 6),
           new THREE.MeshBasicMaterial({ color: 0xf5efe0, transparent: true, opacity: 0.65, depthWrite: false })
         );
-        puff.position.set(x + (Math.random() - 0.5) * 0.25, 0.08, z + (Math.random() - 0.5) * 0.25);
+        puff.position.set(x + (Math.random() - 0.5) * 0.25, (y || 0) + 0.08, z + (Math.random() - 0.5) * 0.25);
         rootGroup3d.add(puff);
         dustPuffs3d.push({ mesh: puff, life: 0.45, maxLife: 0.45 });
       }
@@ -5876,25 +5897,32 @@
             explorerChar3d.rotation.y = lerpAngle(explorerChar3d.rotation.y, targetYaw, Math.min(1, 13.0 * dt));
           }
 
-          // Jump & gravity physics
+          // Jump & gravity physics (무대 높이에 맞춰 오르내리기)
+          const groundY = getGroundHeight3D(explorerChar3d.position.x, explorerChar3d.position.z);
           if (!ud.grounded) {
             ud.velY = (ud.velY || 0) - 18.0 * dt;
             explorerChar3d.position.y += ud.velY * dt;
-            if (explorerChar3d.position.y <= 0) {
-              explorerChar3d.position.y = 0;
+            if (ud.velY <= 0 && explorerChar3d.position.y <= groundY) {
+              explorerChar3d.position.y = groundY;
               ud.velY = 0;
               ud.grounded = true;
               ud.landSquash = 1.0;
-              spawnDustPuff(explorerChar3d.position.x, explorerChar3d.position.z);
+              spawnDustPuff(explorerChar3d.position.x, explorerChar3d.position.z, groundY);
             }
+          } else if (explorerChar3d.position.y !== groundY) {
+            // 무대/계단으로 걸어 오르거나 내려올 때 부드럽게 높이 맞추기
+            const step = 2.6 * dt;
+            const diff = groundY - explorerChar3d.position.y;
+            explorerChar3d.position.y += Math.abs(diff) <= step ? diff : Math.sign(diff) * step;
           }
           if (ud.landSquash > 0) ud.landSquash = Math.max(0, ud.landSquash - dt * 6.5);
 
           // Dynamic shadow scale based on jump height
           if (ud.shadow) {
-            const sScale = Math.max(0.45, 1.0 - explorerChar3d.position.y * 0.22);
+            const airH = Math.max(0, explorerChar3d.position.y - groundY);
+            const sScale = Math.max(0.45, 1.0 - airH * 0.22);
             ud.shadow.scale.set(sScale, sScale, 1);
-            ud.shadow.position.y = 0.025 - explorerChar3d.position.y;
+            ud.shadow.position.y = groundY + 0.025 - explorerChar3d.position.y;
           }
 
           // True 3D Articulated Game Character Animation (arms, elbows, legs, knees, torso, head, backpack)
