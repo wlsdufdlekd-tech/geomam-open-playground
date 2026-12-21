@@ -4338,7 +4338,7 @@
       const SPACE3D_INFO = {
         gym: {
           name: "5층 강당 (체육관)",
-          viewportTitle: "실제 사진 반영 · 5층 강당 (아치형 리브 천장 · 무대 · 검은 전광판 · 다목적 코트)",
+          viewportTitle: "실제 사진 반영 · 5층 강당 (아치형 천장 · 무대 · 검은 전광판 · 다목적 코트)",
           desc: "검암초 체육관(강당)입니다. 시원한 곡면 아치형 천장과 밝은 우드 무대, 버건디색 커튼, 파랑·빨강·노랑 코트 라인이 어우러진 공간에서 전 학년이 안전하게 뛰어놀아요.",
           plays: ["강강술래", "뻐꾸기술래", "세계놀이 몰키", "피오브라", "색판 뒤집기"],
           tip: "실내화를 꼭 신고, 친구와 부딪치지 않게 넓은 간격을 유지하며 놀이 후 교구를 제자리에 정리해요.",
@@ -4362,8 +4362,8 @@
         },
         arthall: {
           name: "다울림 아트홀",
-          viewportTitle: "실제 사진 반영 · 다울림 아트홀 (낮은 무대 · 대형 스크린 · 전면 거울벽 · 오렌지 천장 띠)",
-          desc: "다울림 아트홀입니다. 밝은 회색 타일 바닥과 낮은 무대, 우드 벽의 대형 스크린, 반대쪽 전면 거울벽, 오렌지색 천장 띠까지 실제 모습 그대로 둘러보세요.",
+          viewportTitle: "실제 사진 반영 · 다울림 아트홀 (낮은 무대 · 대형 스크린 · 전면 거울벽)",
+          desc: "다울림 아트홀입니다. 밝은 회색 타일 바닥과 낮은 무대, 우드 벽의 대형 스크린, 반대쪽 전면 거울벽, 실제 모습 그대로 둘러보세요.",
           plays: ["댄스 놀이", "리듬 놀이", "연극 놀이", "발표 놀이"],
           tip: "거울벽에 기대지 않고, 무대 오르내릴 때는 천천히 걸어요.",
           filterSpace: "가상스포츠실·강당"
@@ -5033,7 +5033,7 @@
         return g;
       }
 
-      // 1) 5층 강당(체육관) — 실제 사진 반영: 아치형 리브 천장, 무대+검은 전광판, 버건디 커튼 창문, 냉난방기, 농구 골대, 회색 문
+      // 1) 5층 강당(체육관) — 실제 사진 반영: 아치형 천장, 무대+검은 전광판, 버건디 커튼 창문, 냉난방기, 농구 골대, 회색 문
       function buildGym3D() {
         scene3d.background = new THREE.Color(0xe8e2d4);
         const W = 15, D = 21, wallH = 3.65, archR = 8.6;
@@ -5071,19 +5071,10 @@
           new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.32 }));
         floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; add(floor);
 
-        // 아치형 리브 천장 (회색 + 베이지 줄)
-        const ceilTex = makeCanvasTex(1024, 512, (ctx, w, h) => {
-          ctx.fillStyle = "#9aa0a6"; ctx.fillRect(0, 0, w, h);
-          for (let x = 0; x < w; x += 32) {
-            ctx.fillStyle = "#c9b48c";
-            ctx.fillRect(x, 0, 5, h);
-            ctx.fillStyle = "rgba(60,64,70,0.35)"; ctx.fillRect(x + 5, 0, 3, h);
-          }
-        });
-        ceilTex.wrapS = THREE.RepeatWrapping; ceilTex.repeat.set(3, 1);
+        // 아치형 천장 (장식 없는 단색 면)
         const archRoof = new THREE.Mesh(
           new THREE.CylinderGeometry(archR, archR, D, 40, 1, true, Math.PI / 2, Math.PI),
-          new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.8, side: THREE.BackSide })
+          new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.8, side: THREE.BackSide })
         );
         archRoof.rotation.x = Math.PI / 2;
         archRoof.position.set(0, wallH, 0);
@@ -5117,15 +5108,6 @@
           if (idx === 1) archTop.rotation.y = Math.PI;
           add(archTop);
         });
-        // 아치 리브
-        const ribMat = std(0x8d8474, 0.7);
-        for (let rz = -D / 2 + 1.05; rz <= D / 2 - 1.0; rz += 1.75) {
-          const rib = new THREE.Mesh(new THREE.TorusGeometry(W / 2 - 0.06, 0.045, 6, 36, Math.PI), ribMat);
-          rib.scale.set(1, 0.55, 1);
-          rib.position.set(0, wallH, rz);
-          add(rib);
-        }
-
         // 양쪽 벽 + 창문 + 버건디 커튼 + 기둥
         const glassMat = new THREE.MeshStandardMaterial({ color: 0xcfe4ef, roughness: 0.12, metalness: 0.25, emissive: 0x9fc4d8, emissiveIntensity: 0.35 });
         [-W / 2, W / 2].forEach((wx) => {
@@ -5228,7 +5210,7 @@
         camRadius = 17.5; camTheta = 0.45; camPhi = 1.18;
       }
 
-      // 다울림 아트홀 — 실제 사진 반영: 낮은 무대+대형 스크린, 전면 거울벽, 오렌지 천장 띠, 창가 벤치, 유리문, 롤스크린, 벽시계
+      // 다울림 아트홀 — 실제 사진 반영: 낮은 무대+대형 스크린, 전면 거울벽, 창가 벤치, 유리문, 롤스크린, 벽시계
       function buildArtHall3D() {
         scene3d.background = new THREE.Color(0xf3ead9);
         const W = 14, D = 18, H = 3.7;
@@ -5273,24 +5255,14 @@
         woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(3, 1.4);
         const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.75 });
         const creamMat = std(0xf0dfba, 0.9);
-        const orangeMat = std(0xe59a4e, 0.85);
         const yellowMat = std(0xf6c90e, 0.7);
         const blackMat = std(0x17191c, 0.5);
         const whiteMat = std(0xf7f7f5, 0.5);
         const glassMat = std(0xcfe0e8, 0.12, { metalness: 0.3, emissive: 0x8fb6c9, emissiveIntensity: 0.3 });
 
-        // 천장: 흰색 + 양쪽 오렌지 띠
+        // 천장: 장식 없는 흰색 단색 면
         const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), std(0xf4f2ec, 0.95));
         ceil.rotation.x = Math.PI / 2; ceil.position.y = H; add(ceil);
-        [-W / 2 + 0.85, W / 2 - 0.85].forEach((bx) => {
-          box(1.7, 0.32, D, orangeMat, bx, H - 0.16, 0);
-        });
-        box(W, 0.32, 1.1, orangeMat, 0, H - 0.16, D / 2 - 0.55);
-        // 천장 에어컨
-        [-4.2, 2.8].forEach((az) => {
-          box(1.7, 0.18, 1.7, std(0xe8e6df, 0.6), 0, H - 0.1, az);
-          box(1.35, 0.06, 1.35, std(0x9aa0a3, 0.7), 0, H - 0.2, az);
-        });
 
         // 무대 쪽 벽: 중앙 우드 + 양쪽 타공 패널
         box(W, H, 0.14, perfMat, 0, H / 2, -D / 2 - 0.02);
@@ -5399,7 +5371,7 @@
         camRadius = 15.5; camTheta = 0.45; camPhi = 1.16;
       }
 
-      // 2) VR스포츠실 — 실제 사진 반영 (파란 중앙 매트+주황 원, 주황 매트, 회색 띠, 클라이밍월+파란 안전매트, 창문+벽 패딩, 흰 대형 스크린, 천장 선풍기·노랑 체크 띠, 이용수칙 게시판, 주황 문)
+      // 2) VR스포츠실 — 실제 사진 반영 (파란 중앙 매트+주황 원, 주황 매트, 회색 띠, 클라이밍월+파란 안전매트, 창문+벽 패딩, 흰 대형 스크린, 이용수칙 게시판, 주황 문)
       function buildVR3D() {
         scene3d.background = new THREE.Color(0xe8edf2);
         const W = 13, D = 18, H = 3.6;
@@ -5443,16 +5415,9 @@
         const whiteMat = std(0xf8f8f6, 0.6);
         const blackMat = std(0x22252a, 0.6);
 
-        // 천장: 흰 타일 + 양쪽 노랑·회색 체크 띠
-        const ceilTex = makeCanvasTex(512, 512, (ctx, w, h) => {
-          ctx.fillStyle = "#f4f4f2"; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "rgba(160,160,155,0.6)"; ctx.lineWidth = 2;
-          for (let x = 0; x <= w; x += 86) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-          for (let y = 0; y <= h; y += 86) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        });
-        ceilTex.wrapS = ceilTex.wrapT = THREE.RepeatWrapping; ceilTex.repeat.set(3, 4);
+        // 천장: 장식 없는 흰색 단색 면
         const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D),
-          new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.95 }));
+          new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.95 }));
         ceil.rotation.x = Math.PI / 2; ceil.position.y = H; add(ceil);
         const checkTex = makeCanvasTex(256, 512, (ctx, w, h) => {
           for (let y = 0; y < 8; y++) for (let x = 0; x < 2; x++) {
@@ -5462,33 +5427,6 @@
         });
         checkTex.wrapS = checkTex.wrapT = THREE.RepeatWrapping; checkTex.repeat.set(1, 4);
         const checkMat = new THREE.MeshStandardMaterial({ map: checkTex, roughness: 0.9 });
-        [-W / 2 + 0.95, W / 2 - 0.95].forEach((bx) => {
-          const band = new THREE.Mesh(new THREE.PlaneGeometry(1.9, D), checkMat);
-          band.rotation.x = Math.PI / 2; band.position.set(bx, H - 0.03, 0); add(band);
-        });
-        // 천장 에어컨
-        [-3.6, 3.6].forEach((az) => {
-          box(1.6, 0.16, 1.6, std(0xe9e7e0, 0.6), 0, H - 0.09, az);
-          box(1.25, 0.05, 1.25, std(0x9aa0a3, 0.7), 0, H - 0.19, az);
-        });
-        // 천장 선풍기 (벽 쪽 여러 대)
-        const fanMat = std(0xd7dade, 0.5, { metalness: 0.35 });
-        [[-4.6, -5.6], [4.6, -5.6], [-4.6, 0.2], [4.6, 0.2], [-4.6, 5.8], [4.6, 5.8]].forEach(([fx, fz]) => {
-          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 8), fanMat);
-          stem.position.set(fx, H - 0.24, fz); stem.rotation.z = fx < 0 ? 0.35 : -0.35; add(stem);
-          const cage = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 8, 24), fanMat);
-          cage.position.set(fx + (fx < 0 ? 0.12 : -0.12), H - 0.48, fz);
-          cage.rotation.y = Math.PI / 2; cage.rotation.x = 0.35; add(cage);
-          for (let b = 0; b < 3; b++) {
-            const blade = box(0.03, 0.16, 0.52, fanMat, cage.position.x, cage.position.y, fz);
-            blade.rotation.x = b * Math.PI * 2 / 3 + 0.35;
-          }
-          const hub = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), fanMat);
-          hub.position.copy(cage.position); add(hub);
-        });
-        // 빔프로젝터 (스크린 쪽 천장)
-        box(0.95, 0.42, 0.95, std(0xe8ddb0, 0.6), 0, H - 0.42, -5.6);
-        box(0.3, 0.22, 0.08, blackMat, 0, H - 0.42, -6.1);
 
         // 끝쪽 벽: 흰 대형 스크린 + 노랑·회색 체크 옆벽 + 주황 문
         box(W, H, 0.14, wallMat, 0, H / 2, -D / 2 - 0.02);
@@ -5645,7 +5583,7 @@
         camRadius = 15.5; camTheta = 0.5; camPhi = 1.14;
       }
 
-      // 3) 우리 반 교실 — 실제 사진 반영 (책걸상만 제외: 연두 벽, 회색 카펫타일, 앞벽 칠판·화이트보드·게시판·TV·태극기, 뒷벽 게시판·사물함, 창문·롤스크린, 복도 유리창·문, 천장 설비)
+      // 3) 우리 반 교실 — 실제 사진 반영 (책걸상만 제외: 연두 벽, 회색 카펫타일, 앞벽 칠판·화이트보드·게시판·TV·태극기, 뒷벽 게시판·사물함, 창문·롤스크린, 복도 유리창·문)
       function buildClassroom3D() {
         scene3d.background = new THREE.Color(0xe8eee0);
         const W = 12, D = 10, H = 3.55;
@@ -5916,52 +5854,10 @@
         clockFace.rotation.y = -Math.PI / 2;
         clockFace.position.set(W / 2 - 0.44, 2.58, 0); add(clockFace);
 
-        // 흰 타일 천장
-        const ceilTex = makeCanvasTex(1024, 854, (ctx, w, h) => {
-          ctx.fillStyle = "#f1f1ec"; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(120,125,118,0.16)";
-          for (let i = 0; i < 5200; i++) ctx.fillRect((i * 173) % w, (i * 269) % h, 2, 2);
-          ctx.strokeStyle = "rgba(150,152,145,0.72)"; ctx.lineWidth = 3;
-          for (let x = 0; x <= w; x += 128) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-          for (let y = 0; y <= h; y += 128) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-        });
+        // 천장: 장식 없는 흰색 단색 면
         const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D),
-          new THREE.MeshStandardMaterial({ map: ceilTex, roughness: 0.95 }));
+          new THREE.MeshStandardMaterial({ color: 0xf1f1ec, roughness: 0.95 }));
         ceil.rotation.x = Math.PI / 2; ceil.position.y = H; add(ceil);
-
-
-        // 천장 에어컨 송풍구
-        box(1.55, 0.16, 1.55, std(0xe9eae3, 0.6), 0, H - 0.09, 0);
-        box(1.18, 0.055, 1.18, std(0x9ba19c, 0.7), 0, H - 0.185, 0);
-        for (let i = -2; i <= 2; i++) box(1.02, 0.025, 0.055, std(0x6f7772, 0.7), 0, H - 0.22, i * 0.19);
-
-        // 천장에 매달린 선풍기 4대
-        const fanMat = std(0xd9dcda, 0.45, { metalness: 0.35 });
-        function ceilingFan(x, z, tilt) {
-          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.46, 10), fanMat);
-          stem.position.set(x, H - 0.23, z); stem.castShadow = true; add(stem);
-          const fan = new THREE.Group();
-          fan.position.set(x, H - 0.52, z);
-          fan.rotation.x = tilt;
-          const cage = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.028, 8, 28), fanMat);
-          cage.castShadow = true; fan.add(cage);
-          const innerCage = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.016, 8, 24), fanMat);
-          innerCage.position.z = 0.025; fan.add(innerCage);
-          for (let i = 0; i < 3; i++) {
-            const blade = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.5, 0.025), fanMat);
-            const a = i * Math.PI * 2 / 3;
-            blade.position.set(Math.sin(a) * 0.17, Math.cos(a) * 0.17, -0.025);
-            blade.rotation.z = -a;
-            blade.castShadow = true; fan.add(blade);
-          }
-          const hub = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 10), fanMat);
-          hub.position.z = 0.035; fan.add(hub);
-          add(fan);
-        }
-        ceilingFan(-2.25, -2.75, 1.02);
-        ceilingFan(2.25, -0.85, 1.12);
-        ceilingFan(-2.25, 1.15, 1.12);
-        ceilingFan(2.25, 3.0, 1.02);
 
         camTarget.set(0, 1.35, -0.4);
         camRadius = 12.5; camTheta = 0.58; camPhi = 1.08;
@@ -6656,7 +6552,7 @@
           addBox(2.6, 1.25, 10.35, 2.3, 2.5, 0.25, "#b9bcbe", "#9a9da0", "#7e8184");
           addBox(-6.6, 3.0, 8.6, 0.15, 1.05, 1.5, "#f8fafc", "#dc2626", "#b91c1c");
         } else if (currentSpace3d === "arthall") {
-          // 다울림 아트홀: 회색 타일 + 낮은 무대 + 검은 스크린 + 거울벽 + 오렌지 천장 띠 + 벤치/롤스크린/유리문
+          // 다울림 아트홀: 회색 타일 + 낮은 무대 + 검은 스크린 + 거울벽 + 벤치/롤스크린/유리문
           addQuad([[-7, 0, -9], [7, 0, -9], [7, 0, 9], [-7, 0, 9]], "#cfc9c2", "#a8a196", 2);
           addQuad([[-7, 0, -9], [7, 0, -9], [7, 3.7, -9], [-7, 3.7, -9]], "#e6d7ba", "#c9b48c", 1);
           addQuad([[-3.8, 0.4, -8.85], [3.8, 0.4, -8.85], [3.8, 3.5, -8.85], [-3.8, 3.5, -8.85]], "#dcbf97", "#bfa074", 1);
@@ -6665,8 +6561,6 @@
           addQuad([[-6.6, 0.1, 8.9], [6.6, 0.1, 8.9], [6.6, 3.35, 8.9], [-6.6, 3.35, 8.9]], "#d7e6ec", "#8b9299", 2);
           addQuad([[-7, 0, -9], [-7, 0, 9], [-7, 3.2, 9], [-7, 3.2, -9]], "#f0dfba", "#d8c096", 1);
           addQuad([[7, 0, -9], [7, 0, 9], [7, 3.2, 9], [7, 3.2, -9]], "#f0dfba", "#d8c096", 1);
-          addBox(-6.15, 3.55, 0, 1.7, 0.32, 18, "#e59a4e", "#c97f36", "#a86424");
-          addBox(6.15, 3.55, 0, 1.7, 0.32, 18, "#e59a4e", "#c97f36", "#a86424");
           [-3.4, 2.6].forEach(wz => {
             addBox(6.85, 2.15, wz, 0.25, 1.7, 4.6, "#cfe0e8", "#f7f7f5", "#c9c9c4");
             addBox(6.55, 0.24, wz, 0.75, 0.48, 4.7, "#dcbf97", "#bfa074", "#967042");
@@ -6702,9 +6596,6 @@
           addBox(5.85, 0.52, -5.9, 0.5, 1.05, 2.25, "#2b62d8", "#1d4fc4", "#173d96");
           addBox(6.3, 2.05, -0.7, 0.25, 2.15, 2.85, "#ffffff", "#e9e6f2", "#b9b4d4");
           addBox(5.95, 0.3, -0.7, 0.7, 0.6, 3.4, "#c79a63", "#a67c52", "#8c6239");
-          // 천장 노랑 체크 띠
-          addBox(-5.55, 3.55, 0, 1.9, 0.12, 18, "#e8c84a", "#b9b3a4", "#9a9484");
-          addBox(5.55, 3.55, 0, 1.9, 0.12, 18, "#e8c84a", "#b9b3a4", "#9a9484");
         } else if (currentSpace3d === "classroom") {
           // 우리 반 교실: 책걸상만 제외 (연두 벽, 회색 카펫타일, 앞벽 칠판·화이트보드·게시판·TV, 뒷벽 게시판·사물함, 창문·롤스크린, 복도 유리창·문)
           addQuad([[-6, 0, -5], [6, 0, -5], [6, 0, 5], [-6, 0, 5]], "#77736f", "#55524f", 2);
@@ -6738,11 +6629,6 @@
             addBox(5.93, 2.76, dz, 0.14, 0.58, 1.05, "#b9cdd2", "#b9cdd2", "#8fa9ad");
           });
           addBox(5.72, 2.58, 0, 0.18, 0.62, 0.62, "#ffffff", "#ffffff", "#8a5a35"); // 벽시계
-          // 천장 조명·에어컨·선풍기
-          [-3.45, -1.18, 1.18, 3.45].forEach(lz => addBox(0, 3.48, lz, 1.18, 0.1, 1.92, "#ffffff", "#ffffff", "#d7d9d2"));
-          addBox(0, 3.42, 0, 1.55, 0.18, 1.55, "#e9eae3", "#9ba19c", "#c9ccc4");
-          [[-2.25, -2.75], [2.25, -0.85], [-2.25, 1.15], [2.25, 3.0]].forEach(([fx, fz]) =>
-            addBox(fx, 3.02, fz, 0.72, 0.16, 0.72, "#d9dcda", "#d9dcda", "#aeb4b1"));
         } else {
           // 검암 운동장 (Google Satellite layout: East Masato field, West ㄷ-shaped building, canopies, podium, pavilion, south trees)
           addQuad([[-20, -0.02, -16], [20, -0.02, -16], [20, -0.02, 16], [-20, -0.02, 16]], "#cbd2d9", "#94a3b8", 1);
