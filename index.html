@@ -2476,7 +2476,7 @@
     }
 
     function stopDemoLoop() {
-      if (demoRafId) { cancelAnimationFrame(demoRafId); demoRafId = null; }
+      if (demoRaf) { cancelAnimationFrame(demoRaf); demoRaf = null; }
       demoPlaying = false;
     }
 
