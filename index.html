@@ -99,6 +99,36 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .today-slot-rolling {
+      animation: todaySlotRoll 0.09s linear infinite;
+      filter: blur(1.5px);
+    }
+    @keyframes todaySlotRoll {
+      0% { transform: translateY(-7px); opacity: 0.55; }
+      50% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(7px); opacity: 0.55; }
+    }
+    .today-pick-pop {
+      animation: todayPickPop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    }
+    @keyframes todayPickPop {
+      0% { transform: scale(0.82); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .today-confetti {
+      position: absolute;
+      top: -8px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: todayConfettiFall 1.15s ease-in forwards;
+    }
+    @keyframes todayConfettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(240px) rotate(560deg); opacity: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -293,6 +323,65 @@
               <source src="videos/intro.mp4" type="video/mp4" />
               브라우저가 비디오 재생을 지원하지 않습니다.
             </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오늘의 놀이 뽑기 -->
+    <section id="today-pick" class="relative bg-[#fcfaf5] overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="text-center space-y-3 mb-8">
+          <span class="inline-flex items-center gap-1.5 bg-gold-500/15 text-navy-800 border border-gold-500/50 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide">
+            <i data-lucide="dices" class="w-4 h-4 text-gold-600"></i>
+            오늘 뭐 하고 놀까?
+          </span>
+          <h3 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy-800">🎲 오늘의 놀이 뽑기</h3>
+          <p class="text-slate-500 text-sm sm:text-base">버튼을 누르면 검암 OPEN 놀이터의 놀이 중 하나가 두근두근 뽑혀요!</p>
+        </div>
+
+        <div class="relative max-w-3xl mx-auto">
+          <div id="today-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none z-20"></div>
+          <div class="relative bg-gradient-to-br from-navy-800 via-navy-700 to-navy-600 rounded-[2rem] border-4 border-gold-400 shadow-2xl px-5 sm:px-10 py-9 sm:py-12 text-center text-white overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-gold-400/15"></div>
+            <div class="absolute -bottom-14 -right-10 w-44 h-44 rounded-full bg-gold-400/15"></div>
+
+            <div class="relative">
+              <div id="today-pick-badge" class="inline-flex items-center gap-1.5 bg-white/10 border border-gold-400/50 text-gold-100 px-3 py-1 rounded-full text-xs font-bold">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span id="today-pick-badge-text">뽑기 준비 완료!</span>
+              </div>
+
+              <div class="mt-6 bg-navy-950/60 border-2 border-dashed border-gold-400/60 rounded-3xl px-4 py-8 sm:py-10 min-h-[150px] sm:min-h-[170px] flex flex-col items-center justify-center">
+                <div id="today-pick-title" class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight break-keep">어떤 놀이가 나올까요?</div>
+                <div id="today-pick-meta" class="hidden flex-wrap items-center justify-center gap-2 mt-5">
+                  <span class="inline-flex items-center gap-1 bg-gold-500 text-navy-900 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i><span id="today-pick-grade"></span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 bg-white/15 border border-white/25 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i><span id="today-pick-space"></span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 bg-white/15 border border-white/25 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                    <i data-lucide="clock" class="w-4 h-4 text-gold-400"></i><span id="today-pick-duration"></span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 bg-white/15 border border-white/25 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                    <i data-lucide="users" class="w-4 h-4 text-gold-400"></i><span id="today-pick-players"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-today-pick" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-400 disabled:opacity-60 disabled:cursor-wait text-navy-900 text-lg sm:text-xl font-extrabold px-9 py-4 rounded-2xl shadow-lg transition hover:-translate-y-0.5">
+                  <i data-lucide="dices" class="w-6 h-6"></i>
+                  <span id="btn-today-pick-text">놀이 뽑기!</span>
+                </button>
+                <button id="btn-today-pick-open" type="button" class="hidden w-full sm:w-auto items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-navy-900 text-lg font-extrabold px-8 py-4 rounded-2xl shadow-lg transition hover:-translate-y-0.5">
+                  <i data-lucide="play" class="w-6 h-6"></i>
+                  <span>놀이 보러 가기</span>
+                </button>
+              </div>
+              <p id="today-pick-hint" class="mt-4 text-xs sm:text-sm text-slate-300">학교 놀이와 가정 놀이가 모두 들어 있어요.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2914,6 +3003,112 @@
 
       // Festival Missions toggle
       
+
+      // 오늘의 놀이 뽑기 (홈 히어로 아래 슬롯머신)
+      (() => {
+        const pickBtn = document.getElementById("btn-today-pick");
+        const pickBtnText = document.getElementById("btn-today-pick-text");
+        const openBtn = document.getElementById("btn-today-pick-open");
+        const titleEl = document.getElementById("today-pick-title");
+        const metaEl = document.getElementById("today-pick-meta");
+        const badgeText = document.getElementById("today-pick-badge-text");
+        const hintEl = document.getElementById("today-pick-hint");
+        const confettiLayer = document.getElementById("today-confetti-layer");
+        if (!pickBtn || !titleEl || !PLAYS.length) return;
+
+        let pickedPlay = null;
+        let rolling = false;
+
+        function showPicked(play) {
+          titleEl.textContent = play.title;
+          const gradeLabel = play.grade === "all" ? "전 학년"
+            : play.grade.includes("학년") ? play.grade.replace("-", "~")
+            : `${play.grade.replace("-", "~")}학년`;
+          document.getElementById("today-pick-grade").textContent = gradeLabel;
+          document.getElementById("today-pick-space").textContent = play.space;
+          document.getElementById("today-pick-duration").textContent = play.duration;
+          document.getElementById("today-pick-players").textContent = play.players;
+          metaEl.classList.remove("hidden");
+          metaEl.classList.add("flex");
+        }
+
+        function burstConfetti() {
+          if (!confettiLayer) return;
+          confettiLayer.innerHTML = "";
+          const colors = ["#d4a017", "#f5c542", "#10b981", "#ffffff", "#38bdf8"];
+          for (let i = 0; i < 42; i++) {
+            const piece = document.createElement("span");
+            piece.className = "today-confetti";
+            piece.style.left = `${Math.random() * 100}%`;
+            piece.style.backgroundColor = colors[i % colors.length];
+            piece.style.animationDelay = `${Math.random() * 0.25}s`;
+            confettiLayer.appendChild(piece);
+          }
+          setTimeout(() => { confettiLayer.innerHTML = ""; }, 1600);
+        }
+
+        pickBtn.addEventListener("click", () => {
+          if (rolling) return;
+          rolling = true;
+          pickBtn.disabled = true;
+          pickBtnText.textContent = "뽑는 중...";
+          openBtn.classList.add("hidden");
+          openBtn.classList.remove("inline-flex");
+          metaEl.classList.add("hidden");
+          metaEl.classList.remove("flex");
+          badgeText.textContent = "두근두근, 돌려 돌려!";
+          hintEl.textContent = "어떤 놀이가 나올지 기대해 보세요!";
+          titleEl.classList.remove("today-pick-pop");
+          titleEl.classList.add("today-slot-rolling");
+
+          // 같은 놀이가 연속으로 뽑히지 않게 제외
+          const pool = pickedPlay && PLAYS.length > 1
+            ? PLAYS.filter((p) => p.id !== pickedPlay.id)
+            : PLAYS;
+          const finalPlay = pool[Math.floor(Math.random() * pool.length)];
+
+          const startedAt = performance.now();
+          const totalMs = 2300;
+          let lastTitle = "";
+
+          function tick() {
+            const elapsed = performance.now() - startedAt;
+            if (elapsed >= totalMs) {
+              pickedPlay = finalPlay;
+              rolling = false;
+              titleEl.classList.remove("today-slot-rolling");
+              showPicked(finalPlay);
+              titleEl.classList.add("today-pick-pop");
+              badgeText.textContent = finalPlay.source === "school" ? "학교에서 했던 놀이 당첨!" : "가정 추천 놀이 당첨!";
+              hintEl.textContent = "마음에 들면 놀이 보러 가기를 눌러 방법과 영상을 확인해 보세요.";
+              pickBtn.disabled = false;
+              pickBtnText.textContent = "다시 뽑기";
+              openBtn.classList.remove("hidden");
+              openBtn.classList.add("inline-flex");
+              playChime(783.99, 0.18);
+              setTimeout(() => playChime(1046.5, 0.22), 140);
+              burstConfetti();
+              lucide.createIcons();
+              return;
+            }
+            let candidate = PLAYS[Math.floor(Math.random() * PLAYS.length)];
+            if (candidate.title === lastTitle && PLAYS.length > 1) {
+              candidate = PLAYS[(PLAYS.indexOf(candidate) + 1) % PLAYS.length];
+            }
+            lastTitle = candidate.title;
+            titleEl.textContent = candidate.title;
+            // 처음엔 빠르게, 끝으로 갈수록 천천히 (슬롯머신 감속)
+            const progress = elapsed / totalMs;
+            const delay = 45 + Math.pow(progress, 2.4) * 320;
+            setTimeout(tick, delay);
+          }
+          tick();
+        });
+
+        openBtn.addEventListener("click", () => {
+          if (pickedPlay) openPlayModal(pickedPlay.id);
+        });
+      })();
 
       // Random Play Picker
       document.getElementById("btn-random-top").addEventListener("click", () => {
