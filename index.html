@@ -2935,6 +2935,37 @@
       });
     }
 
+    // 놀이 카드 썸네일: 영상이 있으면 영상 장면(#t=1), 없거나 실패하면 기존 이미지
+    let thumbVideoObserver = null;
+    function buildPlayThumbHtml(p) {
+      const vidSrc = ASSETS["vid_" + p.id] || "";
+      const img = `<img src="${p.image}" alt="${p.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />`;
+      if (!vidSrc) return img;
+      return `${img}<video data-thumb-video data-src="${vidSrc}#t=1" poster="${p.image}" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"></video>`;
+    }
+    function initThumbVideos() {
+      if (thumbVideoObserver) thumbVideoObserver.disconnect();
+      const videos = document.querySelectorAll("video[data-thumb-video]");
+      if (!videos.length) return;
+      const load = (video) => {
+        if (video.dataset.loaded) return;
+        video.dataset.loaded = "1";
+        video.addEventListener("loadeddata", () => video.classList.remove("opacity-0"), { once: true });
+        video.addEventListener("error", () => video.remove(), { once: true });
+        video.src = video.dataset.src;
+      };
+      if (!("IntersectionObserver" in window)) { videos.forEach(load); return; }
+      thumbVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            thumbVideoObserver.unobserve(entry.target);
+            load(entry.target);
+          }
+        });
+      }, { rootMargin: "200px 0px" });
+      videos.forEach((v) => thumbVideoObserver.observe(v));
+    }
+
     function buildPlayCardHtml(p) {
       const isFav = state.favorites.has(p.id);
       const catLabel = p.category === "traditional" ? "전통·세계놀이" : "일반 놀이";
@@ -2948,7 +2979,7 @@
       return `
         <article class="play-card bg-white rounded-3xl border border-beige-200 overflow-hidden flex flex-col shadow-sm">
           <div class="relative aspect-[4/3] bg-beige-100 overflow-hidden">
-            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+            ${buildPlayThumbHtml(p)}
             <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm ${catColor}">${catLabel}</span>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm ${gradeColor}">${p.grade}학년</span>
@@ -3039,6 +3070,7 @@
       }
 
       lucide.createIcons();
+      initThumbVideos();
     }
 
     // Render 2026 Festival Missions
@@ -4352,6 +4384,7 @@
       let camTheta = 0.72, camPhi = 1.05, camRadius = 9.0, camTarget = null;
       let dragging3d = false, prevX3d = 0, prevY3d = 0;
       let animatedActors3d = [];
+      let wallOccluders3d = [];
       let vrScreenCtx = null, vrScreenTex = null;
       let explorerChar3d = null;
       const explorerKeys = { up: false, down: false, left: false, right: false };
@@ -6156,12 +6189,102 @@
         camera3d.lookAt(camTarget);
       }
 
+      // 카메라와 캐릭터 사이를 가리는 벽(벽에 붙은 창문·게시판·문·사물함, 운동장 건물 포함)을
+      // 찾아 두었다가, 실제로 시선을 막을 때만 반투명하게 바꿉니다.
+      function collectWallOccluders3D() {
+        wallOccluders3d = [];
+        if (!rootGroup3d || typeof THREE === "undefined") return;
+        rootGroup3d.updateMatrixWorld(true);
+        rootGroup3d.traverse((obj) => {
+          if (!obj.isMesh || !obj.geometry || !obj.material) return;
+          const bounds = new THREE.Box3().setFromObject(obj);
+          if (bounds.isEmpty()) return;
+          const size = bounds.getSize(new THREE.Vector3());
+          const center = bounds.getCenter(new THREE.Vector3());
+          const thin = Math.min(size.x, size.z);
+          const wide = Math.max(size.x, size.z);
+          const wallLike = size.y >= 1.0 && thin <= 0.7 && wide >= 0.9;
+          const buildingLike = size.y >= 2.6 && size.x >= 2.0 && size.z >= 2.0 && center.y >= 1.3;
+          // 운동장 건물 지붕·창 띠처럼 건물과 함께 가리는 넓은 판도 포함합니다.
+          const slabLike = center.y >= 0.9 && size.y >= 0.18 && size.y <= 0.45 && size.x >= 2.0 && size.z >= 2.0;
+          if (!wallLike && !buildingLike && !slabLike) return;
+          // 평면 벽은 두께가 0이라 양쪽에서 판정되도록 살짝 넓혀 둡니다.
+          bounds.expandByScalar(0.035);
+          const wasArray = Array.isArray(obj.material);
+          const mats = (wasArray ? obj.material : [obj.material]).map((m) => m.clone());
+          obj.material = wasArray ? mats : mats[0];
+          obj.userData.wallOccluder = {
+            bounds,
+            factor: 1,
+            castShadow: obj.castShadow,
+            materials: mats.map((mat) => ({
+              mat,
+              opacity: mat.opacity,
+              transparent: mat.transparent,
+              depthWrite: mat.depthWrite
+            }))
+          };
+          wallOccluders3d.push(obj);
+        });
+      }
+
+      function setWallOccluderFactor3D(obj, factor) {
+        const info = obj.userData.wallOccluder;
+        if (!info) return;
+        info.factor = factor;
+        const faded = factor < 0.999;
+        info.materials.forEach(({ mat, opacity, transparent, depthWrite }) => {
+          const nextTransparent = faded ? true : transparent;
+          if (mat.transparent !== nextTransparent) {
+            mat.transparent = nextTransparent;
+            mat.needsUpdate = true;
+          }
+          mat.opacity = opacity * factor;
+          mat.depthWrite = faded ? false : depthWrite;
+        });
+        obj.castShadow = faded ? false : info.castShadow;
+        obj.renderOrder = faded ? 20 : 0;
+      }
+
+      function updateWallTransparency3D(dt) {
+        if (!wallOccluders3d.length || !camera3d || !explorerChar3d || typeof THREE === "undefined") return;
+        const origin = camera3d.position;
+        const base = explorerChar3d.position;
+        // 발·몸통·머리 높이로 세 줄을 쏴서 어느 부분이라도 가리면 벽을 흐리게 합니다.
+        const rays = [0.22, 0.58, 0.92].map((h) => {
+          const target = new THREE.Vector3(base.x, base.y + h, base.z);
+          const dir = target.clone().sub(origin);
+          const dist = dir.length();
+          return { ray: new THREE.Ray(origin.clone(), dir.normalize()), dist };
+        });
+        const hitPoint = new THREE.Vector3();
+        const fadeStep = 1 - Math.exp(-11 * Math.max(dt || 0.016, 0.001));
+        wallOccluders3d.forEach((obj) => {
+          const info = obj.userData.wallOccluder;
+          if (!info) return;
+          let occluding = info.bounds.containsPoint(origin);
+          if (!occluding) {
+            for (const { ray, dist } of rays) {
+              const hit = ray.intersectBox(info.bounds, hitPoint);
+              if (!hit) continue;
+              const hitDist = origin.distanceTo(hit);
+              if (hitDist > 0.03 && hitDist < dist - 0.18) { occluding = true; break; }
+            }
+          }
+          const target = occluding ? 0.16 : 1;
+          let next = info.factor + (target - info.factor) * fadeStep;
+          if (Math.abs(next - target) < 0.01) next = target;
+          if (next !== info.factor) setWallOccluderFactor3D(obj, next);
+        });
+      }
+
       function clearGroup3d() {
         if (!rootGroup3d) return;
         while (rootGroup3d.children.length > 0) {
           rootGroup3d.remove(rootGroup3d.children[0]);
         }
         animatedActors3d = [];
+        wallOccluders3d = [];
         dustPuffs3d = [];
         vrScreenCtx = null;
         vrScreenTex = null;
@@ -6201,6 +6324,8 @@
         else if (spaceKey === "vr") buildVR3D();
         else if (spaceKey === "classroom") buildClassroom3D();
         else buildPlayground3D();
+        // 캐릭터를 넣기 전에 벽 목록을 모아 둡니다(캐릭터 자체는 제외).
+        collectWallOccluders3D();
 
         // Spawn walkable 3rd-person Geomam Explorer Character
         const b = SPACE3D_BOUNDS[spaceKey] || SPACE3D_BOUNDS.gym;
@@ -6223,6 +6348,7 @@
           camTheta = 0.68; camPhi = 1.05; camRadius = spaceKey === "playground" ? 18.5 : 15.0;
         }
         updateCamera3D();
+        updateWallTransparency3D(1);
       }
 
 
@@ -6816,6 +6942,7 @@
         if (use2D3DFallback || !renderer3d) {
           renderSpace2D3D(time);
         } else {
+          updateWallTransparency3D(dt);
           renderer3d.render(scene3d, camera3d);
           if (webglCheckedFrames < 4) {
             webglCheckedFrames++;
