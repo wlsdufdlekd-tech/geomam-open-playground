@@ -4969,7 +4969,7 @@
 
         // Spawn walkable 3rd-person Geomam Explorer Character
         const b = SPACE3D_BOUNDS[spaceKey] || SPACE3D_BOUNDS.gym;
-        explorerChar3d = buildGeomamMiniChar(b.startX, 0, b.startZ, spaceKey === "playground" ? 1.15 : 1.0);
+        explorerChar3d = buildGeomamMiniChar(b.startX, 0, b.startZ, spaceKey === "playground" ? 0.69 : 0.6);
         // Add golden glowing ring under explorer character so it's easy to spot
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(0.45, 0.62, 24),
@@ -4981,8 +4981,8 @@
         rootGroup3d.add(explorerChar3d);
 
         if (camMode3d === "walk") {
-          camTarget = new THREE.Vector3(b.startX, 1.1, b.startZ);
-          camTheta = 0.35; camPhi = 1.12; camRadius = spaceKey === "playground" ? 10.5 : 5.2;
+          camTarget = new THREE.Vector3(b.startX, 0.7, b.startZ);
+          camTheta = 0.35; camPhi = 1.12; camRadius = spaceKey === "playground" ? 8.0 : 4.2;
         } else {
           camTarget = new THREE.Vector3(0, 1.2, 0);
           camTheta = 0.68; camPhi = 1.05; camRadius = spaceKey === "playground" ? 18.5 : 15.0;
@@ -5270,7 +5270,7 @@
 
       function triggerExplorerJump() {
         if (!explorerChar3d || !explorerChar3d.userData || !explorerChar3d.userData.grounded) return;
-        explorerChar3d.userData.velY = 6.2;
+        explorerChar3d.userData.velY = 4.8;
         explorerChar3d.userData.grounded = false;
         playChime(784, 0.08);
       }
@@ -5286,7 +5286,7 @@
           const ud = explorerChar3d.userData;
           const moveForward = (explorerKeys.up ? 1 : 0) - (explorerKeys.down ? 1 : 0);
           const moveRight = (explorerKeys.right ? 1 : 0) - (explorerKeys.left ? 1 : 0);
-          const maxSpd = currentSpace3d === "playground" ? 7.2 : 5.0;
+          const maxSpd = currentSpace3d === "playground" ? 5.5 : 3.8;
 
           let wishX = 0, wishZ = 0;
           if (moveForward !== 0 || moveRight !== 0) {
@@ -5445,7 +5445,7 @@
           // Smooth spring-follow 3rd-person game camera
           if (camMode3d === "walk" && camTarget) {
             const tx = explorerChar3d.position.x;
-            const ty = 1.12 + explorerChar3d.position.y * 0.45;
+            const ty = 0.7 + explorerChar3d.position.y * 0.45;
             const tz = explorerChar3d.position.z;
             const camLerp = Math.min(1, 7.5 * dt);
             camTarget.x += (tx - camTarget.x) * camLerp;
@@ -5673,7 +5673,7 @@
           });
           camMode3d = mode;
           if (mode === "walk" && explorerChar3d) {
-            if (camTarget && typeof camTarget.set === "function") camTarget.set(explorerChar3d.position.x, 1.1, explorerChar3d.position.z); else camTarget = { x: explorerChar3d.position.x, y: 1.1, z: explorerChar3d.position.z };
+            if (camTarget && typeof camTarget.set === "function") camTarget.set(explorerChar3d.position.x, 0.7, explorerChar3d.position.z); else camTarget = { x: explorerChar3d.position.x, y: 0.7, z: explorerChar3d.position.z };
             camPhi = 1.12; camRadius = currentSpace3d === "playground" ? 10.5 : 7.5;
           } else if (mode === "default") {
             camTarget.set(0, 1.2, 0);
