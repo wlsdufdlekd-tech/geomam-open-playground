@@ -5057,7 +5057,7 @@
       // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
       // 맞추면 발이 땅에서 미끄러지지 않습니다.
       const GEOMAM_WALK_STRIDE = 0.632;   // Walk 1.0s 루프
-      const GEOMAM_RUN_STRIDE = 0.9722;   // Run 0.625s 루프
+      const GEOMAM_RUN_STRIDE = 0.88;     // Run 0.6667s 루프 (animate.py v3 — 위상 0·1 완전 일치, 48fps 33키)
       const GEOMAM_RUN_SPEED_MULT = 1.7;  // 달리기 이동 속도 = 걷기 × 1.7
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
@@ -7104,8 +7104,17 @@
                     to.reset().fadeIn(0.06).play();
                     if (from) from.fadeOut(0.10);
                   } else {
-                    const fade = prev === "Jump" ? 0.22 : 0.16;
-                    to.reset().fadeIn(fade).play();
+                    const loco = { Walk: true, Run: true };
+                    const bothLoco = !!(from && loco[prev] && loco[want]);
+                    const fade = prev === "Jump" ? 0.22 : (bothLoco ? 0.18 : 0.16);
+                    to.reset();
+                    // 걷기 ↔ 달리기 전환: 두 클립 모두 위상 0 = 왼발 착지이므로 현재 위상을 그대로 이어
+                    // 받아 발이 땅에서 튀지 않고 리듬만 바뀌게 크로스페이드합니다.
+                    if (bothLoco) {
+                      const fd = from.getClip().duration, td = to.getClip().duration;
+                      to.time = (from.time / fd) * td;
+                    }
+                    to.fadeIn(fade).play();
                     if (from) from.fadeOut(fade);
                   }
                 }
@@ -7502,10 +7511,12 @@
           box = { min: b.min.toArray(), max: b.max.toArray() };
         }
         let boneQ = null, skinnedCount = 0;
+        const boneQuats = {};
         if (u && u.glbRoot) {
           u.glbRoot.traverse((o) => {
             if (o.isSkinnedMesh) skinnedCount++;
             if (o.isBone && o.name === "LeftUpLeg") boneQ = [o.quaternion.x, o.quaternion.y, o.quaternion.z, o.quaternion.w].map((v) => +v.toFixed(4));
+            if (o.isBone) boneQuats[o.name] = [o.quaternion.x, o.quaternion.y, o.quaternion.z, o.quaternion.w];
           });
         }
         return {
@@ -7524,7 +7535,7 @@
           animWeights: u && u.actions ? Object.fromEntries(Object.keys(u.actions).map((k) => [k, u.actions[k].getEffectiveWeight()])) : null,
           speed: (u && typeof u.velX === "number") ? Math.hypot(u.velX, u.velZ) : 0,
           runMode: explorerRunMode, runHold: explorerRunHold, runToggle: explorerRunToggle,
-          boneQ, skinnedCount,
+          boneQ, boneQuats, skinnedCount,
           box, glbTemplate: !!geomamGlbTemplate, glbFailed: geomamGlbFailed,
           fallback2d: use2D3DFallback, activeTab: state.activeTab,
           cam: { theta: camTheta, phi: camPhi, radius: camRadius, mode: camMode3d, space: currentSpace3d }
