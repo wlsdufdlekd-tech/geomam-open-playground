@@ -352,7 +352,16 @@
                 <span id="today-pick-badge-text">뽑기 준비 완료!</span>
               </div>
 
-              <div class="mt-6 bg-navy-950/60 border-2 border-dashed border-gold-400/60 rounded-3xl px-4 py-8 sm:py-10 min-h-[150px] sm:min-h-[170px] flex flex-col items-center justify-center">
+              <div class="mt-6 inline-flex items-center gap-1 bg-navy-950/50 border border-gold-400/40 rounded-full p-1" role="group" aria-label="놀이 종류 선택">
+                <button id="btn-today-source-school" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 px-5 sm:px-7 py-2.5 rounded-full text-sm sm:text-base font-extrabold transition bg-gold-500 text-navy-900">
+                  <i data-lucide="school" class="w-4 h-4"></i>학교
+                </button>
+                <button id="btn-today-source-home" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-5 sm:px-7 py-2.5 rounded-full text-sm sm:text-base font-extrabold transition text-slate-200 hover:bg-white/10">
+                  <i data-lucide="home" class="w-4 h-4"></i>가정
+                </button>
+              </div>
+
+              <div class="mt-5 bg-navy-950/60 border-2 border-dashed border-gold-400/60 rounded-3xl px-4 py-8 sm:py-10 min-h-[150px] sm:min-h-[170px] flex flex-col items-center justify-center">
                 <div id="today-pick-title" class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight break-keep">어떤 놀이가 나올까요?</div>
                 <div id="today-pick-meta" class="hidden flex-wrap items-center justify-center gap-2 mt-5">
                   <span class="inline-flex items-center gap-1 bg-gold-500 text-navy-900 px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
@@ -380,7 +389,7 @@
                   <span>놀이 보러 가기</span>
                 </button>
               </div>
-              <p id="today-pick-hint" class="mt-4 text-xs sm:text-sm text-slate-300">학교 놀이와 가정 놀이가 모두 들어 있어요.</p>
+              <p id="today-pick-hint" class="mt-4 text-xs sm:text-sm text-slate-300">학교 놀이 중에서 뽑아요.</p>
             </div>
           </div>
         </div>
@@ -3014,10 +3023,43 @@
         const badgeText = document.getElementById("today-pick-badge-text");
         const hintEl = document.getElementById("today-pick-hint");
         const confettiLayer = document.getElementById("today-confetti-layer");
+        const sourceBtns = {
+          school: document.getElementById("btn-today-source-school"),
+          home: document.getElementById("btn-today-source-home"),
+        };
         if (!pickBtn || !titleEl || !PLAYS.length) return;
 
         let pickedPlay = null;
         let rolling = false;
+        let selectedSource = "school";
+
+        function setSelectedSource(source) {
+          if (rolling || !sourceBtns[source]) return;
+          selectedSource = source;
+          Object.entries(sourceBtns).forEach(([key, btn]) => {
+            if (!btn) return;
+            const active = key === source;
+            btn.setAttribute("aria-pressed", String(active));
+            btn.classList.toggle("bg-gold-500", active);
+            btn.classList.toggle("text-navy-900", active);
+            btn.classList.toggle("text-slate-200", !active);
+            btn.classList.toggle("hover:bg-white/10", !active);
+          });
+          pickedPlay = null;
+          titleEl.textContent = "어떤 놀이가 나올까요?";
+          titleEl.classList.remove("today-pick-pop");
+          metaEl.classList.add("hidden");
+          metaEl.classList.remove("flex");
+          openBtn.classList.add("hidden");
+          openBtn.classList.remove("inline-flex");
+          badgeText.textContent = "뽑기 준비 완료!";
+          pickBtnText.textContent = "놀이 뽑기!";
+          hintEl.textContent = source === "school" ? "학교 놀이 중에서 뽑아요." : "가정 놀이 중에서 뽑아요.";
+        }
+
+        Object.entries(sourceBtns).forEach(([source, btn]) => {
+          if (btn) btn.addEventListener("click", () => setSelectedSource(source));
+        });
 
         function showPicked(play) {
           titleEl.textContent = play.title;
@@ -3061,10 +3103,11 @@
           titleEl.classList.remove("today-pick-pop");
           titleEl.classList.add("today-slot-rolling");
 
-          // 같은 놀이가 연속으로 뽑히지 않게 제외
-          const pool = pickedPlay && PLAYS.length > 1
-            ? PLAYS.filter((p) => p.id !== pickedPlay.id)
-            : PLAYS;
+          // 선택한 쪽(학교/가정) 놀이만 뽑고, 같은 놀이가 연속으로 뽑히지 않게 제외
+          const sourcePool = PLAYS.filter((p) => p.source === selectedSource);
+          const pool = pickedPlay && sourcePool.length > 1
+            ? sourcePool.filter((p) => p.id !== pickedPlay.id)
+            : sourcePool;
           const finalPlay = pool[Math.floor(Math.random() * pool.length)];
 
           const startedAt = performance.now();
@@ -3091,9 +3134,9 @@
               lucide.createIcons();
               return;
             }
-            let candidate = PLAYS[Math.floor(Math.random() * PLAYS.length)];
-            if (candidate.title === lastTitle && PLAYS.length > 1) {
-              candidate = PLAYS[(PLAYS.indexOf(candidate) + 1) % PLAYS.length];
+            let candidate = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+            if (candidate.title === lastTitle && sourcePool.length > 1) {
+              candidate = sourcePool[(sourcePool.indexOf(candidate) + 1) % sourcePool.length];
             }
             lastTitle = candidate.title;
             titleEl.textContent = candidate.title;
