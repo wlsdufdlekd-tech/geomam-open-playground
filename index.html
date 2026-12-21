@@ -4338,8 +4338,8 @@
       const SPACE3D_INFO = {
         gym: {
           name: "5층 강당 (체육관)",
-          viewportTitle: "실제 사진 반영 · 5층 강당 (아치형 천장 · 무대 · 검은 전광판 · 다목적 코트)",
-          desc: "검암초 체육관(강당)입니다. 시원한 곡면 아치형 천장과 밝은 우드 무대, 버건디색 커튼, 파랑·빨강·노랑 코트 라인이 어우러진 공간에서 전 학년이 안전하게 뛰어놀아요.",
+          viewportTitle: "실제 사진 반영 · 5층 강당 (무대 · 검은 전광판 · 다목적 코트)",
+          desc: "검암초 체육관(강당)입니다. 밝은 우드 무대, 버건디색 커튼, 파랑·빨강·노랑 코트 라인이 어우러진 공간에서 전 학년이 안전하게 뛰어놀아요.",
           plays: ["강강술래", "뻐꾸기술래", "세계놀이 몰키", "피오브라", "색판 뒤집기"],
           tip: "실내화를 꼭 신고, 친구와 부딪치지 않게 넓은 간격을 유지하며 놀이 후 교구를 제자리에 정리해요.",
           filterSpace: "가상스포츠실·강당"
@@ -5033,7 +5033,7 @@
         return g;
       }
 
-      // 1) 5층 강당(체육관) — 실제 사진 반영: 아치형 천장, 무대+검은 전광판, 버건디 커튼 창문, 냉난방기, 농구 골대, 회색 문
+      // 1) 5층 강당(체육관) — 실제 사진 반영: 무대+검은 전광판, 버건디 커튼 창문, 냉난방기, 농구 골대, 회색 문
       function buildGym3D() {
         scene3d.background = new THREE.Color(0xe8e2d4);
         const W = 15, D = 21, wallH = 3.65, archR = 8.6;
@@ -5102,7 +5102,7 @@
           wall.position.set(0, wallH / 2, ez);
           if (idx === 1) wall.rotation.y = Math.PI;
           wall.receiveShadow = true; add(wall);
-          const archTop = new THREE.Mesh(new THREE.CircleGeometry(W / 2, 36, 0, Math.PI), beigeMat);
+          const archTop = new THREE.Mesh(new THREE.CircleGeometry(W / 2, 36, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0xe3d3b4, roughness: 0.9 }));
           archTop.scale.set(1, 0.55, 1);
           archTop.position.set(0, wallH, ez);
           if (idx === 1) archTop.rotation.y = Math.PI;
@@ -5122,10 +5122,9 @@
             box(0.1, 0.09, 2.62, whiteMat, wx + dir * 0.06, 3.16, cz);
             box(0.1, 0.09, 2.62, whiteMat, wx + dir * 0.06, 1.54, cz);
             box(0.1, 1.62, 0.08, whiteMat, wx + dir * 0.06, 2.35, cz);
-            // 버건디 커튼 (양옆 + 상단 밸런스)
+            // 버건디 커튼 (양옆만, 상단 장식 없음)
             box(0.16, 1.95, 0.55, curtainMat, wx + dir * 0.13, 2.3, cz - 1.28);
             box(0.16, 1.95, 0.55, curtainMat, wx + dir * 0.13, 2.3, cz + 1.28);
-            box(0.16, 0.42, 3.1, curtainMat, wx + dir * 0.13, 3.32, cz);
             // 기둥
             box(0.34, wallH, 0.5, beigeMat, wx + dir * 0.17, wallH / 2, cz + 1.95);
           }
@@ -5146,26 +5145,12 @@
         box(8.6, 3.1, 0.12, new THREE.MeshStandardMaterial({ color: 0xd8c096, roughness: 0.8 }), 0, 2.1, -D / 2 + 0.1);
         // 긴 검은 전광판
         box(9.4, 0.95, 0.22, blackMat, 0, 3.95, -D / 2 + 0.55);
-        box(9.55, 0.08, 0.26, new THREE.MeshStandardMaterial({ color: 0x3a3f45, roughness: 0.4 }), 0, 4.46, -D / 2 + 0.55);
-        // 전광판 아래 버건디 커튼 상단 (스캘럽)
-        for (let cx = -4.2; cx <= 4.21; cx += 0.84) {
-          const sc = new THREE.Mesh(new THREE.SphereGeometry(0.44, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), curtainMat);
-          sc.rotation.x = Math.PI; sc.scale.set(1, 0.55, 0.5);
-          sc.position.set(cx, 3.48, -D / 2 + 0.5); add(sc);
-        }
-        box(9.2, 0.3, 0.16, curtainMat, 0, 3.42, -D / 2 + 0.42);
         // 무대 양쪽 작은 창
         [-6.1, 6.1].forEach((wx2) => {
           box(0.85, 1.0, 0.08, glassMat, wx2, 1.95, -D / 2 + 0.08);
           box(0.95, 0.08, 0.1, whiteMat, wx2, 2.48, -D / 2 + 0.09);
           box(0.95, 0.08, 0.1, whiteMat, wx2, 1.42, -D / 2 + 0.09);
         });
-        // 벽 스피커 (무대 양쪽 + 반대쪽)
-        [[-5.6, -D / 2 + 0.45], [5.6, -D / 2 + 0.45], [-6.9, 6.5], [6.9, 6.5]].forEach(([sx, sz]) => {
-          const spk = box(0.5, 0.8, 0.42, blackMat, sx, 3.35, sz);
-          spk.rotation.x = 0.28; spk.rotation.y = sx < 0 ? 0.35 : -0.35;
-        });
-
         // 흰색 대형 공기청정기/에어컨 여러 대 (양쪽 벽)
         const acUnit = (x, z, dir) => {
           box(0.62, 1.95, 1.05, whiteMat, x, 0.98, z);
@@ -5269,7 +5254,6 @@
         box(7.6, H - 0.35, 0.1, woodMat, 0, (H - 0.35) / 2, -D / 2 + 0.07);
         // 대형 검은 스크린
         box(4.7, 2.25, 0.14, blackMat, 0, 2.05, -D / 2 + 0.16);
-        box(4.85, 0.09, 0.16, std(0x3a3f45, 0.4), 0, 3.21, -D / 2 + 0.16);
         // 낮은 무대
         box(11.4, 0.3, 3.1, std(0xd9d2c8, 0.45), 0, 0.15, -D / 2 + 1.55);
         box(11.4, 0.07, 0.07, std(0xb9b2a6, 0.5), 0, 0.31, -D / 2 + 3.08);
@@ -5335,7 +5319,6 @@
           [-1.25, 0, 1.25].forEach((oz) => {
             box(0.07, 2.75, 1.18, std(0xfbfbf8, 0.65), -W / 2 + 0.09, 1.72, rz + oz);
           });
-          box(0.1, 0.12, 3.85, std(0xc9c9c4, 0.5), -W / 2 + 0.1, 3.14, rz);
         });
         // 유리 출입문 (거울벽 쪽)
         const doorZ = 7.0;
@@ -5361,11 +5344,6 @@
         [1.55, 1.9].forEach((ez) => {
           const ext = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.48, 12), std(0xc22727, 0.5));
           ext.position.set(-W / 2 + 0.35, 0.24, ez); ext.castShadow = true; add(ext);
-        });
-        // 벽 스피커
-        [[-6.55, -5.4], [6.55, -5.4], [-6.55, 5.8], [6.55, 5.8]].forEach(([sx, sz]) => {
-          const spk = box(0.42, 0.55, 0.6, blackMat, sx, 3.05, sz);
-          spk.rotation.z = sx < 0 ? -0.25 : 0.25;
         });
         camTarget.set(0, 1.7, -1.0);
         camRadius = 15.5; camTheta = 0.45; camPhi = 1.16;
@@ -5408,7 +5386,6 @@
         floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; add(floor);
 
         const wallMat = std(0xf2f0ea, 0.9);
-        const yellowMat = std(0xf2cf4a, 0.8);
         const grayPadMat = std(0x8d949c, 0.85);
         const beigePadMat = std(0xd8d2c4, 0.85);
         const glassMat = std(0xc9dde8, 0.15, { metalness: 0.25, emissive: 0x9fc3d8, emissiveIntensity: 0.35 });
@@ -5438,7 +5415,6 @@
         const screen = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.85),
           new THREE.MeshStandardMaterial({ map: screenTex, roughness: 0.9 }));
         screen.position.set(-0.9, 1.78, -D / 2 + 0.08); screen.receiveShadow = true; add(screen);
-        box(7.55, 0.09, 0.08, std(0xb9b9b2, 0.6), -0.9, 3.24, -D / 2 + 0.08);
         // 스크린 양쪽 노랑·회색 체크 패널
         [-5.55, 3.75].forEach((px) => {
           const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.7, H), checkMat);
@@ -5470,10 +5446,9 @@
         for (let i = 0; i < 17; i++) {
           box(0.14, 1.32, 1.02, i % 2 ? beigePadMat : grayPadMat, -W / 2 + 0.09, 0.66, -8.2 + i * 1.03);
         }
-        // 기둥 (노랑 상단 + 회색 하단)
+        // 기둥 (회색 하단만, 상단 띠 없음)
         [-2.9, 2.1, 7.1].forEach((pz) => {
           box(0.5, H, 0.8, wallMat, -W / 2 + 0.25, H / 2, pz);
-          box(0.56, 0.5, 0.86, yellowMat, -W / 2 + 0.28, H - 0.25, pz);
           box(0.56, 1.32, 0.86, grayPadMat, -W / 2 + 0.28, 0.66, pz);
         });
 
@@ -5573,10 +5548,9 @@
         const dclock = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.36),
           new THREE.MeshStandardMaterial({ map: clockTex, emissive: 0xffffff, emissiveMap: clockTex, emissiveIntensity: 0.55 }));
         dclock.position.set(W / 2 - 0.12, 3.15, 1.55); dclock.rotation.y = -Math.PI / 2; add(dclock);
-        // 기둥 (오른쪽, 노랑 상단 + 회색 하단)
+        // 기둥 (오른쪽, 회색 하단만, 상단 띠 없음)
         [-3.1, 1.9].forEach((pz) => {
           box(0.5, H, 0.8, wallMat, W / 2 - 0.25, H / 2, pz);
-          box(0.56, 0.5, 0.86, yellowMat, W / 2 - 0.28, H - 0.25, pz);
           box(0.56, 1.0, 0.86, grayPadMat, W / 2 - 0.28, 0.5, pz);
         });
         camTarget.set(0, 1.6, -1.2);
@@ -5794,10 +5768,6 @@
               box(0.065, 0.07, panelW, std(0xd9d9d2, 0.65), -W / 2 + 0.11, 1.99, centerZ + oz);
             }
           });
-          const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, length, 14), rollerMat);
-          roll.rotation.x = Math.PI / 2;
-          roll.position.set(-W / 2 + 0.13, 3.12, centerZ);
-          roll.castShadow = true; add(roll);
         }
         exteriorWindow(2.62, 3.55, false);
         exteriorWindow(-2.72, 3.35, true);
@@ -6537,7 +6507,6 @@
           addQuad([[-7.5, 0, -10.5], [7.5, 0, -10.5], [7.5, 5.6, -10.5], [-7.5, 5.6, -10.5]], "#e3d3b4", "#bfa074", 2);
           addBox(0, 0.28, -9.05, 10.6, 0.56, 2.9, "#c79a63", "#a67c52", "#8c6239");
           addBox(0, 3.95, -9.95, 9.4, 0.95, 0.25, "#17191c", "#26292e", "#0c0d0f");
-          addQuad([[-4.6, 3.15, -10.1], [4.6, 3.15, -10.1], [4.6, 3.5, -10.1], [-4.6, 3.5, -10.1]], "#641c2a", "#3f1018", 1);
           addQuad([[-7.5, 0, -10.5], [-7.5, 0, 10.5], [-7.5, 3.4, 10.5], [-7.5, 3.4, -10.5]], "#e9dcc0", "#c9b48c", 1);
           addQuad([[7.5, 0, -10.5], [7.5, 0, 10.5], [7.5, 3.4, 10.5], [7.5, 3.4, -10.5]], "#e9dcc0", "#c9b48c", 1);
           [-7.8, -3.9, 0, 3.9, 7.8].forEach(cz => {
