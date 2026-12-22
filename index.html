@@ -5053,11 +5053,11 @@
       const GEOMAM_GLB_EMISSIVE = 0.22;     // 실내 조명에서도 원본 시트 색감을 유지하는 자체 발광 보정
       let geomamGlbTemplate = null;
       let geomamGlbClips = [];       // Idle / Walk / Run / Jump 스켈레톤 애니메이션 클립
-      // animate.py(v2)에서 굽는 한 주기 보폭(모델 로컬 단위, 키 1.0 기준). 클립 한 주기 동안 접지한 발이
+      // 클립(Mixamo Standard Walk·Run, 22본 리그 전사) 한 주기 보폭(모델 로컬 단위, 키 1.0 기준). 클립 한 주기 동안 접지한 발이
       // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
       // 맞추면 발이 땅에서 미끄러지지 않습니다.
-      const GEOMAM_WALK_STRIDE = 0.632;   // Walk 1.0s 루프
-      const GEOMAM_RUN_STRIDE = 0.60;     // Run v7 치비형 종종걸음 0.6667s 루프 (보폭 0.60, 위상 0·1 완전 일치, 48fps 33키) — timeScale 1.574로 걷기 대비 4.72보/초
+      const GEOMAM_WALK_STRIDE = 0.695;   // Mixamo Standard Walk 1.1667s 루프 (보폭 0.695, 지면속도 0.596/s) — 걷기 timeScale 1.398
+      const GEOMAM_RUN_STRIDE = 1.224;    // Mixamo Standard Run 0.7333s 루프 (보폭 1.224, 지면속도 1.669/s) — 달리기 timeScale 0.849 (위상 0 = 오른발 미드스탠스, Walk와 동일)
       const GEOMAM_RUN_SPEED_MULT = 1.7;  // 달리기 이동 속도 = 걷기 × 1.7
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
@@ -7108,7 +7108,7 @@
                     const bothLoco = !!(from && loco[prev] && loco[want]);
                     const fade = prev === "Jump" ? 0.22 : (bothLoco ? 0.18 : 0.16);
                     to.reset();
-                    // 걷기 ↔ 달리기 전환: 두 클립 모두 위상 0 = 왼발 착지이므로 현재 위상을 그대로 이어
+                    // 걷기 ↔ 달리기 전환: 두 클립 모두 위상 0 = 오른발 미드스탠스로 위상이 정렬되어 있으므로 현재 위상을 그대로 이어
                     // 받아 발이 땅에서 튀지 않고 리듬만 바뀌게 크로스페이드합니다.
                     if (bothLoco) {
                       const fd = from.getClip().duration, td = to.getClip().duration;
