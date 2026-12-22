@@ -5057,7 +5057,7 @@
       // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
       // 맞추면 발이 땅에서 미끄러지지 않습니다.
       const GEOMAM_WALK_STRIDE = 0.632;   // Walk 1.0s 루프
-      const GEOMAM_RUN_STRIDE = 0.88;     // Run 0.6667s 루프 (animate.py v3 — 위상 0·1 완전 일치, 48fps 33키)
+      const GEOMAM_RUN_STRIDE = 0.60;     // Run v7 치비형 종종걸음 0.6667s 루프 (보폭 0.60, 위상 0·1 완전 일치, 48fps 33키) — timeScale 1.574로 걷기 대비 4.72보/초
       const GEOMAM_RUN_SPEED_MULT = 1.7;  // 달리기 이동 속도 = 걷기 × 1.7
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
