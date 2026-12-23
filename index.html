@@ -755,7 +755,7 @@
             </span>
           </div>
           <h2 class="text-xl font-extrabold text-navy-800">놀이 실천 인증</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">학교나 집에서 놀이를 실천한 뒤 소감과 ‘따뜻한 말 한마디’를 남겨주세요. 실명·전화번호 등 개인정보는 자동으로 마스킹됩니다.</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">학교나 집에서 놀이를 실천한 뒤 소감과 ‘따뜻한 말 한마디’를 남겨주세요. 실명·전화번호 등 개인정보는 자동으로 마스킹되며, 확인이 필요한 내용은 선생님 확인 후 공개됩니다.</p>
 
           <form id="review-form" class="space-y-3.5">
             <div class="grid grid-cols-2 gap-3">
@@ -2720,6 +2720,7 @@
         comment: String(r.comment ?? r["소감"] ?? ""),
         photo: certPhotoSrc(r.photo ?? r["사진"] ?? ""),
         date: formatCertDate(r.date ?? r["등록일시"] ?? ""),
+        status: String(r.status ?? r["상태"] ?? ""),
         userCreated: false
       };
     }
@@ -2741,6 +2742,7 @@
         const list = Array.isArray(data) ? data : (data.reviews || data.data || data.items || []);
         if (!Array.isArray(list)) throw new Error("목록 형식이 아닙니다");
         state.reviews = list.map(normalizeCertReview)
+          .filter((r) => !["대기", "검토", "비공개", "숨김", "반려", "pending", "private", "rejected"].includes(r.status.trim().toLowerCase()))
           .sort((a, b) => certReviewSortKey(b) - certReviewSortKey(a));
         renderReviews();
       } catch (err) {
@@ -2756,7 +2758,9 @@
         nickname: review.author,
         grade: review.grade,
         play: review.playTitle,
+        warmWord: review.warmWord,
         comment: review.comment,
+        reviewReasons: review.reviewReasons || [],
         photo: review.photo || "",
         id: review.id
       };
@@ -2774,8 +2778,9 @@
         if (data && (data.ok === false || data.success === false || data.error)) {
           throw new Error(data.error || "서버 저장 실패");
         }
+        return data || {};
       } catch (err) {
-        if (err instanceof SyntaxError) return; // JSON이 아닌 응답(예: "OK")은 성공으로 봅니다
+        if (err instanceof SyntaxError) return {}; // JSON이 아닌 응답(예: "OK")은 성공으로 봅니다
         throw err;
       }
     }
@@ -2907,6 +2912,39 @@
         const jamoOnly = run.replace(/[^ㄱ-ㅎ]/g, "");
         return CERT_BANNED_CHOSUNG.some((word) => jamoOnly.includes(word));
       });
+    }
+
+    // 금지어에 딱 걸리지는 않지만 선생님 확인이 필요한 내용 판정
+    // 여기서 걸리면 등록 자체를 막지 않고 서버에 "대기" 상태로 저장합니다.
+    const CERT_REVIEW_WORDS = [
+      "왕따", "따돌림", "따돌려", "괴롭힘", "괴롭혀", "괴롭히", "때리고싶", "때려주고", "맞았어", "맞았다",
+      "폭력", "협박", "위협", "혐오", "차별", "자해", "죽고싶", "살기싫", "술마셔", "술마셨", "담배", "도박",
+      "돈보내", "돈을보내", "만나자", "연락해줘", "연락주세요", "비밀로해", "야한", "변태", "미친", "멍청",
+      "비밀번호", "인증번호", "계좌번호", "주민등록", "전화번호", "휴대폰번호", "카톡아이디", "인스타아이디", "집주소"
+    ];
+
+    function certReviewReasons(author, warmWord, comment) {
+      const values = [author, warmWord, comment].map((v) => String(v || ""));
+      const raw = values.join("\n");
+      const normalized = normalizeCertText(raw);
+      const reasons = [];
+      const add = (reason) => { if (!reasons.includes(reason)) reasons.push(reason); };
+
+      if (/(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|kr|io|me|tv|gg|xyz|site|online)\b)/i.test(raw)) add("링크 포함");
+      if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(raw)) add("이메일 의심");
+      if (/(01[016789]|02|0[3-9][0-9])[-.\s]?\d{3,4}[-.\s]?\d{4}/.test(raw) || /\b\d{6}[-\s]?\d{7}\b/.test(raw)) add("전화번호·식별번호 의심");
+      if (/\d{1,4}\s*동\s*\d{1,4}\s*호/.test(raw) || /[가-힣]{2,}(로|길)\s*\d{1,4}(번길)?\s*\d*/.test(raw)) add("주소 의심");
+      if (/(?:\d[\s-]?){9,}\d/.test(raw)) add("긴 숫자열");
+      if (CERT_REVIEW_WORDS.some((word) => normalized.includes(word))) add("경계선 표현");
+      if (/(.)\1{7,}/u.test(raw.replace(/\s/g, ""))) add("반복 문자");
+      const tokens = raw.split(/\s+/).filter(Boolean);
+      if (tokens.some((token, i) => i >= 4 && tokens.slice(i - 4, i).every((t) => t === token))) add("같은 말 반복");
+      if (/[!?.,~^]{8,}/.test(raw)) add("기호 반복");
+      const jamoCount = (raw.match(/[ㄱ-ㅎㅏ-ㅣ]/g) || []).length;
+      const letterCount = (raw.match(/[가-힣a-zA-Zㄱ-ㅎㅏ-ㅣ]/g) || []).length;
+      if (jamoCount >= 10 && letterCount > 0 && jamoCount / letterCount > 0.4) add("의미 확인 필요");
+      if (values[0].length > 16 || values[1].length > 50 || values[2].length > 180) add("긴 글");
+      return reasons;
     }
 
     const state = {
@@ -4355,6 +4393,7 @@
           return;
         }
 
+        const reviewReasons = certReviewReasons(rawAuthor, rawWarm, rawComment);
         const aRes = maskSensitiveText(rawAuthor);
         const wRes = maskSensitiveText(rawWarm);
         const cRes = maskSensitiveText(rawComment);
@@ -4377,13 +4416,15 @@
           comment: cRes.masked,
           photo: safePhoto,
           date: dateStr,
+          reviewReasons,
           userCreated: true
         };
         if (CERT_API_URL) {
           const submitBtn = e.target.querySelector('button[type="submit"]');
           if (submitBtn) submitBtn.disabled = true;
+          let postResult = {};
           try {
-            await postCertReview(newReview);
+            postResult = await postCertReview(newReview);
           } catch (err) {
             console.warn("실천 인증 서버 저장 실패:", err);
             if (submitBtn) submitBtn.disabled = false;
@@ -4391,16 +4432,25 @@
             return;
           }
           if (submitBtn) submitBtn.disabled = false;
-          newReview.userCreated = false;
-          state.reviews.unshift(newReview);
-          renderReviews();
+          const serverStatus = String(postResult.status || "").trim().toLowerCase();
+          const isPending = reviewReasons.length > 0 || ["대기", "검토", "pending"].includes(serverStatus);
           e.target.reset();
           clearRevPhoto();
-          document.getElementById("pii-warning-box").classList.add("hidden");
-          playChime(880, 0.16);
-          showToast(anyMasked
-            ? "민감한 개인정보를 자동 마스킹하여 안전하게 등록했어요!"
-            : "놀이 실천 인증이 안전하게 등록되었어요!");
+          if (isPending) {
+            const warningBox = document.getElementById("pii-warning-box");
+            warningBox.textContent = "등록됐어요. 내용이 안전한지 선생님이 확인한 뒤 공개돼요.";
+            warningBox.classList.remove("hidden");
+            showToast("등록됐어요. 선생님 확인 후 공개돼요.");
+          } else {
+            newReview.userCreated = false;
+            state.reviews.unshift(newReview);
+            renderReviews();
+            document.getElementById("pii-warning-box").classList.add("hidden");
+            playChime(880, 0.16);
+            showToast(anyMasked
+              ? "민감한 개인정보를 자동 마스킹하여 안전하게 등록했어요!"
+              : "놀이 실천 인증이 안전하게 등록되었어요!");
+          }
           loadCertReviews();
           return;
         }
