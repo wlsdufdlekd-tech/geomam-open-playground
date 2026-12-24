@@ -4095,8 +4095,8 @@
             const aspect = bw / Math.max(1, bh);
             const areaRatio = (bw * bh) / (sw * sh);
             const fillRatio = count / (bw * bh);
-            if (bw >= 9 && bh >= 10 && areaRatio >= 0.005 && areaRatio <= 0.35 && aspect >= 0.5 && aspect <= 1.75 && fillRatio >= 0.32) {
-              boxes.push(expandFaceBox(minX / scale, minY / scale, bw / scale, bh / scale, srcCanvas.width, srcCanvas.height, 0.16));
+            if (bw >= 9 && bh >= 10 && areaRatio >= 0.005 && areaRatio <= 0.12 && aspect >= 0.55 && aspect <= 1.45 && fillRatio >= 0.45) {
+              boxes.push(expandFaceBox(minX / scale, minY / scale, bw / scale, bh / scale, srcCanvas.width, srcCanvas.height, 0.04));
             }
           }
         }
@@ -4114,7 +4114,7 @@
                 method: "브라우저 얼굴 인식",
                 boxes: faces.map((f) => {
                   const b = f.boundingBox;
-                  return expandFaceBox(b.x, b.y, b.width, b.height, srcCanvas.width, srcCanvas.height, 0.22);
+                  return expandFaceBox(b.x, b.y, b.width, b.height, srcCanvas.width, srcCanvas.height, 0.06);
                 })
               };
             }
@@ -4132,7 +4132,7 @@
                 boxes: preds.map((p) => {
                   const [x1, y1] = p.topLeft;
                   const [x2, y2] = p.bottomRight;
-                  return expandFaceBox(x1, y1, x2 - x1, y2 - y1, srcCanvas.width, srcCanvas.height, 0.22);
+                  return expandFaceBox(x1, y1, x2 - x1, y2 - y1, srcCanvas.width, srcCanvas.height, 0.06);
                 })
               };
             }
@@ -4164,6 +4164,9 @@
         octx.imageSmoothingEnabled = true;
         octx.drawImage(ctx.canvas, rx, ry, rw, rh, 0, 0, sw, sh);
         ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(rx + rw / 2, ry + rh / 2, rw / 2, rh / 2, 0, 0, Math.PI * 2);
+        ctx.clip();
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(off, 0, 0, sw, sh, rx, ry, rw, rh);
         ctx.restore();
