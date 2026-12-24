@@ -604,7 +604,7 @@
                 <button type="button" data-cam="top" class="cam-preset-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold">위에서 보기</button>
                 <button id="btn-3d-autorotate" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gold-400 font-semibold">자동 회전: 꺼짐</button>
                 <button id="btn-3d-mode-toggle" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-semibold border border-emerald-400/30">호환 3D 전환</button>
-                <button id="btn-3d-fullscreen" type="button" aria-pressed="false" title="3D 공간 전체화면 (ESC로 닫기)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 font-bold border border-gold-400/40 transition">⛶ 전체화면</button>
+                <button id="btn-3d-fullscreen" type="button" aria-pressed="false" title="3D 공간 전체화면 (ESC로 닫기)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 font-bold border border-gold-400/40 transition">전체화면</button>
               </div>
             </div>
 
@@ -6935,7 +6935,7 @@
         const btn = document.getElementById("btn-3d-fullscreen");
         if (btn) {
           btn.setAttribute("aria-pressed", next ? "true" : "false");
-          btn.textContent = next ? "✕ 닫기(축소)" : "⛶ 전체화면";
+          btn.textContent = next ? "✕ 닫기(축소)" : "전체화면";
           btn.title = next ? "전체화면 닫기 (ESC)" : "3D 공간 전체화면 (ESC로 닫기)";
           btn.className = next
             ? "px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold shadow border border-white/40 transition"
