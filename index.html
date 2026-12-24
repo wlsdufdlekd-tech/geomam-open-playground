@@ -643,7 +643,7 @@
                 <button id="btn-3d-zoom-in" type="button" aria-label="확대" class="w-8 h-8 rounded-full bg-navy-900/80 hover:bg-navy-700 text-white flex items-center justify-center border border-white/20 font-bold">+</button>
                 <button id="btn-3d-zoom-out" type="button" aria-label="축소" class="w-8 h-8 rounded-full bg-navy-900/80 hover:bg-navy-700 text-white flex items-center justify-center border border-white/20 font-bold">−</button>
               </div>
-              <!-- 문으로 나가기 안내(문 근처에서 표시) · E 키 / 버튼 / 문 안으로 걸어 들어가기 -->
+              <!-- 문으로 나가기 안내(문 근처에서 표시) · E 키 또는 [문으로 나가기] 버튼을 눌러야 전환 -->
               <div id="space3d-door-prompt" class="hidden absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-navy-900/90 backdrop-blur-md border-2 border-gold-400 text-white rounded-2xl pl-2.5 pr-1.5 py-1.5 shadow-2xl">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gold-400 text-navy-900 font-extrabold text-sm shrink-0">E</span>
                 <span id="space3d-door-prompt-text" class="text-xs sm:text-sm font-bold whitespace-nowrap">문으로 나가기</span>
@@ -6763,7 +6763,7 @@
         explorerChar3d = null;
       }
 
-      // ---- 출구 문 생성·근접 안내·전환 ----
+      // ---- 출구 문 생성·근접 안내·전환 (전환은 E 키·버튼 클릭으로만) ----
       function makeExitDoorMatTexture3D() {
         return makeCanvasTex(256, 160, (ctx, w, h) => {
           ctx.clearRect(0, 0, w, h);
@@ -6908,6 +6908,13 @@
       }
 
       // ---- 3D 공간 전체화면(의사 전체화면: fixed 100vw×100dvh, z-index 9999) ----
+      function getWindowedPixelRatio3D() { return Math.min(window.devicePixelRatio || 1, 1.5); }
+      function applyRendererPixelRatio3D() {
+        if (!renderer3d) return;
+        // 전체화면에서는 픽셀 수 폭증(특히 고밀도 모바일 DPR 2~3)을 막기 위해 pixelRatio 1.0 고정, 창 모드 복귀 시 최대 1.5로 복원
+        const pr = space3dFullscreen ? Math.min(window.devicePixelRatio || 1, 1.0) : getWindowedPixelRatio3D();
+        renderer3d.setPixelRatio(pr);
+      }
       function sync3DSizeToContainer() {
         const container = document.getElementById("space3d-container");
         if (!container || !renderer3d || !camera3d) return;
@@ -6941,7 +6948,8 @@
             ? "px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold shadow border border-white/40 transition"
             : "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 font-bold border border-gold-400/40 transition";
         }
-        // 레이아웃(flex) 재계산 뒤 렌더러·카메라 크기 동기화
+        // 전체화면: pixelRatio 1.0(픽셀 수 1/4) → 창 모드: 최대 1.5로 복원 후 크기 동기화
+        applyRendererPixelRatio3D();
         sync3DSizeToContainer();
         requestAnimationFrame(() => { sync3DSizeToContainer(); requestAnimationFrame(sync3DSizeToContainer); });
         window.setTimeout(sync3DSizeToContainer, 120);
@@ -7292,6 +7300,7 @@
       }
 
       let last3dTime = 0;
+      let fps3dSmooth = 60;
       let dustPuffs3d = [];
       let dustCooldown = 0;
 
@@ -7342,7 +7351,9 @@
 
       function animate3D(time) {
         anim3dId = requestAnimationFrame(animate3D);
-        const dt = last3dTime ? Math.min((time - last3dTime) / 1000, 0.05) : 0.016;
+        const dtRaw = last3dTime ? Math.min((time - last3dTime) / 1000, 0.5) : 0.016;
+        const dt = Math.min(dtRaw, 0.05);
+        if (dtRaw > 0.001) fps3dSmooth = fps3dSmooth * 0.9 + (1 / dtRaw) * 0.1;
         last3dTime = time;
         const t = time * 0.001;
 
@@ -7387,7 +7398,8 @@
             explorerChar3d.rotation.y = lerpAngle(explorerChar3d.rotation.y, targetYaw, Math.min(1, 13.0 * dt));
           }
 
-          // === 출구 문 근접 감지: 가까우면 안내 배지 표시, 문 안으로 걸어 들어가면 다음 공간으로 전환 ===
+          // === 출구 문 근접 감지: 가까우면 안내 배지 표시 ===
+          // 자동 전환 없음 — 문 앞까지 걸어가도 E 키 또는 [문으로 나가기] 버튼을 눌러야만 다음 공간으로 넘어갑니다.
           if (exitDoor3d && exitDoor3d.group && camera3d) {
             const dFwdX = Math.sin(exitDoor3d.rotY), dFwdZ = Math.cos(exitDoor3d.rotY);
             const camSide = (camera3d.position.x - exitDoor3d.x) * dFwdX + (camera3d.position.z - exitDoor3d.z) * dFwdZ;
@@ -7397,16 +7409,8 @@
           if (exitDoorCooldown > 0) exitDoorCooldown = Math.max(0, exitDoorCooldown - dt);
           if (exitDoor3d && !exitDoorFadeLock) {
             const ed = exitDoor3d;
-            const edDx = ed.x - explorerChar3d.position.x;
-            const edDz = ed.z - explorerChar3d.position.z;
             const edDist = Math.hypot(explorerChar3d.position.x - ed.anchorX, explorerChar3d.position.z - ed.anchorZ);
-            const dirToDoor = Math.hypot(edDx, edDz) || 1;
-            const towardDoor = (ud.velX * edDx + ud.velZ * edDz) / dirToDoor; // 문 쪽으로 향하는 속도(m/s)
-            const nearDoor = edDist <= ed.r;
-            setExitDoorPrompt(nearDoor);
-            if (nearDoor && exitDoorCooldown <= 0 && towardDoor > 0.25 && edDist <= ed.r * 0.5) {
-              triggerExitDoorTransition();
-            }
+            setExitDoorPrompt(edDist <= ed.r);
           } else {
             setExitDoorPrompt(false);
           }
@@ -7755,7 +7759,7 @@
               renderer3d.setSize(nw, nh, false);
             }).observe(container);
           }
-          renderer3d.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          applyRendererPixelRatio3D();
           renderer3d.setSize(w, h, false);
           renderer3d.outputEncoding = THREE.sRGBEncoding;
           renderer3d.toneMapping = THREE.ACESFilmicToneMapping;
@@ -8029,6 +8033,7 @@
           box, glbTemplate: !!geomamGlbTemplate, glbFailed: geomamGlbFailed,
           fallback2d: use2D3DFallback, activeTab: state.activeTab,
           fullscreen: space3dFullscreen,
+          fps: +fps3dSmooth.toFixed(1),
           view: (() => {
             const vp = document.getElementById("space3d-viewport");
             const ct = document.getElementById("space3d-container");
@@ -8043,6 +8048,7 @@
               canvasW: cv ? cv.width : null, canvasH: cv ? cv.height : null,
               aspect: camera3d ? +camera3d.aspect.toFixed(4) : null,
               rendererSize: rs,
+              pixelRatio: renderer3d ? renderer3d.getPixelRatio() : null,
               bodyOverflow: document.body.style.overflow,
               btnText: (document.getElementById("btn-3d-fullscreen") || {}).textContent || null
             };
