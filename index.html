@@ -3056,8 +3056,7 @@
     function buildPlayThumbHtml(p) {
       const vidSrc = ASSETS["vid_" + p.id] || "";
       const img = `<img src="${p.image}" alt="${p.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />`;
-      if (!vidSrc) return img;
-      return `${img}<video data-thumb-video data-src="${vidSrc}#t=1" poster="${p.image}" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 pointer-events-none"></video>`;
+      return img;
     }
     function initThumbVideos() {
       if (thumbVideoObserver) thumbVideoObserver.disconnect();
