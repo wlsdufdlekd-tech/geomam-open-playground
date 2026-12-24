@@ -103,6 +103,29 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* 3D 공간 전체화면(의사 전체화면) — iOS Safari 등 Fullscreen API가 제한된 환경에서도 동일하게 동작 */
+    #space3d-viewport.space3d-pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 9999 !important;
+      display: flex !important;
+      flex-direction: column;
+      background-color: #0d1b30;
+    }
+    #space3d-viewport.space3d-pseudo-fullscreen #space3d-viewport-bar { flex: 0 0 auto; border-radius: 0; }
+    #space3d-viewport.space3d-pseudo-fullscreen #space3d-container {
+      flex: 1 1 auto;
+      height: auto !important;
+      min-height: 0;
+      width: 100%;
+    }
     .today-slot-rolling {
       animation: todaySlotRoll 0.09s linear infinite;
       filter: blur(1.5px);
@@ -568,8 +591,8 @@
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <!-- 3D Viewport -->
-          <div class="lg:col-span-8 bg-navy-900 rounded-3xl overflow-hidden shadow-xl border-2 border-navy-700/30">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-navy-800 text-white text-xs border-b border-white/10">
+          <div id="space3d-viewport" class="lg:col-span-8 bg-navy-900 rounded-3xl overflow-hidden shadow-xl border-2 border-navy-700/30">
+            <div id="space3d-viewport-bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-navy-800 text-white text-xs border-b border-white/10">
               <div class="flex items-center gap-2 font-bold">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 <span id="space3d-viewport-title">5층 강당 (다목적 놀이·체육 공간)</span>
@@ -581,6 +604,7 @@
                 <button type="button" data-cam="top" class="cam-preset-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold">위에서 보기</button>
                 <button id="btn-3d-autorotate" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-gold-400 font-semibold">자동 회전: 꺼짐</button>
                 <button id="btn-3d-mode-toggle" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-semibold border border-emerald-400/30">호환 3D 전환</button>
+                <button id="btn-3d-fullscreen" type="button" aria-pressed="false" title="3D 공간 전체화면 (ESC로 닫기)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 font-bold border border-gold-400/40 transition">⛶ 전체화면</button>
               </div>
             </div>
 
@@ -619,6 +643,14 @@
                 <button id="btn-3d-zoom-in" type="button" aria-label="확대" class="w-8 h-8 rounded-full bg-navy-900/80 hover:bg-navy-700 text-white flex items-center justify-center border border-white/20 font-bold">+</button>
                 <button id="btn-3d-zoom-out" type="button" aria-label="축소" class="w-8 h-8 rounded-full bg-navy-900/80 hover:bg-navy-700 text-white flex items-center justify-center border border-white/20 font-bold">−</button>
               </div>
+              <!-- 문으로 나가기 안내(문 근처에서 표시) · E 키 / 버튼 / 문 안으로 걸어 들어가기 -->
+              <div id="space3d-door-prompt" class="hidden absolute bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-navy-900/90 backdrop-blur-md border-2 border-gold-400 text-white rounded-2xl pl-2.5 pr-1.5 py-1.5 shadow-2xl">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-gold-400 text-navy-900 font-extrabold text-sm shrink-0">E</span>
+                <span id="space3d-door-prompt-text" class="text-xs sm:text-sm font-bold whitespace-nowrap">문으로 나가기</span>
+                <button id="btn-3d-exit-door" type="button" class="ml-1 bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold text-xs px-3 py-2 rounded-xl shadow border border-white/40 transition whitespace-nowrap">문으로 나가기</button>
+              </div>
+              <!-- 공간 전환 페이드 -->
+              <div id="space3d-fade" class="pointer-events-none absolute inset-0 z-30 bg-navy-900 opacity-0 transition-opacity duration-200"></div>
             </div>
           </div>
 
@@ -3581,6 +3613,8 @@
         if (tabId === "spaces3d") {
           setTimeout(() => { initOrResume3D(); }, 40);
         } else {
+          const fsVp = document.getElementById("space3d-viewport");
+          if (fsVp && fsVp.classList.contains("space3d-pseudo-fullscreen")) setSpace3dFullscreen(false);
           pause3D();
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4637,6 +4671,25 @@
         ]}
       };
 
+      // ---- 3D 공간 출구 문(문으로 나가면 다음 공간으로 순환 이동) · 전체화면 상태 ----
+      const SPACE3D_ORDER = ["gym", "vr", "classroom", "arthall", "playground"];
+      const SPACE3D_SHORT_NAME = { gym: "5층 강당", vr: "VR스포츠실", classroom: "우리 반 교실", arthall: "다울림 아트홀", playground: "검암 운동장" };
+      // x,z = 문 위치(방 안쪽 벽/가장자리), rotY = 문이 바라보는 방향(방 안쪽), anchorX/Z = 근접 판정 지점, r = 근접 반경
+      const SPACE3D_EXIT_DOOR = {
+        gym:        { x: 2.6,   z: 10.22, rotY: Math.PI,      anchorX: 2.6,  anchorZ: 9.45,  r: 1.35 },
+        vr:         { x: 5.35,  z: -8.72, rotY: 0,            anchorX: 5.35, anchorZ: -8.15, r: 1.35 },
+        classroom:  { x: 5.78,  z: -3.92, rotY: -Math.PI / 2, anchorX: 5.25, anchorZ: -3.92, r: 1.30 },
+        arthall:    { x: -6.62, z: 7.0,   rotY: Math.PI / 2,  anchorX: -6.05, anchorZ: 7.0,  r: 1.35 },
+        playground: { x: 14.45, z: -1.5,  rotY: -Math.PI / 2, anchorX: 14.0, anchorZ: -1.5,  r: 1.65 }
+      };
+      let exitDoor3d = null;
+      let exitDoorPromptVisible = false;
+      let exitDoorCooldown = 0;        // 초 — 전환 직후·도착 직후 연속 전환(핑퐁) 방지
+      let exitDoorFadeLock = false;    // 페이드 전환 중 중복 전환 방지
+      let exitDoorLastTransition = null;
+      let space3dFullscreen = false;
+      let space3dPrevBodyOverflow = null;
+
       function makeCanvasTex(w, h, drawFn) {
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
@@ -5259,8 +5312,8 @@
       // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
       // 맞추면 발이 땅에서 미끄러지지 않습니다.
       const GEOMAM_WALK_STRIDE = 0.695;   // Mixamo Standard Walk 1.1667s 루프 (보폭 0.695, 지면속도 0.596/s) — 걷기 timeScale 1.398
-      const GEOMAM_RUN_STRIDE = 1.224;    // Mixamo Standard Run 0.7333s 루프 (보폭 1.224, 지면속도 1.669/s) — 달리기 timeScale 0.849 (위상 0 = 오른발 미드스탠스, Walk와 동일)
-      const GEOMAM_RUN_SPEED_MULT = 1.7;  // 달리기 이동 속도 = 걷기 × 1.7
+      const GEOMAM_RUN_STRIDE = 1.224;    // Mixamo Standard Run 0.7333s 루프 (보폭 1.224, 지면속도 1.669/s) — 걷기 1.0일 때 달리기 timeScale 1.198 (속도 2.4배 기준, 위상 0 = 오른발 미드스탠스, Walk와 동일)
+      const GEOMAM_RUN_SPEED_MULT = 2.4;  // 달리기 이동 속도 = 걷기 × 2.4 (2026-12-24 "달리기 속도가 느리다" 요청으로 1.7 → 2.4 상향)
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
       const geomamGlbWaiters = [];
@@ -6444,7 +6497,10 @@
           rootGroup3d.add(lf2);
         }
         for (let tx = -12; tx <= 14; tx += 2.6) addTree(tx, 13.0, 1.15);
-        for (let tz = -10; tz <= 10; tz += 3.3) addTree(14.6, tz, 0.95);
+        for (let tz = -10; tz <= 10; tz += 3.3) {
+          if (tz > -5.5 && tz < 5.5) continue; // 출구 문과 그 앞 카메라 자리 확보 (동쪽 울타리 입구 광장)
+          addTree(14.6, tz, 0.95);
+        }
 
         // ---- Southeast playground corner: slide / swings / seesaw / jungle gym ----
         // Real school-playground tones: muted red, yellow, blue, green (not oversaturated).
@@ -6707,6 +6763,191 @@
         explorerChar3d = null;
       }
 
+      // ---- 출구 문 생성·근접 안내·전환 ----
+      function makeExitDoorMatTexture3D() {
+        return makeCanvasTex(256, 160, (ctx, w, h) => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "#facc15"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 10; ctx.strokeRect(7, 7, w - 14, h - 14);
+          ctx.fillStyle = "#1e3a8a";
+          for (let i = 0; i < 3; i++) {
+            const y = 96 - i * 24;
+            ctx.beginPath(); ctx.moveTo(84, y + 12); ctx.lineTo(128, y - 10); ctx.lineTo(172, y + 12); ctx.lineTo(172, y + 26); ctx.lineTo(128, y + 4); ctx.lineTo(84, y + 26); ctx.closePath(); ctx.fill();
+          }
+          ctx.font = "800 26px 'Noto Sans KR', 'Malgun Gothic', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#0f172a"; ctx.fillText("문으로 나가기", w / 2, 136);
+        });
+      }
+
+      function makeExitDoorSignTexture3D(nextShort) {
+        return makeCanvasTex(768, 144, (ctx, w, h) => {
+          ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 8; ctx.strokeRect(4, 4, w - 8, h - 8);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 50px 'Noto Sans KR', 'Malgun Gothic', sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(`▶ 다음 공간: ${nextShort}`, w / 2, h / 2 + 2);
+        });
+      }
+
+      function addExitDoor3D(spaceKey) {
+        exitDoor3d = null;
+        const cfg = SPACE3D_EXIT_DOOR[spaceKey];
+        if (!cfg || !rootGroup3d || typeof THREE === "undefined") return;
+        const idx = SPACE3D_ORDER.indexOf(spaceKey);
+        const nextKey = SPACE3D_ORDER[(idx + 1) % SPACE3D_ORDER.length];
+        const nextShort = SPACE3D_SHORT_NAME[nextKey] || SPACE3D_INFO[nextKey].name;
+        const g = new THREE.Group();
+        g.position.set(cfg.x, 0, cfg.z);
+        g.rotation.y = cfg.rotY;
+        g.name = "exitDoor3d";
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, metalness: 0.15, emissive: 0xf59e0b, emissiveIntensity: 0.55 });
+        const addBox = (w, h, d, mat, x, y, z, parent) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+          (parent || g).add(m); return m;
+        };
+        // 문틀: 좌우 기둥 + 상단 문틀
+        addBox(0.16, 2.62, 0.24, goldMat, -0.86, 1.31, 0);
+        addBox(0.16, 2.62, 0.24, goldMat, 0.86, 1.31, 0);
+        addBox(1.88, 0.2, 0.28, goldMat, 0, 2.66, 0);
+        // 문 안쪽 발광면(포털) — 들어가면 다음 공간으로 이어진다는 느낌
+        const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 2.42),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
+        glow.position.set(0, 1.24, -0.05); g.add(glow);
+        // 문짝: 왼쪽 기둥에 경첩, 방 안쪽(+z)으로 열어 둠
+        const hinge = new THREE.Group(); hinge.position.set(-0.78, 0, 0.02); g.add(hinge);
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.1, emissive: 0x1e3a8a, emissiveIntensity: 0.35 });
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.36, 0.07), leafMat);
+        leaf.position.set(0.71, 1.21, 0); leaf.castShadow = true; hinge.add(leaf);
+        const win = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.03),
+          new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.15, transparent: true, opacity: 0.75, emissive: 0x60a5fa, emissiveIntensity: 0.5 }));
+        win.position.set(0.71, 1.72, 0.05); hinge.add(win);
+        const handle = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10),
+          new THREE.MeshStandardMaterial({ color: 0xfde047, metalness: 0.6, roughness: 0.25, emissive: 0xfacc15, emissiveIntensity: 0.5 }));
+        handle.position.set(1.28, 1.08, 0.06); hinge.add(handle);
+        hinge.rotation.y = -0.65; // 방 안쪽으로 37°만 열어 두어 시야를 덜 가림
+        // 바닥 매트(발광 표시 + 화살표)
+        const mat = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 1.25),
+          new THREE.MeshBasicMaterial({ map: makeExitDoorMatTexture3D(), transparent: true, opacity: 0.95, side: THREE.DoubleSide }));
+        mat.rotation.x = -Math.PI / 2; mat.position.set(0, 0.045, 0.72); g.add(mat);
+        // 안내 라벨 "▶ 다음 공간: {공간명}"
+        const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.45),
+          new THREE.MeshBasicMaterial({ map: makeExitDoorSignTexture3D(nextShort), transparent: true }));
+        sign.position.set(0, 3.04, 0.08); g.add(sign);
+        rootGroup3d.add(g);
+        exitDoor3d = { spaceKey, nextKey, nextName: nextShort, x: cfg.x, z: cfg.z, rotY: cfg.rotY, anchorX: cfg.anchorX, anchorZ: cfg.anchorZ, r: cfg.r, group: g };
+      }
+
+      function setExitDoorPrompt(show) {
+        if (show === exitDoorPromptVisible) return;
+        exitDoorPromptVisible = show;
+        const el = document.getElementById("space3d-door-prompt");
+        if (!el) return;
+        el.classList.toggle("hidden", !show);
+        if (show && exitDoor3d) {
+          const txt = document.getElementById("space3d-door-prompt-text");
+          if (txt) txt.textContent = `문으로 나가기 → ${exitDoor3d.nextName}`;
+          const btn = document.getElementById("btn-3d-exit-door");
+          if (btn) btn.textContent = `문으로 나가기 (${exitDoor3d.nextName})`;
+        }
+      }
+
+      function placeExplorerNearDoorArrival(spaceKey) {
+        const ed = SPACE3D_EXIT_DOOR[spaceKey];
+        const b = SPACE3D_BOUNDS[spaceKey];
+        if (!explorerChar3d || !ed || !b) return;
+        const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
+        let dx = cx - ed.anchorX, dz = cz - ed.anchorZ;
+        const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+        const ax = Math.max(b.minX + 0.3, Math.min(b.maxX - 0.3, ed.anchorX + dx * 2.3));
+        const az = Math.max(b.minZ + 0.3, Math.min(b.maxZ - 0.3, ed.anchorZ + dz * 2.3));
+        explorerChar3d.position.x = ax;
+        explorerChar3d.position.z = az;
+        const gy = (typeof getGroundHeight3D === "function") ? getGroundHeight3D(ax, az) : 0;
+        explorerChar3d.position.y = gy || 0;
+        explorerChar3d.rotation.y = Math.atan2(dx, dz);
+        const ud = explorerChar3d.userData;
+        if (ud) { ud.velX = 0; ud.velZ = 0; ud.velY = 0; ud.grounded = true; }
+        if (camTarget && typeof camTarget.set === "function") { camTarget.set(ax, 0.7 + (gy || 0), az); }
+        // 방 중앙 쪽에 카메라를 두어 도착한 문(출구)이 화면 안에 보이게 함
+        camTheta = Math.atan2(cx - ax, cz - az);
+        camPhi = 1.12; camRadius = spaceKey === "playground" ? 8.0 : 4.2;
+        updateCamera3D();
+      }
+
+      function triggerExitDoorTransition() {
+        if (exitDoorFadeLock || exitDoorCooldown > 0) return false;
+        if (!exitDoor3d) return false;
+        const fromKey = currentSpace3d;
+        const nextKey = exitDoor3d.nextKey;
+        if (!nextKey || nextKey === fromKey) return false;
+        exitDoorFadeLock = true;
+        exitDoorCooldown = 2.0;
+        exitDoorLastTransition = { from: fromKey, to: nextKey, at: Date.now(), phase: "fading" };
+        setExitDoorPrompt(false);
+        const fade = document.getElementById("space3d-fade");
+        if (fade) fade.style.opacity = "1";
+        if (typeof playChime === "function") playChime(783.99, 0.08);
+        window.setTimeout(() => {
+          try {
+            loadSpace3D(nextKey);
+            placeExplorerNearDoorArrival(nextKey);
+            exitDoorCooldown = 1.6;
+            exitDoorLastTransition = { from: fromKey, to: nextKey, at: Date.now(), phase: "arrived" };
+            const badge = document.getElementById("space3d-landmark-badge");
+            if (badge) badge.textContent = `📍 ${SPACE3D_SHORT_NAME[nextKey]} 도착 — 문 앞에서 시작합니다`;
+          } catch (err) {
+            console.warn("[Geomam3D] 문 전환 중 오류", err);
+          }
+          requestAnimationFrame(() => {
+            if (fade) fade.style.opacity = "0";
+            window.setTimeout(() => { exitDoorFadeLock = false; }, 260);
+          });
+        }, 230);
+        return true;
+      }
+
+      // ---- 3D 공간 전체화면(의사 전체화면: fixed 100vw×100dvh, z-index 9999) ----
+      function sync3DSizeToContainer() {
+        const container = document.getElementById("space3d-container");
+        if (!container || !renderer3d || !camera3d) return;
+        const nw = Math.max(container.clientWidth, 300);
+        const nh = Math.max(container.clientHeight, 300);
+        camera3d.aspect = nw / nh;
+        camera3d.updateProjectionMatrix();
+        renderer3d.setSize(nw, nh, false);
+      }
+
+      function setSpace3dFullscreen(on) {
+        const vp = document.getElementById("space3d-viewport");
+        if (!vp) return;
+        const next = !!on;
+        if (next === space3dFullscreen) return;
+        space3dFullscreen = next;
+        vp.classList.toggle("space3d-pseudo-fullscreen", next);
+        if (next) {
+          space3dPrevBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+        } else {
+          document.body.style.overflow = (space3dPrevBodyOverflow == null) ? "" : space3dPrevBodyOverflow;
+          space3dPrevBodyOverflow = null;
+        }
+        const btn = document.getElementById("btn-3d-fullscreen");
+        if (btn) {
+          btn.setAttribute("aria-pressed", next ? "true" : "false");
+          btn.textContent = next ? "✕ 닫기(축소)" : "⛶ 전체화면";
+          btn.title = next ? "전체화면 닫기 (ESC)" : "3D 공간 전체화면 (ESC로 닫기)";
+          btn.className = next
+            ? "px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 active:scale-95 text-navy-900 font-extrabold shadow border border-white/40 transition"
+            : "px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 font-bold border border-gold-400/40 transition";
+        }
+        // 레이아웃(flex) 재계산 뒤 렌더러·카메라 크기 동기화
+        sync3DSizeToContainer();
+        requestAnimationFrame(() => { sync3DSizeToContainer(); requestAnimationFrame(sync3DSizeToContainer); });
+        window.setTimeout(sync3DSizeToContainer, 120);
+        window.setTimeout(sync3DSizeToContainer, 350);
+      }
+
       function loadSpace3D(spaceKey) {
         currentSpace3d = spaceKey;
         const info = SPACE3D_INFO[spaceKey];
@@ -6742,6 +6983,10 @@
         else buildPlayground3D();
         // 캐릭터를 넣기 전에 벽 목록을 모아 둡니다(캐릭터 자체는 제외).
         collectWallOccluders3D();
+        // 출구 문(다음 공간으로 통하는 문) — 벽 목록 수집 뒤에 추가해 시선 차폐 대상이 되지 않게 함
+        setExitDoorPrompt(false);
+        addExitDoor3D(spaceKey);
+        exitDoorCooldown = Math.max(exitDoorCooldown || 0, 0.8);
 
         // Spawn walkable 3rd-person Geomam Explorer Character
         const b = SPACE3D_BOUNDS[spaceKey] || SPACE3D_BOUNDS.gym;
@@ -7108,6 +7353,7 @@
           const moveRight = (explorerKeys.right ? 1 : 0) - (explorerKeys.left ? 1 : 0);
           // 걷기/달리기 이동 속도: 클립 보폭과의 동기(timeScale)가 자연스러운 범위에 머물도록
           // 캐릭터 키(1.2~1.38) 기준의 실제 보행 속도로 정했습니다. (playground는 캐릭터가 1.15배 커서 같은 비율로 빠름)
+          // 달리기 모드에서는 걷기 속도의 GEOMAM_RUN_SPEED_MULT(2.4)배 — Run 클립 timeScale이 이 실제 속도에 연동됩니다.
           const baseMoveSpd = currentSpace3d === "playground" ? 1.15 : 1.0;
           const maxSpd = baseMoveSpd * (explorerRunMode ? GEOMAM_RUN_SPEED_MULT : 1.0);
 
@@ -7139,6 +7385,30 @@
           if (spd > 0.25) {
             const targetYaw = Math.atan2(ud.velX, ud.velZ);
             explorerChar3d.rotation.y = lerpAngle(explorerChar3d.rotation.y, targetYaw, Math.min(1, 13.0 * dt));
+          }
+
+          // === 출구 문 근접 감지: 가까우면 안내 배지 표시, 문 안으로 걸어 들어가면 다음 공간으로 전환 ===
+          if (exitDoor3d && exitDoor3d.group && camera3d) {
+            const dFwdX = Math.sin(exitDoor3d.rotY), dFwdZ = Math.cos(exitDoor3d.rotY);
+            const camSide = (camera3d.position.x - exitDoor3d.x) * dFwdX + (camera3d.position.z - exitDoor3d.z) * dFwdZ;
+            const hideExitDoor = camSide < 0.15; // 카메라가 문 뒤(벽 바깥)일 때는 방 벽처럼 문도 숨겨 시야를 막지 않게
+            if (exitDoor3d.group.visible === hideExitDoor) exitDoor3d.group.visible = !hideExitDoor;
+          }
+          if (exitDoorCooldown > 0) exitDoorCooldown = Math.max(0, exitDoorCooldown - dt);
+          if (exitDoor3d && !exitDoorFadeLock) {
+            const ed = exitDoor3d;
+            const edDx = ed.x - explorerChar3d.position.x;
+            const edDz = ed.z - explorerChar3d.position.z;
+            const edDist = Math.hypot(explorerChar3d.position.x - ed.anchorX, explorerChar3d.position.z - ed.anchorZ);
+            const dirToDoor = Math.hypot(edDx, edDz) || 1;
+            const towardDoor = (ud.velX * edDx + ud.velZ * edDz) / dirToDoor; // 문 쪽으로 향하는 속도(m/s)
+            const nearDoor = edDist <= ed.r;
+            setExitDoorPrompt(nearDoor);
+            if (nearDoor && exitDoorCooldown <= 0 && towardDoor > 0.25 && edDist <= ed.r * 0.5) {
+              triggerExitDoorTransition();
+            }
+          } else {
+            setExitDoorPrompt(false);
           }
 
           // Jump & gravity physics (무대 높이에 맞춰 오르내리기)
@@ -7608,6 +7878,7 @@
         if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { explorerKeys.right = true; e.preventDefault(); }
         if (e.code === "Space" || e.key === " ") { triggerExplorerJump(); e.preventDefault(); }
         if (e.key === "Shift") { explorerRunHold = true; updateExplorerRunMode(); }
+        if (e.key === "e" || e.key === "E") { if (exitDoorPromptVisible && exitDoorCooldown <= 0) { e.preventDefault(); triggerExitDoorTransition(); } }
       });
       window.addEventListener("keyup", (e) => {
         if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") explorerKeys.up = false;
@@ -7681,6 +7952,23 @@
         updateCamera3D();
       });
 
+      // 3D 공간 전체화면 토글 버튼 · ESC로 닫기(축소)
+      const btnFullscreen3d = document.getElementById("btn-3d-fullscreen");
+      if (btnFullscreen3d) btnFullscreen3d.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        setSpace3dFullscreen(!space3dFullscreen);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && space3dFullscreen) { e.preventDefault(); setSpace3dFullscreen(false); }
+      });
+
+      // 문으로 나가기 버튼(터치/클릭)
+      const btnExitDoor3d = document.getElementById("btn-3d-exit-door");
+      if (btnExitDoor3d) btnExitDoor3d.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (exitDoorCooldown <= 0) triggerExitDoorTransition();
+      });
+
       document.getElementById("btn-space3d-goto-plays").addEventListener("click", () => {
         const info = SPACE3D_INFO[currentSpace3d];
         state.category = "all";
@@ -7740,6 +8028,32 @@
           boneQ, boneQuats, skinnedCount,
           box, glbTemplate: !!geomamGlbTemplate, glbFailed: geomamGlbFailed,
           fallback2d: use2D3DFallback, activeTab: state.activeTab,
+          fullscreen: space3dFullscreen,
+          view: (() => {
+            const vp = document.getElementById("space3d-viewport");
+            const ct = document.getElementById("space3d-container");
+            const cv = document.getElementById("space3d-canvas");
+            const r = vp ? vp.getBoundingClientRect() : null;
+            let rs = null;
+            if (renderer3d && typeof THREE !== "undefined") { const v = new THREE.Vector2(); renderer3d.getSize(v); rs = [Math.round(v.x), Math.round(v.y)]; }
+            return {
+              fsClass: !!(vp && vp.classList.contains("space3d-pseudo-fullscreen")),
+              vpRect: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] : null,
+              containerW: ct ? ct.clientWidth : null, containerH: ct ? ct.clientHeight : null,
+              canvasW: cv ? cv.width : null, canvasH: cv ? cv.height : null,
+              aspect: camera3d ? +camera3d.aspect.toFixed(4) : null,
+              rendererSize: rs,
+              bodyOverflow: document.body.style.overflow,
+              btnText: (document.getElementById("btn-3d-fullscreen") || {}).textContent || null
+            };
+          })(),
+          door: exitDoor3d ? {
+            space: exitDoor3d.spaceKey, next: exitDoor3d.nextKey, nextName: exitDoor3d.nextName,
+            x: exitDoor3d.x, z: exitDoor3d.z, anchorX: exitDoor3d.anchorX, anchorZ: exitDoor3d.anchorZ, r: exitDoor3d.r,
+            dist: explorerChar3d ? +Math.hypot(explorerChar3d.position.x - exitDoor3d.anchorX, explorerChar3d.position.z - exitDoor3d.anchorZ).toFixed(2) : null,
+            promptVisible: exitDoorPromptVisible, cooldown: +(exitDoorCooldown || 0).toFixed(2), fadeLock: exitDoorFadeLock,
+            lastTransition: exitDoorLastTransition
+          } : null,
           cam: { theta: camTheta, phi: camPhi, radius: camRadius, mode: camMode3d, space: currentSpace3d }
         };
       };
