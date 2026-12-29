@@ -8200,7 +8200,7 @@
 
       function triggerExplorerJump() {
         if (!explorerChar3d || !explorerChar3d.userData || !explorerChar3d.userData.grounded) return;
-        explorerChar3d.userData.velY = 4.8;
+        explorerChar3d.userData.velY = 4.35; explorerChar3d.userData.jumpSquash = 1.0;
         explorerChar3d.userData.grounded = false;
         playChime(784, 0.08);
       }
@@ -8274,7 +8274,7 @@
           // Jump & gravity physics (무대 높이에 맞춰 오르내리기)
           const groundY = getGroundHeight3D(explorerChar3d.position.x, explorerChar3d.position.z);
           if (!ud.grounded) {
-            ud.velY = (ud.velY || 0) - 18.0 * dt;
+            ud.velY = (ud.velY || 0) - (ud.velY > 0 ? 11.5 : 15.5) * dt;
             explorerChar3d.position.y += ud.velY * dt;
             if (ud.velY <= 0 && explorerChar3d.position.y <= groundY) {
               explorerChar3d.position.y = groundY;
@@ -8289,7 +8289,7 @@
             const diff = groundY - explorerChar3d.position.y;
             explorerChar3d.position.y += Math.abs(diff) <= step ? diff : Math.sign(diff) * step;
           }
-          if (ud.landSquash > 0) ud.landSquash = Math.max(0, ud.landSquash - dt * 6.5);
+          if (ud.landSquash > 0) ud.landSquash = Math.max(0, ud.landSquash - dt * 4.5);
 
           // Dynamic shadow scale based on jump height
           if (ud.shadow) {
@@ -8463,7 +8463,7 @@
                 const runGround = GEOMAM_RUN_STRIDE * charScale / actions.Run.getClip().duration;
                 actions.Run.timeScale = Math.max(0.35, spd / runGround);
               }
-              if (actions.Jump) actions.Jump.timeScale = 1.0;
+              if (actions.Jump) actions.Jump.timeScale = Math.max(0.7, Math.min(1.6, actions.Jump.getClip().duration / 0.85));
               mixer.update(dt);
             }
 
