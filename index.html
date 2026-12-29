@@ -1133,6 +1133,42 @@
 
   <script>
     const ASSETS = {
+      vid_tpe_mousetrap: "videos/vid_tpe_mousetrap.mp4",
+      play_tpe_mousetrap: "data:image/jpeg;base64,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",
+      vid_tpe_sliding_ring: "videos/vid_tpe_sliding_ring.mp4",
+      play_tpe_sliding_ring: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%201-2%ED%95%99%EB%85%84%20%C2%B7%20%EA%B5%90%EC%8B%A4%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EA%B5%90%EC%8B%A4%20%EB%B0%94%EB%8B%A5%20%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%94%A9%20%EA%B3%A0%EB%A6%AC%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EC%9B%90%ED%98%95%20%ED%94%BC%EA%B5%AC%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_transparent_ball: "videos/vid_tpe_transparent_ball.mp4",
+      play_tpe_transparent_ball: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%201-2%ED%95%99%EB%85%84%20%C2%B7%20%EA%B5%90%EC%8B%A4%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%ED%88%AC%EB%AA%85%20%ED%94%BC%EA%B5%AC%EA%B3%B5%20%ED%94%BC%ED%95%98%EA%B8%B0%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%28%EC%88%9C%EB%B0%9C%EB%A0%A5%20%EC%9B%8C%EB%B0%8D%EC%97%85%29%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_goldrush: "videos/vid_tpe_goldrush.mp4",
+      play_tpe_goldrush: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%83%81%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%8B%A4%C2%B7%EA%B0%95%EB%8B%B9%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EA%B3%A8%EB%93%9C%EB%9F%AC%EC%8B%9C%20%28%EA%B8%88%EA%B4%B4%20%ED%83%88%ED%99%98%20%26%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EA%B0%90%EC%98%A5%20%EA%B5%AC%EC%B6%9C%EC%A0%84%29%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_cup_balloon: "videos/vid_tpe_cup_balloon.mp4",
+      play_tpe_cup_balloon: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B5%90%EC%8B%A4%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%BB%B5%EA%B3%BC%20%ED%92%8D%EC%84%A0%EC%9C%BC%EB%A1%9C%20%EC%A6%90%EA%B8%B0%EB%8A%94%20%ED%98%91%EB%8F%99%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EB%AF%B8%EC%85%98%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_pirate_ship: "videos/vid_tpe_pirate_ship.mp4",
+      play_tpe_pirate_ship: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%83%81%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%8B%A4%C2%B7%EA%B0%95%EB%8B%B9%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%ED%95%B4%EC%A0%81%EC%84%A0%20%EB%B3%B4%EB%AC%BC%20%ED%84%B8%EA%B8%B0%20%EB%86%80%EC%9D%B4%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_alone: "videos/vid_tpe_home_alone.mp4",
+      play_tpe_home_alone: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EC%9A%B4%EB%8F%99%EC%9E%A5%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EB%82%98%20%ED%99%80%EB%A1%9C%20%EC%A7%91%EC%97%90%20%28%EC%97%B4%EC%87%A0%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EC%A7%80%ED%82%A4%EA%B8%B0%20%ED%83%9C%EA%B7%B8%29%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_four_corner_dodge: "videos/vid_tpe_four_corner_dodge.mp4",
+      play_tpe_four_corner_dodge: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%205-6%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%83%81%EC%8A%A4%ED%8F%AC%EC%B8%A0%EC%8B%A4%C2%B7%EA%B0%95%EB%8B%B9%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E4%EC%BD%94%EB%84%88%20%EC%82%AC%EB%B6%84%EB%A9%B4%20%ED%9D%A1%EC%88%98%20%ED%94%BC%EA%B5%AC%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_chair_dodge: "videos/vid_tpe_chair_dodge.mp4",
+      play_tpe_chair_dodge: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%205-6%ED%95%99%EB%85%84%20%C2%B7%20%EA%B5%90%EC%8B%A4%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EA%B5%90%EC%8B%A4%20%EC%9D%98%EC%9E%90%20%ED%94%BC%EA%B5%AC%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_survival_kickball: "videos/vid_tpe_survival_kickball.mp4",
+      play_tpe_survival_kickball: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%231e3a5f%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%23f59e0b%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%23f59e0b%22%3E%ED%95%99%EA%B5%90%20%EB%86%80%EC%9D%B4%20%C2%B7%205-6%ED%95%99%EB%85%84%20%C2%B7%20%EC%9A%B4%EB%8F%99%EC%9E%A5%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C%20%EB%B0%9C%EC%95%BC%EA%B5%AC%20%28%EC%A6%9D%EC%8B%9D%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%ED%82%A5%EB%B3%BC%29%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_towel_balloon: "videos/vid_tpe_home_towel_balloon.mp4",
+      play_tpe_home_towel_balloon: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%201-2%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%88%98%EA%B1%B4%EC%9C%BC%EB%A1%9C%20%ED%92%8D%EC%84%A0%C2%B7%EA%B3%B5%20%EB%9D%84%EC%9B%8C%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EB%B0%9B%EA%B8%B0%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_towel_knot: "videos/vid_tpe_home_towel_knot.mp4",
+      play_tpe_home_towel_knot: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%201-2%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%88%98%EA%B1%B4%20%EB%A7%A4%EB%93%AD%20%EC%8B%A4%EB%82%B4%20%EC%BA%90%EC%B9%98%EB%B3%BC%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_wind_bowling: "videos/vid_tpe_home_wind_bowling.mp4",
+      play_tpe_home_wind_bowling: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%201-2%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%8B%9D%ED%83%81%20%EB%B0%94%EB%9E%8C%20%EB%B3%BC%EB%A7%81%20%EC%B1%8C%EB%A6%B0%EC%A7%80%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_towel_target: "videos/vid_tpe_home_towel_target.mp4",
+      play_tpe_home_towel_target: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%88%98%EA%B1%B4%20%EC%A0%91%EA%B8%B0%20%EC%96%91%EB%A7%90%EA%B3%B5%20%ED%83%80%EA%B9%83%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EC%B1%8C%EB%A6%B0%EC%A7%80%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_balloon_baseball: "videos/vid_tpe_home_balloon_baseball.mp4",
+      play_tpe_home_balloon_baseball: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EA%B1%B0%EC%8B%A4%20%ED%92%8D%EC%84%A0%20%EC%95%BC%EA%B5%AC%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_sock_basket: "videos/vid_tpe_home_sock_basket.mp4",
+      play_tpe_home_sock_basket: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%203-4%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%96%91%EB%A7%90%EA%B3%B5%20%EB%B9%A8%EB%9E%98%EB%B0%94%EA%B5%AC%EB%8B%88%20%EC%8A%9B%20%26%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EC%BB%B5%20%EB%B3%BC%EB%A7%81%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_99sec: "videos/vid_tpe_home_99sec.mp4",
+      play_tpe_home_99sec: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%205-6%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2263%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EC%A7%91%EC%BD%95%2099%EC%B4%88%20%EC%88%9C%ED%99%98%20%EB%8F%84%EC%A0%84%3C/tspan%3E%3Ctspan%20x%3D%22160%22%20dy%3D%2230%22%3E%EB%AF%B8%EC%85%98%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
+      vid_tpe_home_ssireum3: "videos/vid_tpe_home_ssireum3.mp4",
+      play_tpe_home_ssireum3: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%23166534%22/%3E%3Ccircle%20cx%3D%22282%22%20cy%3D%2226%22%20r%3D%2234%22%20fill%3D%22%2334d399%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22162%22%20r%3D%2226%22%20fill%3D%22%2334d399%22%20opacity%3D%220.25%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22%2334d399%22%3E%EA%B0%80%EC%A0%95%20%EB%86%80%EC%9D%B4%20%C2%B7%205-6%ED%95%99%EB%85%84%20%C2%B7%20%EA%B0%80%EC%A0%95%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%3E%3Ctspan%20x%3D%22160%22%20dy%3D%220%22%3E%EA%B0%80%EC%A1%B1%20%EB%A7%A8%EC%86%90%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EC%94%A8%EB%A6%84%3C/tspan%3E%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%22162%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23e2e8f0%22%3E%EA%B2%80%EC%95%94%20OPEN%20%EB%86%80%EC%9D%B4%ED%84%B0%3C/text%3E%3C/svg%3E",
       vid_africa_ground: "videos/vid_africa_ground.mp4?v=20261224",
       vid_alkkagi_tag: "videos/vid_alkkagi_tag.mp4?v=20261224",
       vid_arawalk: "videos/vid_arawalk.mp4?v=20261224",
@@ -2139,6 +2175,399 @@
 
       // ===================== 가정 추천 놀이 (전용 탭 · 학년별 · 전통 & 일반) =====================
       {
+              "id": "tpe_mousetrap",
+              "title": "마우스트랩 (인간 쥐덫 술래잡기)",
+              "source": "school",
+              "category": "general",
+              "grade": "1-2",
+              "space": "가상스포츠실·강당",
+              "players": "학급 전체",
+              "duration": "10분",
+              "virtue": "협동 · 순발력",
+              "image": ASSETS.play_tpe_mousetrap,
+              "summary": "손을 잡은 친구들이 만든 팔 터널을 드나들다 음악이 멈추면 잡히는 인간 쥐덫 놀이예요.",
+              "supplies": [
+                      "음악 재생기 또는 호각",
+                      "편한 실내화"
+              ],
+              "steps": [
+                      "절반은 손을 잡고 큰 원(쥐덫)을 만들어 두 팔을 높이 들어 터널을 만들고, 절반은 '생쥐'가 됩니다.",
+                      "음악이 나오는 동안 생쥐들이 팔 터널 안팎을 자유롭게 드나듭니다.",
+                      "음악이 멈추거나 호각이 울리면 두 팔을 내려 원 안의 생쥐를 잡습니다.",
+                      "잡힌 생쥐는 쥐덫 원에 합류해 원을 키우며 역할을 바꿔 이어갑니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "절반은 손을 잡고 큰 원(쥐덫)을 만들어 두 팔을 높이 들어 터널을 만들고, 절반은 '생쥐'가 됩니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "음악이 나오는 동안 생쥐들이 팔 터널 안팎을 자유롭게 드나듭니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "음악이 멈추거나 호각이 울리면 두 팔을 내려 원 안의 생쥐를 잡습니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "팔을 내릴 때 친구 머리에 걸리지 않게 천천히 내리고 밀치지 않아요."
+      },
+      {
+              "id": "tpe_sliding_ring",
+              "title": "교실 바닥 슬라이딩 고리 원형 피구",
+              "source": "school",
+              "category": "general",
+              "grade": "1-2",
+              "space": "교실",
+              "players": "학급 전체",
+              "duration": "15분",
+              "virtue": "배려 · 집중력",
+              "image": ASSETS.play_tpe_sliding_ring,
+              "summary": "고리를 바닥으로 미끄러뜨려 발을 맞히는 안전한 교실 피구예요.",
+              "supplies": [
+                      "플라스틱 고리(링) 1~2개",
+                      "초시계"
+              ],
+              "steps": [
+                      "책상을 벽으로 밀고 바닥에 큰 원을 그려 공격팀(원 밖)·수비팀(원 안)으로 나눕니다.",
+                      "공격팀은 고리를 띄우지 않고 바닥으로 낮게 미끄러뜨려 안쪽 친구의 발을 맞힙니다.",
+                      "수비팀은 제자리 점프나 옆 걸음으로 피합니다.",
+                      "2~3분 뒤 공수를 교대합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "책상을 벽으로 밀고 바닥에 큰 원을 그려 공격팀(원 밖)·수비팀(원 안)으로 나눕니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "공격팀은 고리를 띄우지 않고 바닥으로 낮게 미끄러뜨려 안쪽 친구의 발을 맞힙니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "수비팀은 제자리 점프나 옆 걸음으로 피합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "고리를 허리 위로 절대 던지지 않고 바닥으로만 밀어 보내요."
+      },
+      {
+              "id": "tpe_transparent_ball",
+              "title": "투명 피구공 피하기 (순발력 워밍업)",
+              "source": "school",
+              "category": "general",
+              "grade": "1-2",
+              "space": "교실",
+              "players": "학급 전체",
+              "duration": "12분",
+              "virtue": "집중력 · 순발력",
+              "image": ASSETS.play_tpe_transparent_ball,
+              "summary": "보이지 않는 공을 상상하며 피하는 순발력 워밍업 놀이예요.",
+              "supplies": [
+                      "소프트 폼볼 1개(진행자용)"
+              ],
+              "steps": [
+                      "팔 벌려 간격을 두고 진행자를 바라봅니다.",
+                      "진행자가 공을 위·아래·좌·우로 던지는 시늉을 하면 투명 공이 날아온다고 상상하고 피합니다.",
+                      "바닥 굴리기 시늉은 점프, 머리 위는 웅크려 앉기, 옆은 반대 스텝을 밟습니다.",
+                      "속도를 높이거나 '캐치' 신호를 섞어 몸을 풉니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "팔 벌려 간격을 두고 진행자를 바라봅니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "진행자가 공을 위·아래·좌·우로 던지는 시늉을 하면 투명 공이 날아온다고 상상하고 피합니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "바닥 굴리기 시늉은 점프, 머리 위는 웅크려 앉기, 옆은 반대 스텝을 밟습니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "옆 친구와 부딪치지 않게 양팔 간격을 먼저 확보해요."
+      },
+      {
+              "id": "tpe_goldrush",
+              "title": "골드러시 (금괴 탈환 & 감옥 구출전)",
+              "source": "school",
+              "category": "general",
+              "grade": "3-4",
+              "space": "가상스포츠실·강당",
+              "players": "학급 전체",
+              "duration": "20분",
+              "virtue": "전략 · 협동 · 용기",
+              "image": ASSETS.play_tpe_goldrush,
+              "summary": "상대 금괴를 가져오고 감옥에 갇힌 친구를 구출하는 전략 놀이예요.",
+              "supplies": [
+                      "콩주머니 또는 볼링핀 6개",
+                      "매트 2장(감옥)",
+                      "고깔콘"
+              ],
+              "steps": [
+                      "코트를 반으로 나누고 각 진영 끝 베이스에 금괴 3개씩, 한쪽에 감옥 매트를 둡니다.",
+                      "상대 진영 금괴를 1개씩 가져와 우리 베이스로 옮깁니다.",
+                      "상대 진영에서 가볍게 터치당하면 감옥 매트에서 대기합니다.",
+                      "같은 팀 친구가 손을 터치해 주면 구출되며, 먼저 금괴 6개를 모은 팀이 승리합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "코트를 반으로 나누고 각 진영 끝 베이스에 금괴 3개씩, 한쪽에 감옥 매트를 둡니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "상대 진영 금괴를 1개씩 가져와 우리 베이스로 옮깁니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "상대 진영에서 가볍게 터치당하면 감옥 매트에서 대기합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "옷을 잡아당기거나 밀지 않고 어깨·등을 가볍게 터치해요."
+      },
+      {
+              "id": "tpe_cup_balloon",
+              "title": "컵과 풍선으로 즐기는 협동 미션",
+              "source": "school",
+              "category": "general",
+              "grade": "3-4",
+              "space": "교실",
+              "players": "4~6명 (모둠)",
+              "duration": "25분",
+              "virtue": "협동 · 창의력",
+              "image": ASSETS.play_tpe_cup_balloon,
+              "summary": "풍선으로 컵을 옮기고 탑을 쌓는 모둠 협동 미션이에요.",
+              "supplies": [
+                      "종이컵 또는 스태킹컵 12개",
+                      "풍선(인당 1개)",
+                      "책상",
+                      "A4용지"
+              ],
+              "steps": [
+                      "책상 위에 종이컵 12개와 각자 풍선 1개를 준비합니다.",
+                      "1단계: 풍선을 컵 안에서 불어 손대지 않고 컵을 옮깁니다.",
+                      "2단계: 모둠원이 번갈아 풍선으로 컵을 옮겨 3-2-1 피라미드 탑을 쌓습니다.",
+                      "3단계: A4용지 부채질로 풍선·컵을 결승선까지 옮깁니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "책상 위에 종이컵 12개와 각자 풍선 1개를 준비합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "1단계: 풍선을 컵 안에서 불어 손대지 않고 컵을 옮깁니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "2단계: 모둠원이 번갈아 풍선으로 컵을 옮겨 3-2-1 피라미드 탑을 쌓습니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "풍선이 터지면 조각을 즉시 치워요."
+      },
+      {
+              "id": "tpe_pirate_ship",
+              "title": "해적선 보물 털기 놀이",
+              "source": "school",
+              "category": "general",
+              "grade": "3-4",
+              "space": "가상스포츠실·강당",
+              "players": "학급 전체",
+              "duration": "20분",
+              "virtue": "협동 · 전략",
+              "image": ASSETS.play_tpe_pirate_ship,
+              "summary": "보물섬의 보물을 자기 배로 실어 나르는 해적 놀이예요.",
+              "supplies": [
+                      "훌라후프 4개",
+                      "콩주머니(보물) 30~40개",
+                      "고깔콘"
+              ],
+              "steps": [
+                      "중앙 보물섬에 콩주머니를 펼쳐 두고 네 모서리에 각 팀 배(훌라후프)를 놓습니다.",
+                      "팀별 1명씩 수비 해적을 맡고 나머지는 보물을 1개씩 자기 팀 후프로 가져옵니다.",
+                      "보물섬에서 수비 해적에게 터치되면 보물을 내려놓고 자기 배로 돌아갔다 재출발합니다.",
+                      "제한 시간 후 보물이 가장 많은 팀이 승리합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "중앙 보물섬에 콩주머니를 펼쳐 두고 네 모서리에 각 팀 배(훌라후프)를 놓습니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "팀별 1명씩 수비 해적을 맡고 나머지는 보물을 1개씩 자기 팀 후프로 가져옵니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "보물섬에서 수비 해적에게 터치되면 보물을 내려놓고 자기 배로 돌아갔다 재출발합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "보물을 던져 넣지 않고 직접 내려놓으며 정면 충돌을 주의해요."
+      },
+      {
+              "id": "tpe_home_alone",
+              "title": "나 홀로 집에 (열쇠 지키기 태그)",
+              "source": "school",
+              "category": "general",
+              "grade": "3-4",
+              "space": "운동장",
+              "players": "학급 전체",
+              "duration": "15분",
+              "virtue": "판단력 · 정직",
+              "image": ASSETS.play_tpe_home_alone,
+              "summary": "집주인의 눈치를 보며 열쇠를 터치하는 태그 놀이예요.",
+              "supplies": [
+                      "훌라후프 6~8개",
+                      "접시콘(열쇠) 6~8개"
+              ],
+              "steps": [
+                      "운동장 곳곳에 훌라후프(집)와 열쇠(콘) 1개, 집주인 1명을 배치합니다.",
+                      "도전자들은 집주인 눈치를 보며 열쇠를 터치하면 집주인과 역할이 바뀝니다.",
+                      "집주인은 침입자가 열쇠에 닿기 전에 가볍게 태그해 막아냅니다.",
+                      "태그되면 다른 집으로 이동해 탈락 없이 계속 참여합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "운동장 곳곳에 훌라후프(집)와 열쇠(콘) 1개, 집주인 1명을 배치합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "도전자들은 집주인 눈치를 보며 열쇠를 터치하면 집주인과 역할이 바뀝니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "집주인은 침입자가 열쇠에 닿기 전에 가볍게 태그해 막아냅니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "훌라후프를 밟아 미끄러지지 않게 주의해요."
+      },
+      {
+              "id": "tpe_four_corner_dodge",
+              "title": "4코너 사분면 흡수 피구",
+              "source": "school",
+              "category": "general",
+              "grade": "5-6",
+              "space": "가상스포츠실·강당",
+              "players": "학급 전체",
+              "duration": "25분",
+              "virtue": "협동 · 공정성",
+              "image": ASSETS.play_tpe_four_corner_dodge,
+              "summary": "맞으면 상대 팀으로 합류하는 4팀 사분면 피구예요.",
+              "supplies": [
+                      "소프트 폼볼 4~6개",
+                      "라바콘 12~16개"
+              ],
+              "steps": [
+                      "중앙에 십자(+)로 라바콘을 놓아 4개 사분면으로 나누고 4팀이 들어갑니다.",
+                      "소프트 폼볼을 던져 어느 구역 상대든 맞힐 수 있고, 노바운드 캐치 시 던진 사람이 이동합니다.",
+                      "공에 맞은 학생은 탈락 대신 자신을 맞힌 팀 구역으로 합류합니다.",
+                      "제한 시간 종료 시 팀원이 가장 많은 구역이 승리합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "중앙에 십자(+)로 라바콘을 놓아 4개 사분면으로 나누고 4팀이 들어갑니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "소프트 폼볼을 던져 어느 구역 상대든 맞힐 수 있고, 노바운드 캐치 시 던진 사람이 이동합니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "공에 맞은 학생은 탈락 대신 자신을 맞힌 팀 구역으로 합류합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "머리·얼굴을 피해 허리 아래를 겨냥하고 소프트 폼볼만 사용해요."
+      },
+      {
+              "id": "tpe_chair_dodge",
+              "title": "교실 의자 피구",
+              "source": "school",
+              "category": "general",
+              "grade": "5-6",
+              "space": "교실",
+              "players": "학급 전체",
+              "duration": "15분",
+              "virtue": "배려 · 집중력",
+              "image": ASSETS.play_tpe_chair_dodge,
+              "summary": "앉은 채로만 던지는 교실 원형 피구예요.",
+              "supplies": [
+                      "소프트 폼볼 1개",
+                      "학생용 의자"
+              ],
+              "steps": [
+                      "책상을 벽으로 밀고 의자를 둥글게 배치해 두 팀으로 나눕니다.",
+                      "공격팀은 의자에 엉덩이를 붙이고 앉은 상태에서만 안쪽 수비팀에게 패스·던지기를 합니다.",
+                      "수비팀은 원 안에서 피하고 맞으면 의자 뒤로 이동해 응원합니다.",
+                      "3~5분 뒤 공수를 교대합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "책상을 벽으로 밀고 의자를 둥글게 배치해 두 팀으로 나눕니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "공격팀은 의자에 엉덩이를 붙이고 앉은 상태에서만 안쪽 수비팀에게 패스·던지기를 합니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "수비팀은 원 안에서 피하고 맞으면 의자 뒤로 이동해 응원합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "의자 위에 올라서거나 뒤로 젖히지 않아요."
+      },
+      {
+              "id": "tpe_survival_kickball",
+              "title": "서바이벌 발야구 (증식 킥볼)",
+              "source": "school",
+              "category": "general",
+              "grade": "5-6",
+              "space": "운동장",
+              "players": "학급 전체",
+              "duration": "35분",
+              "virtue": "협동 · 도전정신",
+              "image": ASSETS.play_tpe_survival_kickball,
+              "summary": "아웃될수록 수비수가 늘어나는 서바이벌 발야구예요.",
+              "supplies": [
+                      "소프트 축구공 또는 피구공 1개",
+                      "원마커 4개"
+              ],
+              "steps": [
+                      "홈·1·2·3루에 원마커를 놓고 처음엔 1명만 수비수로 시작합니다.",
+                      "나머지 전원은 타자로 공을 차고 베이스를 돌아 득점합니다.",
+                      "노바운드 캐치나 태그·포스아웃된 타자는 즉시 수비 팀에 합류합니다.",
+                      "수비수가 점점 늘어나 최후의 생존 타자가 남을 때까지 이어갑니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "홈·1·2·3루에 원마커를 놓고 처음엔 1명만 수비수로 시작합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "나머지 전원은 타자로 공을 차고 베이스를 돌아 득점합니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "노바운드 캐치나 태그·포스아웃된 타자는 즉시 수비 팀에 합류합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "공을 찬 뒤 충돌 방지를 위해 베이스 바깥쪽으로 달려요."
+      },
+      {
         id: "papercup",
         title: "종이컵 탑 쌓기 릴레이",
         source: "home", category: "general", grade: "1-2", space: "가정",
@@ -2767,6 +3196,322 @@
         ],
         warmWords: "“단어 연결이 기발했어!”, “작가 데뷔해도 되겠어!”",
         safety: "다른 가족의 이야기를 비웃지 않고 끝까지 경청해요."
+      },
+      {
+              "id": "tpe_home_towel_balloon",
+              "title": "수건으로 풍선·공 띄워 받기",
+              "source": "home",
+              "category": "general",
+              "grade": "1-2",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "10분",
+              "virtue": "가족 협동 · 호흡 맞추기",
+              "image": ASSETS.play_tpe_home_towel_balloon,
+              "summary": "수건을 팽팽히 당겨 풍선을 띄우고 받는 가족 놀이예요.",
+              "supplies": [
+                      "수건 1장",
+                      "풍선 1개(또는 가벼운 인형)"
+              ],
+              "steps": [
+                      "가족 2명이 수건 양 끝을 마주 잡습니다.",
+                      "중앙에 풍선을 올리고 구호에 맞춰 수건을 팽팽히 당겨 띄웁니다.",
+                      "내려오는 풍선을 호흡을 맞춰 수건으로 받아냅니다.",
+                      "연속 10회 성공·한 바퀴 돌고 받기 등에 도전합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "가족 2명이 수건 양 끝을 마주 잡습니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "중앙에 풍선을 올리고 구호에 맞춰 수건을 팽팽히 당겨 띄웁니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "내려오는 풍선을 호흡을 맞춰 수건으로 받아냅니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "탁자 모서리나 조명에 부딪치지 않게 공간을 확보해요."
+      },
+      {
+              "id": "tpe_home_towel_knot",
+              "title": "수건 매듭 실내 캐치볼",
+              "source": "home",
+              "category": "general",
+              "grade": "1-2",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "10분",
+              "virtue": "가족 소통 · 민첩성",
+              "image": ASSETS.play_tpe_home_towel_knot,
+              "summary": "수건을 묶어 만든 공으로 즐기는 실내 캐치볼이에요.",
+              "supplies": [
+                      "세면 수건 1장"
+              ],
+              "steps": [
+                      "수건 가운데를 단단히 묶어 부드러운 수건 공을 만듭니다.",
+                      "2~3걸음 떨어져 두 손으로 부드럽게 던지고 받습니다.",
+                      "박수 치고 받기, 머리 위 띄워 받기, 한 손 받기 미션에 도전합니다.",
+                      "10회 성공 시 한 걸음씩 거리를 늘립니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "수건 가운데를 단단히 묶어 부드러운 수건 공을 만듭니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "2~3걸음 떨어져 두 손으로 부드럽게 던지고 받습니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "박수 치고 받기, 머리 위 띄워 받기, 한 손 받기 미션에 도전합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "유리컵·TV가 없는 방향으로 부드럽게 던져요."
+      },
+      {
+              "id": "tpe_home_wind_bowling",
+              "title": "식탁 바람 볼링 챌린지",
+              "source": "home",
+              "category": "general",
+              "grade": "1-2",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "10분",
+              "virtue": "창의력 · 응원",
+              "image": ASSETS.play_tpe_home_wind_bowling,
+              "summary": "바람만으로 종이컵을 쓰러뜨리는 식탁 볼링이에요.",
+              "supplies": [
+                      "종이컵 10개",
+                      "종이접시 또는 책받침 1개",
+                      "초시계"
+              ],
+              "steps": [
+                      "식탁에 종이컵 10개를 일렬로 세웁니다.",
+                      "손이나 접시가 컵에 닿지 않게 부채질 바람만으로 모두 쓰러뜨립니다.",
+                      "걸린 시간을 재어 가족끼리 기록을 겨룹니다.",
+                      "풍선 바람을 이용한 로켓 볼링도 응용해 봅니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "식탁에 종이컵 10개를 일렬로 세웁니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "손이나 접시가 컵에 닿지 않게 부채질 바람만으로 모두 쓰러뜨립니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "걸린 시간을 재어 가족끼리 기록을 겨룹니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "부채질할 때 옆 가족 얼굴에 닿지 않게 거리를 유지해요."
+      },
+      {
+              "id": "tpe_home_towel_target",
+              "title": "수건 접기 양말공 타깃 챌린지",
+              "source": "home",
+              "category": "general",
+              "grade": "3-4",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "15분",
+              "virtue": "집중력 · 도전정신",
+              "image": ASSETS.play_tpe_home_towel_target,
+              "summary": "수건을 접을수록 작아지는 과녁에 양말공을 던져요.",
+              "supplies": [
+                      "큰 목욕 수건 1장",
+                      "양말공 3개",
+                      "종이컵(출발선)"
+              ],
+              "steps": [
+                      "거실에 큰 수건을 펼치고 2~3m 뒤에 출발선을 정합니다.",
+                      "양말공을 언더핸드로 던져 수건 위에 안착시키면 성공입니다.",
+                      "성공할 때마다 수건을 반씩 접어(1/2→1/4→1/8) 더 작은 과녁에 도전합니다.",
+                      "가장 작은 단계까지 성공하는 가족을 응원합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "거실에 큰 수건을 펼치고 2~3m 뒤에 출발선을 정합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "양말공을 언더핸드로 던져 수건 위에 안착시키면 성공입니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "성공할 때마다 수건을 반씩 접어(1/2→1/4→1/8) 더 작은 과녁에 도전합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "주변 화분·가전을 피해 부드러운 양말공만 사용해요."
+      },
+      {
+              "id": "tpe_home_balloon_baseball",
+              "title": "거실 풍선 야구",
+              "source": "home",
+              "category": "general",
+              "grade": "3-4",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "15분",
+              "virtue": "가족 협동 · 규칙 준수",
+              "image": ASSETS.play_tpe_home_balloon_baseball,
+              "summary": "풍선과 종이심 방망이로 즐기는 거실 야구예요.",
+              "supplies": [
+                      "풍선 2~3개",
+                      "키친타월 종이심(방망이)",
+                      "종이컵 6개"
+              ],
+              "steps": [
+                      "타석 앞 바닥에 1루타·2루타·홈런 구역(또는 종이컵 표적)을 정합니다.",
+                      "투수가 풍선을 띄워주면 키친타월 심으로 쳐냅니다.",
+                      "수비수가 떨어지기 전에 잡으면 아웃, 구역 안착이나 컵 명중 시 득점합니다.",
+                      "3아웃 공수 교대로 3이닝 가족 야구를 즐깁니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "타석 앞 바닥에 1루타·2루타·홈런 구역(또는 종이컵 표적)을 정합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "투수가 풍선을 띄워주면 키친타월 심으로 쳐냅니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "수비수가 떨어지기 전에 잡으면 아웃, 구역 안착이나 컵 명중 시 득점합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "방망이 스윙 반경에 가족이 서 있지 않도록 거리를 지켜요."
+      },
+      {
+              "id": "tpe_home_sock_basket",
+              "title": "양말공 빨래바구니 슛 & 컵 볼링",
+              "source": "home",
+              "category": "general",
+              "grade": "3-4",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "15분",
+              "virtue": "집중력 · 끈기",
+              "image": ASSETS.play_tpe_home_sock_basket,
+              "summary": "양말공으로 바구니 슛과 컵 볼링을 즐겨요.",
+              "supplies": [
+                      "양말공 3개",
+                      "빨래바구니(또는 상자) 1개",
+                      "종이컵 10~12개"
+              ],
+              "steps": [
+                      "바구니 3걸음 뒤에서 양말공 3개를 모두 넣으면 한 걸음씩 뒤로 물러나 최대 거리에 도전합니다.",
+                      "2라운드는 식탁 위 종이컵 10개 피라미드를 양말공으로 쓰러뜨리는 실내 볼링을 합니다.",
+                      "3분간 가족 합산 점수를 기록합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "바구니 3걸음 뒤에서 양말공 3개를 모두 넣으면 한 걸음씩 뒤로 물러나 최대 거리에 도전합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "2라운드는 식탁 위 종이컵 10개 피라미드를 양말공으로 쓰러뜨리는 실내 볼링을 합니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "3분간 가족 합산 점수를 기록합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "깨지기 쉬운 물건을 치우고 공 주울 때 걸어 다녀요."
+      },
+      {
+              "id": "tpe_home_99sec",
+              "title": "집콕 99초 순환 도전 미션",
+              "source": "home",
+              "category": "general",
+              "grade": "5-6",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "15분",
+              "virtue": "협동 · 도전정신",
+              "image": ASSETS.play_tpe_home_99sec,
+              "summary": "99초 안에 4가지 미션을 이어서 완주하는 가족 도전이에요.",
+              "supplies": [
+                      "종이컵 6개",
+                      "풍선 1개",
+                      "병뚜껑 1개",
+                      "티슈 2장",
+                      "초시계"
+              ],
+              "steps": [
+                      "4가지 미션(티슈 2장 5회 띄우기 → 풍선으로 종이컵 3개 옮기기 → 식탁 병뚜껑 튕겨 멈추기 → 종이컵 뒤집어 세우기)을 세팅합니다.",
+                      "99초 타이머를 켜고 한 미션 성공마다 하이파이브로 바통을 넘깁니다.",
+                      "실패해도 웃으며 재시도해 99초 안에 4단계 완주에 도전합니다.",
+                      "성공하면 77초·60초로 시간을 줄여 봅니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "4가지 미션(티슈 2장 5회 띄우기 → 풍선으로 종이컵 3개 옮기기 → 식탁 병뚜껑 튕겨 멈추기 → 종이컵 뒤집어 세우기)을 세팅합니다."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "99초 타이머를 켜고 한 미션 성공마다 하이파이브로 바통을 넘깁니다."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "실패해도 웃으며 재시도해 99초 안에 4단계 완주에 도전합니다."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "이동 동선에 바닥 소품이 걸리지 않게 넓게 배치해요."
+      },
+      {
+              "id": "tpe_home_ssireum3",
+              "title": "가족 맨손 세 가지 씨름",
+              "source": "home",
+              "category": "general",
+              "grade": "5-6",
+              "space": "가정",
+              "players": "2~4명 (가족)",
+              "duration": "15분",
+              "virtue": "배려 · 균형감각",
+              "image": ASSETS.play_tpe_home_ssireum3,
+              "summary": "팔씨름·밀기·발치기 세 가지로 겨루는 가족 씨름이에요.",
+              "supplies": [
+                      "없음(거실 매트 또는 식탁)"
+              ],
+              "steps": [
+                      "1라운드 팔씨름(어른은 손가락 2~3개 핸디캡).",
+                      "2라운드 매트 위에서 발을 고정하고 손바닥만 맞대고 밀기 씨름.",
+                      "3라운드 마주 앉아 발바닥을 맞대고 밀어내는 발치기 씨름.",
+                      "3종목 합산으로 오늘의 천하장사를 뽑고 어깨를 주물러 주며 마무리합니다."
+              ],
+              "demoScenes": [
+                      {
+                              "title": "1단계",
+                              "caption": "1라운드 팔씨름(어른은 손가락 2~3개 핸디캡)."
+                      },
+                      {
+                              "title": "2단계",
+                              "caption": "2라운드 매트 위에서 발을 고정하고 손바닥만 맞대고 밀기 씨름."
+                      },
+                      {
+                              "title": "3단계",
+                              "caption": "3라운드 마주 앉아 발바닥을 맞대고 밀어내는 발치기 씨름."
+                      }
+              ],
+              "warmWords": "“잘했어!”, “한 번 더 해보자!”",
+              "safety": "폭신한 매트 위에서 진행하고 뒤쪽 가구를 미리 치워요."
       }
     ];
 
