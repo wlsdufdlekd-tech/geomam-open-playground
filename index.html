@@ -6165,7 +6165,7 @@
       // GLB CHARACTER — models/geomam-character.glb (v3 형상 경량화 + 3면 시트 투영 베이킹 모델)
       // 위의 절차적 미니 캐릭터는 GLB 로드 중·로드 실패 시의 폴백으로 그대로 유지합니다.
       // =========================================================
-      const GEOMAM_GLB_URL = "./models/geomam-character.glb?v=20261229-run";
+      const GEOMAM_GLB_URL = "./models/geomam-character.glb?v=20261229-jump";
       const GEOMAM_GLB_UNIT_HEIGHT = 1.0;   // GLB 모델 높이(로컬 단위: 발바닥 y=0, 머리 끝 y=1.0)
       const GEOMAM_GLB_EMISSIVE = 0.22;     // 실내 조명에서도 원본 시트 색감을 유지하는 자체 발광 보정
       let geomamGlbTemplate = null;
@@ -6174,7 +6174,7 @@
       // 땅을 뒤로 밀어내는 거리와 같습니다 — timeScale = 실제 이동 속도 ÷ (보폭 × 캐릭터 스케일 ÷ 클립 길이)로
       // 맞추면 발이 땅에서 미끄러지지 않습니다.
       const GEOMAM_WALK_STRIDE = 0.695;   // Mixamo Standard Walk 1.1667s 루프 (보폭 0.695, 지면속도 0.596/s) — 걷기 timeScale 1.398
-      const GEOMAM_RUN_STRIDE = 1.32;     // Run v10(치비형 달리기, 60fps 키, 0.7333s 루프, 2026-12-29) — 보폭 1.32, 지면속도 1.80/s. 걷기 1.0일 때 달리기 timeScale 1.111 (속도 2.4배 기준, 위상 0 = 오른발 미드스탠스, Walk와 동일). 접지 미끄러짐 0(실측 지면속도 1.8000/s = 이동속도/스케일과 일치)
+      const GEOMAM_RUN_STRIDE = 1.224;    // Mixamo Standard Run 0.7333s 루프 (보폭 1.224, 지면속도 1.669/s) — 걷기 1.0일 때 달리기 timeScale 1.198 (속도 2.4배 기준, 위상 0 = 오른발 미드스탠스, Walk와 동일)
       const GEOMAM_RUN_SPEED_MULT = 2.4;  // 달리기 이동 속도 = 걷기 × 2.4 (2026-12-24 "달리기 속도가 느리다" 요청으로 1.7 → 2.4 상향)
       let geomamGlbLoading = false;
       let geomamGlbFailed = false;
@@ -8469,7 +8469,7 @@
                 const runGround = GEOMAM_RUN_STRIDE * charScale / actions.Run.getClip().duration;
                 actions.Run.timeScale = Math.max(0.35, spd / runGround);
               }
-              if (actions.Jump) actions.Jump.timeScale = Math.max(0.7, Math.min(1.6, actions.Jump.getClip().duration / 0.85));
+              if (actions.Jump) actions.Jump.timeScale = Math.max(0.7, Math.min(1.6, actions.Jump.getClip().duration / 0.85));   // Jump v10 0.85s 클립 → timeScale 1.0: 착지 키 0.704s = 물리 체공(velY 4.35, g 11.5/15.5 → 0.704s)
               mixer.update(dt);
             }
 
